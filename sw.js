@@ -4,7 +4,7 @@
    Strategia: prima la cache, poi aggiorna dalla rete in background.
    ===================================================================== */
 
-const CACHE_VERSION = "v0.3.1";
+const CACHE_VERSION = "v0.4.0";
 const CACHE_NAME = "next-rep-" + CACHE_VERSION;
 
 const PRECACHE_URLS = [
