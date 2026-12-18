@@ -72,7 +72,7 @@
       padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 32px);
     }
 
-    button, input {
+    button, input, textarea {
       font-family: inherit;
     }
 
@@ -491,18 +491,24 @@
       color: var(--on-orange);
     }
 
-    /* Griglia riepilogo compatto dati sul telefono */
+    /* Griglia riepilogo dati */
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
     }
 
+    .stats-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
     .stat-box {
-      background-color: var(--card-2);
+      background-color: var(--card);
       border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 10px 8px;
+      border-radius: 16px;
+      padding: 12px 10px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -510,10 +516,16 @@
       text-align: center;
     }
 
+    .stat-box-left {
+      align-items: flex-start;
+      text-align: left;
+      padding: 14px 16px;
+    }
+
     .stat-num {
       font-family: var(--font-display);
       font-weight: 600;
-      font-size: 18px;
+      font-size: 19px;
       line-height: 1.1;
       color: var(--text);
     }
@@ -965,7 +977,7 @@
     .alt-day-links {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 4px;
       align-items: center;
     }
 
@@ -993,6 +1005,37 @@
 
     .link-btn-accent {
       color: var(--orange-text);
+    }
+
+    .backup-alert-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .backup-alert-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .btn-inline-salva {
+      appearance: none;
+      border: none;
+      background-color: var(--orange);
+      color: var(--on-orange);
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 12px;
+      line-height: 1.1;
+      text-transform: uppercase;
+      min-height: 44px;
+      padding: 0 18px;
+      border-radius: var(--radius-btn);
+      cursor: pointer;
+      flex-shrink: 0;
     }
 
     /* =====================================================================
@@ -1113,10 +1156,12 @@
       border-color: var(--orange);
     }
 
-    .badge-chip.fatto {
-      background-color: var(--orange);
-      color: var(--on-orange);
-      border-color: var(--orange);
+    /* Titolo esercizio + checkbox quadrata "fatto" */
+    .ex-title-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
     }
 
     .ex-name-btn {
@@ -1129,21 +1174,76 @@
       color: var(--text);
       font-family: var(--font-display);
       font-weight: 600;
-      font-size: 22px;
-      line-height: 1.12;
+      font-size: 21px;
+      line-height: 1.14;
       text-transform: uppercase;
       cursor: pointer;
       display: flex;
       align-items: flex-start;
-      justify-content: space-between;
-      gap: 8px;
-      width: 100%;
+      gap: 6px;
+      flex: 1;
+      min-width: 0;
     }
 
     .ex-name-btn svg {
       flex-shrink: 0;
       margin-top: 3px;
       color: var(--muted);
+    }
+
+    /* Checkbox quadrata riutilizzabile (esercizio + serie + elenco) */
+    .check-hit {
+      appearance: none;
+      border: none;
+      background: transparent;
+      width: 44px;
+      height: 44px;
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .check-box-visual {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      border: 2px solid var(--muted);
+      background-color: var(--card-2);
+      color: var(--on-orange);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 11px;
+      line-height: 1;
+      transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+    }
+
+    .check-hit[aria-checked="true"] .check-box-visual {
+      background-color: var(--orange);
+      border-color: var(--orange);
+      color: var(--on-orange);
+    }
+
+    .check-hit.serie-check .check-box-visual {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border-color: var(--line);
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .check-hit.serie-check[aria-checked="true"] .check-box-visual {
+      background-color: var(--orange);
+      border-color: var(--orange);
+      color: var(--on-orange);
     }
 
     /* Riquadro immagine 2:1 (sezione 4.1 e 5.2) */
@@ -1244,38 +1344,98 @@
       flex-shrink: 0;
     }
 
-    /* Riga COLLO sempre visibile (sezione 4.1 e 5.2) */
-    .collo-box {
-      background-color: var(--orange-soft);
-      border: 1px solid rgba(255, 106, 0, 0.35);
+    /* Riquadro CONSIGLI DI ESECUZIONE espandibile (sostituisce COLLO) */
+    .advice-box {
+      background-color: var(--card);
+      border: 1px solid var(--line);
       border-radius: 16px;
-      padding: 12px 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
+      overflow: hidden;
     }
 
-    .collo-head {
+    .advice-summary {
+      list-style: none;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
+      padding: 12px 14px;
+      min-height: 48px;
+      cursor: pointer;
     }
 
-    .collo-label {
+    .advice-summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .advice-summary-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+
+    .advice-title {
       font-family: var(--font-display);
       font-weight: 600;
       font-size: 11px;
       line-height: 1.1;
       text-transform: uppercase;
-      color: var(--orange);
+      color: var(--text);
     }
 
-    .collo-text {
+    .advice-chevron {
+      color: var(--muted);
+      transition: transform 180ms ease;
+      flex-shrink: 0;
+    }
+
+    .advice-box[open] .advice-chevron {
+      transform: rotate(180deg);
+    }
+
+    .advice-content {
+      border-top: 1px solid var(--line);
+      padding: 12px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .advice-block {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .advice-block strong {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 10px;
+      line-height: 1.1;
+      text-transform: uppercase;
+      color: var(--orange-text);
+    }
+
+    .advice-block p {
       margin: 0;
+      color: var(--text);
       font-size: 14px;
       line-height: 1.4;
-      color: var(--orange-text);
+    }
+
+    .advice-block ol,
+    .advice-block ul {
+      margin: 2px 0 0;
+      padding-left: 18px;
+      color: var(--text);
+      font-size: 14px;
+      line-height: 1.4;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
     }
 
     /* Riquadro inserimento dati esercizio */
@@ -1390,6 +1550,26 @@
       font-size: 17px;
     }
 
+    /* Strip checkbox per singola serie */
+    .serie-checks-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-top: 2px;
+    }
+
+    .serie-checks-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .serie-checks-hint {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
     .serie-diverse-list {
       display: flex;
       flex-direction: column;
@@ -1398,21 +1578,13 @@
 
     .serie-row {
       display: grid;
-      grid-template-columns: 28px 1fr 1fr;
+      grid-template-columns: 44px 1fr 1fr;
       gap: 8px;
       align-items: center;
     }
 
     .serie-row.una-col {
-      grid-template-columns: 28px 1fr;
-    }
-
-    .serie-num {
-      font-family: var(--font-display);
-      font-weight: 600;
-      font-size: 12px;
-      color: var(--muted);
-      text-align: center;
+      grid-template-columns: 44px 1fr;
     }
 
     .serie-actions-row {
@@ -1440,14 +1612,7 @@
       background-color: var(--bg);
     }
 
-    /* Riga timer ad anello + alternativa */
-    .rest-alt-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      align-items: stretch;
-    }
-
+    /* Timer card a tutta larghezza con due scelte rapide (1:30 serie / 3:00 cambio) */
     .timer-card {
       background-color: var(--card);
       border: 1px solid var(--line);
@@ -1456,8 +1621,7 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      min-height: 64px;
-      cursor: pointer;
+      min-height: 68px;
     }
 
     .timer-card.attivo {
@@ -1524,14 +1688,62 @@
       font-variant-numeric: tabular-nums;
     }
 
+    .timer-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .timer-quick-btn {
+      appearance: none;
+      border: 1px solid var(--line);
+      background-color: var(--card-2);
+      color: var(--text);
+      min-height: 44px;
+      min-width: 58px;
+      padding: 6px 10px;
+      border-radius: 12px;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      cursor: pointer;
+    }
+
+    .timer-quick-btn.consigliato {
+      border-color: var(--orange);
+      background-color: var(--orange-soft);
+      color: var(--orange-text);
+    }
+
+    .timer-quick-time {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 12px;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .timer-quick-sub {
+      font-size: 10px;
+      line-height: 1;
+      opacity: 0.85;
+    }
+
+    .timer-card.attivo .timer-actions {
+      display: none;
+    }
+
     .timer-stop-btn {
       appearance: none;
       border: 1px solid var(--line);
       background-color: var(--card-2);
       color: var(--text);
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
       display: none;
       align-items: center;
       justify-content: center;
@@ -1543,43 +1755,39 @@
       display: inline-flex;
     }
 
-    .alt-action-btn {
+    .alt-action-bar {
       appearance: none;
       border: 1px solid var(--line);
       background-color: var(--card-2);
       color: var(--text);
-      border-radius: 16px;
-      padding: 10px 12px;
-      min-height: 64px;
+      border-radius: 14px;
+      padding: 10px 14px;
+      min-height: 48px;
+      width: 100%;
       display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      justify-content: center;
-      gap: 3px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
       cursor: pointer;
       text-align: left;
     }
 
-    .alt-action-btn:active {
+    .alt-action-bar:active {
       background-color: var(--card);
-    }
-
-    .alt-action-kicker {
-      font-family: var(--font-display);
-      font-weight: 600;
-      font-size: 10px;
-      line-height: 1.1;
-      text-transform: uppercase;
-      color: var(--muted);
     }
 
     .alt-action-main {
       font-family: var(--font-display);
       font-weight: 600;
       font-size: 12px;
-      line-height: 1.15;
+      line-height: 1.1;
       text-transform: uppercase;
       color: var(--text);
+    }
+
+    .alt-action-kicker {
+      font-size: 13px;
+      color: var(--muted);
     }
 
     /* Barra prossimo esercizio in fondo */
@@ -1636,6 +1844,174 @@
       text-overflow: ellipsis;
     }
 
+    /* =====================================================================
+       RIEPILOGO (#riepilogo) — sezione 5.3
+       ===================================================================== */
+    .riepilogo-hero {
+      background-color: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 14px;
+    }
+
+    .summary-ring {
+      width: 112px;
+      height: 112px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .summary-ring svg {
+      width: 112px;
+      height: 112px;
+      transform: rotate(-90deg);
+    }
+
+    .summary-ring-bg {
+      fill: none;
+      stroke: var(--card-2);
+      stroke-width: 9;
+    }
+
+    .summary-ring-fg {
+      fill: none;
+      stroke: var(--orange);
+      stroke-width: 9;
+      stroke-linecap: round;
+    }
+
+    .summary-ring-val {
+      position: absolute;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 20px;
+      line-height: 1;
+      color: var(--text);
+    }
+
+    .riepilogo-title {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 20px;
+      line-height: 1.15;
+      text-transform: uppercase;
+      margin: 0;
+    }
+
+    .record-hero-card {
+      background-color: var(--orange);
+      color: var(--on-orange);
+      border-radius: 20px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .record-hero-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 13px;
+      line-height: 1.1;
+      text-transform: uppercase;
+    }
+
+    .record-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .record-item {
+      background-color: rgba(26, 9, 0, 0.12);
+      border-radius: 14px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .record-ex-name {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 12px;
+      line-height: 1.2;
+      text-transform: uppercase;
+      color: var(--on-orange);
+      min-width: 0;
+    }
+
+    .record-values {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      flex-shrink: 0;
+    }
+
+    .record-new-val {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 14px;
+      line-height: 1.1;
+      color: var(--on-orange);
+    }
+
+    .record-diff {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--on-orange);
+      opacity: 0.85;
+    }
+
+    .skip-list {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .next-day-name {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 16px;
+      line-height: 1.15;
+      text-transform: uppercase;
+      color: var(--text);
+      margin: 0;
+    }
+
+    .note-textarea {
+      width: 100%;
+      min-height: 86px;
+      background-color: var(--card-2);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      color: var(--text);
+      padding: 12px;
+      font-size: 15px;
+      line-height: 1.4;
+      resize: vertical;
+      outline: none;
+    }
+
+    .note-textarea:focus {
+      border-color: var(--orange);
+    }
+
     /* Liste in modale (Elenco esercizi e Alternative) */
     .sheet-scroll {
       max-height: 60vh;
@@ -1649,34 +2025,14 @@
     .elenco-row {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       background-color: var(--card-2);
       border: 1px solid var(--line);
       border-radius: 14px;
-      padding: 8px 10px;
+      padding: 6px 10px 6px 6px;
     }
 
     .elenco-row.corrente {
-      border-color: var(--orange);
-    }
-
-    .check-square {
-      appearance: none;
-      width: 44px;
-      height: 44px;
-      min-width: 44px;
-      border-radius: 12px;
-      border: 1px solid var(--line);
-      background-color: var(--card);
-      color: var(--on-orange);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-    }
-
-    .check-square.fatto {
-      background-color: var(--orange);
       border-color: var(--orange);
     }
 
@@ -1854,7 +2210,8 @@
     /* =====================================================================
        CONFIG
        ===================================================================== */
-    const APP_VERSION = "0.3.0";
+    const APP_VERSION = "0.4.0";
+    const PAUSA_CAMBIO_SEC = 180;
     const IS_GITHUB_PAGES = window.location.hostname === "lm-codes-404.github.io";
     const ASSET_BASE = IS_GITHUB_PAGES
       ? "./"
@@ -2349,6 +2706,14 @@
       return String(arrotondato).replace(".", ",");
     }
 
+    function formatKgTotali(kg) {
+      const val = Number(kg) || 0;
+      if (val >= 1000) {
+        return (val / 1000).toFixed(1).replace(".", ",") + " t";
+      }
+      return Math.round(val) + " kg";
+    }
+
     function formatDurataMinSec(secondiTotali) {
       const sec = Math.max(0, Math.floor(secondiTotali || 0));
       const m = Math.floor(sec / 60);
@@ -2383,6 +2748,26 @@
     function getSeduteSettimanaCorrente() {
       const lunediIso = getInizioSettimanaIso();
       return stato.sedute.filter((s) => s && typeof s.data === "string" && s.data >= lunediIso);
+    }
+
+    function verificaBackupScaduto() {
+      const ultimo = stato.impostazioni.ultimo_backup;
+      if (!ultimo || typeof ultimo !== "string") {
+        return { scaduto: true, giorniPassati: null };
+      }
+      const parti = ultimo.split("-");
+      if (parti.length !== 3) {
+        return { scaduto: true, giorniPassati: null };
+      }
+      const dataBackup = new Date(Number(parti[0]), Number(parti[1]) - 1, Number(parti[2]));
+      const oggiStr = dataOggiIso().split("-");
+      const dataOggi = new Date(Number(oggiStr[0]), Number(oggiStr[1]) - 1, Number(oggiStr[2]));
+      const diffGiorni = Math.floor((dataOggi.getTime() - dataBackup.getTime()) / 86400000);
+      const soglia = Number(stato.impostazioni.promemoria_backup_giorni) || 7;
+      return {
+        scaduto: diffGiorni > soglia,
+        giorniPassati: Math.max(0, diffGiorni)
+      };
     }
 
     // Regola "Prossimo giorno" (sezione 4.4)
@@ -2482,6 +2867,59 @@
       return best;
     }
 
+    // Calcola quanti record di carico massimo sono stati battuti nel mese corrente (solo dallo storico)
+    function calcolaRecordDelMese() {
+      const meseCorrente = dataOggiIso().slice(0, 7);
+      const ordinate = stato.registrazioni.slice().sort((a, b) => {
+        const cmp = String(a.data || "").localeCompare(String(b.data || ""));
+        if (cmp !== 0) return cmp;
+        return String(a.id || "").localeCompare(String(b.id || ""));
+      });
+
+      const bestByEx = new Map();
+      let conteggio = 0;
+
+      for (const reg of ordinate) {
+        if (!reg || !reg.esercizio || !reg.data) continue;
+        const ex = stato.eserciziById.get(reg.esercizio);
+        if (ex && getTipoEsercizio(ex) !== "peso") continue;
+        const assistito = Boolean(ex && ex.assistito);
+        const val = calcolaCaricoMaxRegistrazione(reg, assistito);
+        if (val === null) continue;
+
+        if (!bestByEx.has(reg.esercizio)) {
+          bestByEx.set(reg.esercizio, val);
+        } else {
+          const prev = bestByEx.get(reg.esercizio);
+          const migliorato = assistito ? val < prev : val > prev;
+          if (migliorato) {
+            bestByEx.set(reg.esercizio, val);
+            if (String(reg.data).startsWith(meseCorrente)) {
+              conteggio += 1;
+            }
+          }
+        }
+      }
+      return conteggio;
+    }
+
+    function calcolaVolumeESerieSeduta(sedutaId) {
+      let serie = 0;
+      let volumeKg = 0;
+      for (const r of stato.registrazioni) {
+        if (!r || r.seduta !== sedutaId || !Array.isArray(r.serie)) continue;
+        serie += r.serie.length;
+        for (const s of r.serie) {
+          const kg = Number(s.kg);
+          const rip = Number(s.rip);
+          if (Number.isFinite(kg) && kg > 0 && Number.isFinite(rip) && rip > 0) {
+            volumeKg += kg * rip;
+          }
+        }
+      }
+      return { serie: serie, volumeKg: Math.round(volumeKg * 100) / 100 };
+    }
+
     function getTipoEsercizio(ex) {
       return (ex && ex.tipo) ? ex.tipo : "peso";
     }
@@ -2546,6 +2984,11 @@
       const url = URL.createObjectURL(fotoEx.blob);
       stato.fotoUrlsCache.set(esercizioId, url);
       return url;
+    }
+
+    function iconaCheckSvg(dimensione) {
+      const sz = dimensione || 16;
+      return `<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
     }
 
     function iconaGruppoSvg(gruppo) {
@@ -2697,7 +3140,7 @@
     }
 
     /* ---------------------------------------------------------------------
-       HOME (#allena) — sezione 5.1
+       HOME (#allena) — sezione 5.1 (completa al Passo 4)
        --------------------------------------------------------------------- */
     function renderHome() {
       const root = document.getElementById("appRoot");
@@ -2715,6 +3158,23 @@
         </header>
       `;
 
+      const statoBackup = verificaBackupScaduto();
+      const backupBannerHtml = statoBackup.scaduto
+        ? `
+          <article class="card-soft">
+            <div class="backup-alert-row">
+              <div class="backup-alert-copy">
+                <h2 class="card-title">Backup dati</h2>
+                <p class="card-text">${statoBackup.giorniPassati === null
+                  ? "Nessun backup salvato su iCloud Drive."
+                  : "Ultimo backup " + statoBackup.giorniPassati + " giorni fa."}</p>
+              </div>
+              <button type="button" class="btn-inline-salva" id="btnSalvaBackupHome">Salva</button>
+            </div>
+          </article>
+        `
+        : "";
+
       if (!scheda || !Array.isArray(scheda.giorni) || !scheda.giorni.length) {
         root.innerHTML = `
           <section class="screen">
@@ -2725,6 +3185,7 @@
               <p class="coming-text">Non c'è ancora una scheda attiva su questo iPhone. Vai nelle Impostazioni e importa il tuo file di backup.</p>
               <button type="button" class="btn btn-primary" id="btnHomeVaiImp">Apri impostazioni</button>
             </article>
+            ${backupBannerHtml}
           </section>
         `;
         document.getElementById("btnVaiImpostazioni").addEventListener("click", () => {
@@ -2733,6 +3194,8 @@
         document.getElementById("btnHomeVaiImp").addEventListener("click", () => {
           window.location.hash = "#impostazioni";
         });
+        const btnBH = document.getElementById("btnSalvaBackupHome");
+        if (btnBH) btnBH.addEventListener("click", esportaBackupCompleto);
         return;
       }
 
@@ -2761,6 +3224,7 @@
       const raggio = 22;
       const circ = 2 * Math.PI * raggio;
       const offset = circ * (1 - percSett);
+      const recordMese = calcolaRecordDelMese();
 
       const altriGiorni = scheda.giorni.filter((g) => g.id !== giornoMostrato.id);
       const altriHtml = altriGiorni.map((g) => `
@@ -2829,6 +3293,19 @@
           </article>
 
           ${altriHtml ? `<div class="alt-day-links">${altriHtml}</div>` : ""}
+
+          <div class="stats-grid-2">
+            <div class="stat-box stat-box-left">
+              <span class="stat-num">${fatteSett}</span>
+              <span class="stat-label">Sedute settimana</span>
+            </div>
+            <div class="stat-box stat-box-left">
+              <span class="stat-num">${recordMese}</span>
+              <span class="stat-label">Record del mese</span>
+            </div>
+          </div>
+
+          ${backupBannerHtml}
         </section>
       `;
 
@@ -2855,10 +3332,17 @@
           renderHome();
         });
       });
+
+      const btnBH = document.getElementById("btnSalvaBackupHome");
+      if (btnBH) {
+        btnBH.addEventListener("click", esportaBackupCompleto);
+      }
     }
 
     /* ---------------------------------------------------------------------
        ALLENAMENTO IN CORSO (#seduta) — sezioni 4.4, 5.2, 6
+       Consigli esecuzione espandibili, checkbox esercizio/serie,
+       timer serie (voce.recupero_sec) + pausa cambio opzionale (3:00).
        --------------------------------------------------------------------- */
     function getContestoSeduta() {
       const sa = stato.sedutaAttiva;
@@ -2877,7 +3361,7 @@
         gruppo: "",
         attrezzo: "",
         tipo: "peso",
-        consigli: { collo: "Collo neutro, spalle basse." },
+        consigli: {},
         alternative: []
       };
       const exEffettivo = stato.eserciziById.get(exEffettivoId) || exOriginale;
@@ -2919,10 +3403,12 @@
         inizio: oraIso,
         indice: 0,
         fattiIndici: [],
+        serieFattiPerIndice: {},
         registrazioniPerIndice: {},
         sostituzioni: {},
         timerFine: null,
         timerDurata: 0,
+        timerTipo: null,
         timerScadutoSegnalato: true,
         recordSeduta: []
       };
@@ -2935,6 +3421,16 @@
       await salvaStatoSedutaAttiva();
       attivaSchermoPerSeduta();
       window.location.hash = "#seduta";
+    }
+
+    function getSerieFattiArray(sa, indice) {
+      if (!sa.serieFattiPerIndice || typeof sa.serieFattiPerIndice !== "object") {
+        sa.serieFattiPerIndice = {};
+      }
+      if (!Array.isArray(sa.serieFattiPerIndice[indice])) {
+        sa.serieFattiPerIndice[indice] = [];
+      }
+      return sa.serieFattiPerIndice[indice];
     }
 
     function creaBozzaPerVoce(ctx) {
@@ -3015,7 +3511,7 @@
     }
 
     function generaRigheDaBozza(bozza) {
-      const n = Math.max(1, Math.min(12, Number(bozza.serie) || 3));
+      const n = Math.max(1, Math.min(12, Math.round(parseNumeroLocale(bozza.serie) || 3)));
       const righe = [];
       for (let i = 0; i < n; i++) {
         if (bozza.tipo === "peso") {
@@ -3031,8 +3527,97 @@
       return righe;
     }
 
-    function renderCampiInserimentoHtml(bozza, voce) {
+    function renderStripCheckboxSerie(nSerie, serieFattiArr, recuperoSec) {
+      const n = Math.max(1, Math.min(12, nSerie));
+      const fattiSet = new Set(serieFattiArr);
+      let itemsHtml = "";
+      for (let i = 0; i < n; i++) {
+        const checked = fattiSet.has(i);
+        itemsHtml += `
+          <button type="button" class="check-hit serie-check" role="checkbox" aria-checked="${checked ? "true" : "false"}" data-serie-check="${i}" aria-label="Segna serie ${i + 1} completata">
+            <span class="check-box-visual">${checked ? iconaCheckSvg(16) : (i + 1)}</span>
+          </button>
+        `;
+      }
+      const hint = recuperoSec > 0
+        ? "Spunta ogni serie: parte " + formatDurataMinSec(recuperoSec) + " di recupero (non sull'ultima)."
+        : "Spunta ogni serie completata.";
+      return `
+        <div class="serie-checks-wrap" id="serieChecksWrap">
+          <span class="field-label">Serie completate</span>
+          <div class="serie-checks-row">${itemsHtml}</div>
+          <span class="serie-checks-hint">${escapeHtml(hint)}</span>
+        </div>
+      `;
+    }
+
+    function renderConsigliEsecuzioneHtml(ex) {
+      const c = ex && ex.consigli && typeof ex.consigli === "object" ? ex.consigli : {};
+      const posizione = c.posizione || "";
+      const esecuzione = Array.isArray(c.esecuzione) ? c.esecuzione.filter(Boolean) : [];
+      const respirazione = c.respirazione || "";
+      const errori = Array.isArray(c.errori) ? c.errori.filter(Boolean) : [];
+
+      let blocchiHtml = "";
+      if (posizione) {
+        blocchiHtml += `
+          <div class="advice-block">
+            <strong>Posizione</strong>
+            <p>${escapeHtml(posizione)}</p>
+          </div>
+        `;
+      }
+      if (esecuzione.length) {
+        blocchiHtml += `
+          <div class="advice-block">
+            <strong>Esecuzione</strong>
+            <ol>${esecuzione.map((p) => `<li>${escapeHtml(p)}</li>`).join("")}</ol>
+          </div>
+        `;
+      }
+      if (respirazione) {
+        blocchiHtml += `
+          <div class="advice-block">
+            <strong>Respirazione</strong>
+            <p>${escapeHtml(respirazione)}</p>
+          </div>
+        `;
+      }
+      if (errori.length) {
+        blocchiHtml += `
+          <div class="advice-block">
+            <strong>Errori comuni</strong>
+            <ul>${errori.map((e) => `<li>${escapeHtml(e)}</li>`).join("")}</ul>
+          </div>
+        `;
+      }
+
+      if (!blocchiHtml) {
+        blocchiHtml = `<p style="margin:0;">Nessun consiglio dettagliato disponibile per questo esercizio.</p>`;
+      }
+
+      return `
+        <details class="advice-box">
+          <summary class="advice-summary">
+            <div class="advice-summary-left">
+              <span class="advice-title">Consigli di esecuzione</span>
+              ${ex.attenzione_cervicale ? `<span class="badge-chip arancione">Attenzione cervicale</span>` : ""}
+            </div>
+            <svg class="advice-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </summary>
+          <div class="advice-content">
+            ${blocchiHtml}
+          </div>
+        </details>
+      `;
+    }
+
+    function renderCampiInserimentoHtml(bozza, voce, serieFattiArr) {
       const ripMax = voce.rip_max || voce.rip_min || 10;
+      const nSerieAttuali = Math.max(1, Math.min(12, Math.round(parseNumeroLocale(bozza.serie) || Number(voce.serie) || 3)));
+      const recSec = Number(voce.recupero_sec) || 0;
 
       if (!bozza.diverse) {
         if (bozza.tipo === "peso") {
@@ -3062,6 +3647,7 @@
                 </div>
               </div>
             </div>
+            ${renderStripCheckboxSerie(nSerieAttuali, serieFattiArr, recSec)}
             <div class="serie-actions-row">
               <button type="button" class="link-btn link-btn-accent" id="btnToggleDiverse">Serie diverse</button>
             </div>
@@ -3087,6 +3673,7 @@
                 <input type="text" inputmode="numeric" class="field-input" id="inpSerie" value="${escapeHtml(bozza.serie)}" placeholder="${Number(voce.serie) || 3}" aria-label="Numero di serie">
               </div>
             </div>
+            ${renderStripCheckboxSerie(nSerieAttuali, serieFattiArr, recSec)}
             <div class="serie-actions-row">
               <button type="button" class="link-btn link-btn-accent" id="btnToggleDiverse">Serie diverse</button>
             </div>
@@ -3131,17 +3718,25 @@
               <input type="text" inputmode="numeric" class="field-input" id="inpSerie" value="${escapeHtml(bozza.serie)}" placeholder="${Number(voce.serie) || 3}" aria-label="Numero di serie">
             </div>
           </div>
+          ${renderStripCheckboxSerie(nSerieAttuali, serieFattiArr, recSec)}
           <div class="serie-actions-row">
             <button type="button" class="link-btn link-btn-accent" id="btnToggleDiverse">Serie diverse</button>
           </div>
         `;
       }
 
+      const fattiSet = new Set(serieFattiArr);
       const righeHtml = bozza.righe.map((r, i) => {
+        const checked = fattiSet.has(i);
+        const checkBtn = `
+          <button type="button" class="check-hit serie-check" role="checkbox" aria-checked="${checked ? "true" : "false"}" data-serie-check="${i}" aria-label="Segna serie ${i + 1} completata">
+            <span class="check-box-visual">${checked ? iconaCheckSvg(16) : (i + 1)}</span>
+          </button>
+        `;
         if (bozza.tipo === "peso") {
           return `
             <div class="serie-row">
-              <span class="serie-num">${i + 1}</span>
+              ${checkBtn}
               <div class="field-input-box field-input-compact">
                 <input type="text" inputmode="decimal" class="field-input" data-riga-idx="${i}" data-riga-campo="kg" value="${escapeHtml(r.kg)}" placeholder="0" aria-label="Serie ${i + 1} peso kg">
                 <span class="field-unit">kg</span>
@@ -3156,7 +3751,7 @@
         if (bozza.tipo === "tempo") {
           return `
             <div class="serie-row una-col">
-              <span class="serie-num">${i + 1}</span>
+              ${checkBtn}
               <div class="field-input-box field-input-compact">
                 <input type="text" inputmode="numeric" class="field-input" data-riga-idx="${i}" data-riga-campo="sec" value="${escapeHtml(r.sec)}" placeholder="45" aria-label="Serie ${i + 1} secondi">
                 <span class="field-unit">sec</span>
@@ -3166,7 +3761,7 @@
         }
         return `
           <div class="serie-row una-col">
-            <span class="serie-num">${i + 1}</span>
+            ${checkBtn}
             <div class="field-input-box field-input-compact">
               <input type="text" inputmode="numeric" class="field-input" data-riga-idx="${i}" data-riga-campo="rip" value="${escapeHtml(r.rip)}" placeholder="${ripMax}" aria-label="Serie ${i + 1} ripetizioni">
               <span class="field-unit">rip</span>
@@ -3203,15 +3798,14 @@
       const fattiSet = new Set(sa.fattiIndici || []);
       const isFatto = fattiSet.has(indice);
       const bozza = creaBozzaPerVoce(ctx);
+      const serieFattiArr = getSerieFattiArray(sa, indice);
 
       const regIdCorrente = sa.registrazioniPerIndice && sa.registrazioniPerIndice[indice];
       const ultimaReg = getUltimaRegistrazione(exEffettivoId, regIdCorrente);
-      const obiettivoTesto = formatObiettivoVoce(voce, exEffettivo) + (voce.recupero_sec ? " · " + formatRecuperoBreve(voce.recupero_sec) : "");
+      const recVoceSec = Number(voce.recupero_sec) || 0;
+      const obiettivoTesto = formatObiettivoVoce(voce, exEffettivo) + (recVoceSec ? " · " + formatRecuperoBreve(recVoceSec) : "");
       const ultimaTesto = formatUltimaVolta(ultimaReg, exEffettivo);
       const regolazioneTesto = stato.regolazioni[exEffettivoId] || "";
-      const colloTesto = (exEffettivo.consigli && exEffettivo.consigli.collo)
-        ? exEffettivo.consigli.collo
-        : "Collo neutro, mento leggermente rientrato, spalle basse.";
 
       const segmentiHtml = giorno.voci.map((_, idx) => {
         const cls = ["segment-item"];
@@ -3237,13 +3831,14 @@
       const alternativeDisp = Array.isArray(exOriginale.alternative) ? exOriginale.alternative : [];
       const altSubLabel = isAlternativa ? "Attiva · cambia" : (alternativeDisp.length ? alternativeDisp.length + " disponibili" : "Nessuna");
 
-      const badgesHtml = `
-        <div class="ex-badges">
-          ${isFatto ? `<span class="badge-chip fatto">Fatto</span>` : ""}
-          ${voce.opzionale ? `<span class="badge-chip">Opzionale</span>` : ""}
-          ${isAlternativa ? `<span class="badge-chip arancione">Alternativa</span>` : ""}
-        </div>
-      `;
+      const badgesHtml = (voce.opzionale || isAlternativa)
+        ? `
+          <div class="ex-badges">
+            ${voce.opzionale ? `<span class="badge-chip">Opzionale</span>` : ""}
+            ${isAlternativa ? `<span class="badge-chip arancione">Alternativa</span>` : ""}
+          </div>
+        `
+        : "";
 
       const root = document.getElementById("appRoot");
       root.innerHTML = `
@@ -3281,14 +3876,19 @@
               ${badgesHtml}
             </div>
 
-            <button type="button" class="ex-name-btn" id="btnDettaglioEx" aria-label="Apri dettaglio esercizio">
-              <span>${escapeHtml(exEffettivo.nome)}</span>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="12" cy="12" r="10"></circle>
-                <line x1="12" y1="16" x2="12" y2="12"></line>
-                <line x1="12" y1="8" x2="12.01" y2="8"></line>
-              </svg>
-            </button>
+            <div class="ex-title-row">
+              <button type="button" class="ex-name-btn" id="btnDettaglioEx" aria-label="Apri dettaglio esercizio">
+                <span>${escapeHtml(exEffettivo.nome)}</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="12" y1="16" x2="12" y2="12"></line>
+                  <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                </svg>
+              </button>
+              <button type="button" class="check-hit" id="btnToggleExFatto" role="checkbox" aria-checked="${isFatto ? "true" : "false"}" aria-label="Segna esercizio come completato">
+                <span class="check-box-visual">${isFatto ? iconaCheckSvg(18) : ""}</span>
+              </button>
+            </div>
 
             <div class="ex-media-box" id="exMediaBox">
               <img id="exMediaImg" src="${escapeHtml(imgUrl)}" alt="${escapeHtml(exEffettivo.nome)}">
@@ -3312,46 +3912,50 @@
               </div>
             ` : ""}
 
-            <div class="collo-box">
-              <div class="collo-head">
-                <span class="collo-label">Collo</span>
-                ${exEffettivo.attenzione_cervicale ? `<span class="badge-chip arancione">Attenzione cervicale</span>` : ""}
-              </div>
-              <p class="collo-text">${escapeHtml(colloTesto)}</p>
-            </div>
+            ${renderConsigliEsecuzioneHtml(exEffettivo)}
 
             <div class="input-card">
-              ${renderCampiInserimentoHtml(bozza, voce)}
+              ${renderCampiInserimentoHtml(bozza, voce, serieFattiArr)}
               <button type="button" class="btn btn-primary" id="btnSalvaSerie">
-                ${isFatto ? "Aggiorna serie" : "Salva"}
+                ${isFatto ? "Aggiorna esercizio" : "Salva"}
               </button>
             </div>
 
-            <div class="rest-alt-row">
-              <div class="timer-card" id="timerCard" role="button" tabindex="0" aria-label="Timer recupero">
-                <div class="timer-ring-wrap">
-                  <svg viewBox="0 0 44 44">
-                    <circle class="timer-ring-bg" cx="22" cy="22" r="18"></circle>
-                    <circle class="timer-ring-fg" id="timerRingFg" cx="22" cy="22" r="18" stroke-dasharray="113.1" stroke-dashoffset="0"></circle>
-                  </svg>
-                </div>
-                <div class="timer-info">
-                  <span class="timer-label" id="timerLabel">Recupero</span>
-                  <span class="timer-digits" id="timerDigits">${formatDurataMinSec(voce.recupero_sec || 0)}</span>
-                </div>
-                <button type="button" class="timer-stop-btn" id="btnStopTimer" aria-label="Ferma timer">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <line x1="18" y1="6" x2="6" y2="18"></line>
-                    <line x1="6" y1="6" x2="18" y2="18"></line>
-                  </svg>
+            <div class="timer-card" id="timerCard" aria-label="Timer recupero e pausa cambio esercizio">
+              <div class="timer-ring-wrap">
+                <svg viewBox="0 0 44 44">
+                  <circle class="timer-ring-bg" cx="22" cy="22" r="18"></circle>
+                  <circle class="timer-ring-fg" id="timerRingFg" cx="22" cy="22" r="18" stroke-dasharray="113.1" stroke-dashoffset="0"></circle>
+                </svg>
+              </div>
+              <div class="timer-info">
+                <span class="timer-label" id="timerLabel">${isFatto ? "Pausa opzionale" : "Recupero"}</span>
+                <span class="timer-digits" id="timerDigits">${formatDurataMinSec(isFatto ? PAUSA_CAMBIO_SEC : (recVoceSec || PAUSA_CAMBIO_SEC))}</span>
+              </div>
+              <div class="timer-actions">
+                ${recVoceSec > 0 ? `
+                  <button type="button" class="timer-quick-btn${!isFatto ? " consigliato" : ""}" id="btnAvviaTimerSerie">
+                    <span class="timer-quick-time">${formatDurataMinSec(recVoceSec)}</span>
+                    <span class="timer-quick-sub">serie</span>
+                  </button>
+                ` : ""}
+                <button type="button" class="timer-quick-btn${isFatto ? " consigliato" : ""}" id="btnAvviaTimerCambio">
+                  <span class="timer-quick-time">${formatDurataMinSec(PAUSA_CAMBIO_SEC)}</span>
+                  <span class="timer-quick-sub">cambio</span>
                 </button>
               </div>
-
-              <button type="button" class="alt-action-btn" id="btnAlternativa">
-                <span class="alt-action-kicker">${escapeHtml(altSubLabel)}</span>
-                <span class="alt-action-main">Alternativa</span>
+              <button type="button" class="timer-stop-btn" id="btnStopTimer" aria-label="Ferma timer">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="18" y1="6" x2="6" y2="18"></line>
+                  <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
               </button>
             </div>
+
+            <button type="button" class="alt-action-bar" id="btnAlternativa">
+              <span class="alt-action-main">Alternativa</span>
+              <span class="alt-action-kicker">${escapeHtml(altSubLabel)}</span>
+            </button>
 
             <div class="next-ex-bar">
               ${indice > 0 ? `
@@ -3398,14 +4002,71 @@
       }
     }
 
+    function collegaCheckboxSerie(ctx, bozza) {
+      const { sa, indice, voce } = ctx;
+      const recSec = Number(voce.recupero_sec) || 0;
+      document.querySelectorAll("[data-serie-check]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          await sbloccaAudio();
+          const sIdx = Number(btn.dataset.serieCheck);
+          const totaleSerie = bozza.diverse
+            ? bozza.righe.length
+            : Math.max(1, Math.min(12, Math.round(parseNumeroLocale(bozza.serie) || Number(voce.serie) || 3)));
+          const arr = getSerieFattiArray(sa, indice).filter((i) => i < totaleSerie);
+          const pos = arr.indexOf(sIdx);
+          let segnataOra = false;
+          if (pos >= 0) {
+            arr.splice(pos, 1);
+          } else {
+            arr.push(sIdx);
+            segnataOra = true;
+          }
+          sa.serieFattiPerIndice[indice] = arr;
+
+          const checked = pos < 0;
+          btn.setAttribute("aria-checked", checked ? "true" : "false");
+          const visual = btn.querySelector(".check-box-visual");
+          if (visual) {
+            visual.innerHTML = checked ? iconaCheckSvg(16) : String(sIdx + 1);
+          }
+
+          if (segnataOra && arr.length < totaleSerie && recSec > 0) {
+            await avviaTimerRecupero(recSec, "serie");
+            mostraToast("Serie " + (sIdx + 1) + " fatta · recupero " + formatDurataMinSec(recSec));
+          } else if (segnataOra && arr.length >= totaleSerie) {
+            await salvaStatoSedutaAttiva();
+            mostraToast("Tutte le serie completate · premi Salva");
+          } else {
+            await salvaStatoSedutaAttiva();
+          }
+        });
+      });
+    }
+
     function collegaEventiSeduta(ctx, bozza) {
       const { sa, giorno, indice, voce, exEffettivoId } = ctx;
       const inc = Number(stato.impostazioni.incremento_kg) || 2.5;
+      const recSec = Number(voce.recupero_sec) || 0;
 
       document.getElementById("btnChiudiSeduta").addEventListener("click", apriModaleChiudiSeduta);
       document.getElementById("btnElencoSeduta").addEventListener("click", apriModaleElencoSeduta);
       document.getElementById("btnDettaglioEx").addEventListener("click", () => {
         window.location.hash = "#esercizio/" + encodeURIComponent(exEffettivoId);
+      });
+
+      document.getElementById("btnToggleExFatto").addEventListener("click", async () => {
+        if (!Array.isArray(sa.fattiIndici)) sa.fattiIndici = [];
+        const pos = sa.fattiIndici.indexOf(indice);
+        let adessoFatto = false;
+        if (pos >= 0) {
+          sa.fattiIndici.splice(pos, 1);
+        } else {
+          sa.fattiIndici.push(indice);
+          adessoFatto = true;
+        }
+        await salvaStatoSedutaAttiva();
+        renderSeduta();
+        mostraToast(adessoFatto ? "Esercizio segnato come fatto" : "Esercizio riaperto");
       });
 
       const inpPeso = document.getElementById("inpPeso");
@@ -3439,6 +4100,14 @@
       if (inpSerie) {
         inpSerie.addEventListener("input", () => {
           bozza.serie = inpSerie.value;
+          const nNuovo = Math.max(1, Math.min(12, Math.round(parseNumeroLocale(bozza.serie) || Number(voce.serie) || 3)));
+          const wrap = document.getElementById("serieChecksWrap");
+          if (wrap) {
+            const arr = getSerieFattiArray(sa, indice).filter((i) => i < nNuovo);
+            sa.serieFattiPerIndice[indice] = arr;
+            wrap.outerHTML = renderStripCheckboxSerie(nNuovo, arr, recSec);
+            collegaCheckboxSerie(ctx, bozza);
+          }
         });
       }
 
@@ -3520,6 +4189,8 @@
         });
       });
 
+      collegaCheckboxSerie(ctx, bozza);
+
       const btnToggleDiverse = document.getElementById("btnToggleDiverse");
       if (btnToggleDiverse) {
         btnToggleDiverse.addEventListener("click", () => {
@@ -3558,10 +4229,13 @@
 
       const btnRimuoviRiga = document.getElementById("btnRimuoviRiga");
       if (btnRimuoviRiga) {
-        btnRimuoviRiga.addEventListener("click", () => {
+        btnRimuoviRiga.addEventListener("click", async () => {
           if (bozza.righe.length <= 1) return;
           bozza.righe.pop();
           bozza.serie = bozza.righe.length;
+          const arr = getSerieFattiArray(sa, indice).filter((i) => i < bozza.righe.length);
+          sa.serieFattiPerIndice[indice] = arr;
+          await salvaStatoSedutaAttiva();
           renderSeduta();
         });
       }
@@ -3570,14 +4244,21 @@
         salvaRegistrazioneCorrente(ctx, bozza);
       });
 
-      document.getElementById("timerCard").addEventListener("click", async (event) => {
-        if (event.target.closest("#btnStopTimer")) return;
-        await sbloccaAudio();
-        if (!sa.timerFine) {
-          const rec = Number(voce.recupero_sec) || 90;
-          await avviaTimerRecupero(rec);
-        }
-      });
+      const btnTimerSerie = document.getElementById("btnAvviaTimerSerie");
+      if (btnTimerSerie) {
+        btnTimerSerie.addEventListener("click", async () => {
+          await sbloccaAudio();
+          await avviaTimerRecupero(recSec, "serie");
+        });
+      }
+
+      const btnTimerCambio = document.getElementById("btnAvviaTimerCambio");
+      if (btnTimerCambio) {
+        btnTimerCambio.addEventListener("click", async () => {
+          await sbloccaAudio();
+          await avviaTimerRecupero(PAUSA_CAMBIO_SEC, "cambio");
+        });
+      }
 
       document.getElementById("btnStopTimer").addEventListener("click", async (event) => {
         event.stopPropagation();
@@ -3608,7 +4289,7 @@
 
       swipeArea.addEventListener("touchstart", (e) => {
         if (!e.touches || e.touches.length !== 1) return;
-        if (e.target.closest("input, button")) return;
+        if (e.target.closest("input, button, summary, details")) return;
         startX = e.touches[0].clientX;
         startY = e.touches[0].clientY;
         tracking = true;
@@ -3728,6 +4409,7 @@
       if (vecchioRegId) {
         const vecchiaReg = stato.registrazioni.find((r) => r.id === vecchioRegId);
         if (vecchiaReg && vecchiaReg.esercizio !== exEffettivoId) {
+          sa.recordSeduta = (sa.recordSeduta || []).filter((rec) => rec.esercizio !== vecchiaReg.esercizio);
           await dbDelete("registrazioni", vecchioRegId);
           stato.registrazioni = stato.registrazioni.filter((r) => r.id !== vecchioRegId);
           regId = null;
@@ -3748,7 +4430,9 @@
         nota: ""
       };
 
+      // Controllo nuovo record (rispettando assistito: true -> meno kg = meglio)
       let nuovoRecordMsg = null;
+      sa.recordSeduta = (sa.recordSeduta || []).filter((rec) => rec.esercizio !== exEffettivoId);
       if (bozza.tipo === "peso") {
         const assistito = Boolean(exEffettivo.assistito);
         const caricoNuovo = calcolaCaricoMaxRegistrazione(registrazione, assistito);
@@ -3757,7 +4441,6 @@
           const superato = assistito ? caricoNuovo < caricoPrec : caricoNuovo > caricoPrec;
           if (superato) {
             nuovoRecordMsg = "Nuovo record su " + exEffettivo.nome + ": " + formatNumero(caricoNuovo) + " kg!";
-            sa.recordSeduta = (sa.recordSeduta || []).filter((rec) => rec.esercizio !== exEffettivoId);
             sa.recordSeduta.push({
               esercizio: exEffettivoId,
               nome: exEffettivo.nome,
@@ -3785,12 +4468,14 @@
       if (!sa.registrazioniPerIndice) sa.registrazioniPerIndice = {};
       sa.registrazioniPerIndice[indice] = regId;
 
-      const recuperoSec = Number(voce.recupero_sec) || 0;
-      if (recuperoSec > 0) {
-        await avviaTimerRecupero(recuperoSec);
-      } else {
-        await salvaStatoSedutaAttiva();
+      if (!sa.serieFattiPerIndice) sa.serieFattiPerIndice = {};
+      sa.serieFattiPerIndice[indice] = serieDaSalvare.map((_, i) => i);
+
+      // A esercizio completato non parte il timer serie: resta pronta la pausa cambio opzionale (3:00)
+      if (sa.timerTipo === "serie") {
+        await fermaTimerRecupero(false);
       }
+      await salvaStatoSedutaAttiva();
 
       stato.bozzaChiave = null;
       stato.bozzaInput = null;
@@ -3799,12 +4484,12 @@
       if (nuovoRecordMsg) {
         mostraToast("🏆 " + nuovoRecordMsg);
       } else {
-        mostraToast(recuperoSec > 0 ? "Salvato · recupero avviato" : "Serie salvata");
+        mostraToast("Salvato · pausa cambio opzionale (3:00)");
       }
     }
 
     function apriModaleAlternative(ctx) {
-      const { sa, exOriginaleId, exOriginale, exEffettivoId } = ctx;
+      const { sa, indice, exOriginaleId, exOriginale, exEffettivoId } = ctx;
       const altIds = Array.isArray(exOriginale.alternative) ? exOriginale.alternative : [];
 
       if (!altIds.length) {
@@ -3847,6 +4532,9 @@
           } else {
             sa.sostituzioni[exOriginaleId] = sceltaId;
           }
+          if (sa.serieFattiPerIndice) {
+            sa.serieFattiPerIndice[indice] = [];
+          }
           stato.bozzaChiave = null;
           stato.bozzaInput = null;
           await salvaStatoSedutaAttiva();
@@ -3878,8 +4566,8 @@
 
         return `
           <div class="elenco-row${idx === indice ? " corrente" : ""}">
-            <button type="button" class="check-square${fatto ? " fatto" : ""}" data-toggle-fatto="${idx}" aria-label="Segna ${escapeHtml(nome)} come fatto">
-              ${fatto ? `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>` : ""}
+            <button type="button" class="check-hit" role="checkbox" aria-checked="${fatto ? "true" : "false"}" data-toggle-fatto="${idx}" aria-label="Segna ${escapeHtml(nome)} come fatto">
+              <span class="check-box-visual">${fatto ? iconaCheckSvg(16) : ""}</span>
             </button>
             <button type="button" class="elenco-main" data-salta-idx="${idx}">
               <span class="elenco-name">${idx + 1}. ${escapeHtml(nome)}</span>
@@ -4009,12 +4697,19 @@
       await dbSetMeta("impostazioni", stato.impostazioni);
 
       const durataSec = Math.max(0, Math.round((new Date(fineIso).getTime() - new Date(sa.inizio).getTime()) / 1000));
+      const metriche = calcolaVolumeESerieSeduta(sa.id);
+
       stato.riepilogoUltimo = {
+        sedutaId: sa.id,
         giornoNome: giorno.nome,
         fatti: fattiIds.length,
         totale: giorno.voci.length,
         durataMin: Math.max(1, Math.round(durataSec / 60)),
-        record: Array.isArray(sa.recordSeduta) ? sa.recordSeduta : []
+        serie: metriche.serie,
+        volumeKg: metriche.volumeKg,
+        record: Array.isArray(sa.recordSeduta) ? sa.recordSeduta.slice() : [],
+        saltatiIds: saltatiIds,
+        nota: ""
       };
 
       await fermaTimerRecupero(false);
@@ -4034,7 +4729,7 @@
     }
 
     /* ---------------------------------------------------------------------
-       RIEPILOGO SEMPLICE (Passo 3)
+       RIEPILOGO (#riepilogo) — sezione 5.3 (completo al Passo 4)
        --------------------------------------------------------------------- */
     function renderRiepilogo() {
       const root = document.getElementById("appRoot");
@@ -4045,11 +4740,71 @@
         return;
       }
 
+      const perc = r.totale > 0 ? Math.min(1, r.fatti / r.totale) : 0;
+      const raggio = 46;
+      const circ = 2 * Math.PI * raggio;
+      const offset = circ * (1 - perc);
+
       const recHtml = r.record && r.record.length
         ? `
-          <article class="card-soft">
-            <h2 class="card-title">Nuovi record</h2>
-            ${r.record.map((rec) => `<p class="card-text">🏆 ${escapeHtml(rec.nome)}: ${formatNumero(rec.nuovo)} kg</p>`).join("")}
+          <article class="record-hero-card">
+            <div class="record-hero-head">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+                <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+                <path d="M4 22h16"></path>
+                <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
+                <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
+                <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+              </svg>
+              <span>Nuovi record</span>
+            </div>
+            <div class="record-list">
+              ${r.record.map((rec) => {
+                const diffRaw = Math.round((rec.nuovo - rec.precedente) * 100) / 100;
+                const diffTxt = rec.assistito
+                  ? "−" + formatNumero(Math.abs(diffRaw)) + " kg (meno aiuto)"
+                  : "+" + formatNumero(Math.abs(diffRaw)) + " kg";
+                return `
+                  <div class="record-item">
+                    <span class="record-ex-name">${escapeHtml(rec.nome)}</span>
+                    <div class="record-values">
+                      <span class="record-new-val">${formatNumero(rec.nuovo)} kg</span>
+                      <span class="record-diff">${escapeHtml(diffTxt)}</span>
+                    </div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </article>
+        `
+        : "";
+
+      const saltatiHtml = r.saltatiIds && r.saltatiIds.length
+        ? `
+          <article class="card">
+            <h2 class="card-title">Esercizi saltati</h2>
+            <ul class="skip-list">
+              ${r.saltatiIds.map((id) => {
+                const ex = stato.eserciziById.get(id);
+                return `<li>${escapeHtml(ex ? ex.nome : id)}</li>`;
+              }).join("")}
+            </ul>
+          </article>
+        `
+        : "";
+
+      const scheda = getSchedaAttiva();
+      const prox = calcolaProssimoGiorno(scheda);
+      const proxRuolo = prox.giorno && prox.giorno.ruolo === "base"
+        ? "Base"
+        : (prox.giorno && prox.giorno.ruolo === "complementare" ? "Complementare" : "");
+      const proxHtml = prox.giorno
+        ? `
+          <article class="card">
+            <h2 class="card-title">Prossimo giorno</h2>
+            <p class="next-day-name">${escapeHtml(prox.giorno.nome)}${proxRuolo ? " · " + escapeHtml(proxRuolo) : ""}</p>
+            ${prox.nota ? `<p class="card-text">${escapeHtml(prox.nota)}</p>` : ""}
           </article>
         `
         : "";
@@ -4060,19 +4815,60 @@
             <h1 class="screen-title">Riepilogo</h1>
           </header>
 
-          <article class="coming-card">
-            <span class="coming-badge">Seduta salvata</span>
-            <h2 class="coming-title">${escapeHtml(r.giornoNome)} completato</h2>
-            <p class="coming-text">${r.fatti} di ${r.totale} esercizi registrati · durata ${r.durataMin} min.</p>
+          <article class="riepilogo-hero">
+            <div class="summary-ring" aria-label="Esercizi completati: ${r.fatti} su ${r.totale}">
+              <svg viewBox="0 0 112 112">
+                <circle class="summary-ring-bg" cx="56" cy="56" r="${raggio}"></circle>
+                <circle class="summary-ring-fg" cx="56" cy="56" r="${raggio}" stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${offset.toFixed(1)}"></circle>
+              </svg>
+              <span class="summary-ring-val">${r.fatti}/${r.totale}</span>
+            </div>
+            <h2 class="riepilogo-title">${escapeHtml(r.giornoNome)} completato</h2>
           </article>
 
-          ${recHtml}
+          <div class="stats-grid">
+            <div class="stat-box">
+              <span class="stat-num">${r.durataMin} m</span>
+              <span class="stat-label">Durata</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-num">${r.serie}</span>
+              <span class="stat-label">Serie</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-num">${escapeHtml(formatKgTotali(r.volumeKg))}</span>
+              <span class="stat-label">Kg totali</span>
+            </div>
+          </div>
 
-          <button type="button" class="btn btn-primary" id="btnTornaHome">Torna alla Home</button>
+          ${recHtml}
+          ${saltatiHtml}
+          ${proxHtml}
+
+          <article class="card">
+            <h2 class="card-title">Nota della seduta</h2>
+            <textarea class="note-textarea" id="inpNotaSeduta" placeholder="Sensazioni, energia o cose da ricordare la prossima volta...">${escapeHtml(r.nota)}</textarea>
+          </article>
+
+          <button type="button" class="btn btn-primary" id="btnChiudiRiepilogo">Chiudi</button>
         </section>
       `;
 
-      document.getElementById("btnTornaHome").addEventListener("click", () => {
+      const inpNota = document.getElementById("inpNotaSeduta");
+      async function salvaNotaSeduta() {
+        const testo = inpNota.value.trim();
+        r.nota = testo;
+        const sed = stato.sedute.find((s) => s.id === r.sedutaId);
+        if (sed) {
+          sed.nota = testo;
+          await dbPut("sedute", sed);
+        }
+      }
+
+      inpNota.addEventListener("blur", salvaNotaSeduta);
+
+      document.getElementById("btnChiudiRiepilogo").addEventListener("click", async () => {
+        await salvaNotaSeduta();
         stato.riepilogoUltimo = null;
         window.location.hash = "#allena";
       });
@@ -4306,13 +5102,13 @@
           renderRiepilogo();
           break;
         case "esercizi":
-          renderSchermataInArrivo("Esercizi", "In arrivo. Catalogo pronto con " + stato.esercizi.length + " esercizi.", false, false);
+          renderSchermataInArrivo("Esercizi", "In arrivo al passo 5. Catalogo pronto con " + stato.esercizi.length + " esercizi.", false, false);
           break;
         case "schede":
-          renderSchermataInArrivo("Schede", "In arrivo.", false, false);
+          renderSchermataInArrivo("Schede", "In arrivo al passo 6.", false, false);
           break;
         case "corpo":
-          renderSchermataInArrivo("Corpo", "In arrivo.", false, false);
+          renderSchermataInArrivo("Corpo", "In arrivo al passo 7.", false, false);
           break;
         case "impostazioni":
           await renderImpostazioni();
@@ -4353,11 +5149,12 @@
       }
     }
 
-    async function avviaTimerRecupero(secondi) {
+    async function avviaTimerRecupero(secondi, tipo) {
       const sa = stato.sedutaAttiva;
       if (!sa) return;
       const dur = Math.max(1, Math.round(secondi));
       sa.timerDurata = dur;
+      sa.timerTipo = tipo === "cambio" ? "cambio" : "serie";
       sa.timerFine = Date.now() + dur * 1000;
       sa.timerScadutoSegnalato = false;
       await salvaStatoSedutaAttiva();
@@ -4372,6 +5169,7 @@
       }
       if (stato.sedutaAttiva) {
         stato.sedutaAttiva.timerFine = null;
+        stato.sedutaAttiva.timerTipo = null;
         stato.sedutaAttiva.timerScadutoSegnalato = true;
         if (persisti) {
           await salvaStatoSedutaAttiva();
@@ -4397,10 +5195,11 @@
 
       if (!sa || !sa.timerFine) {
         if (card) card.classList.remove("attivo");
-        if (label) label.textContent = "Recupero";
         const ctx = getContestoSeduta();
+        const isFatto = ctx ? new Set(sa ? (sa.fattiIndici || []) : []).has(ctx.indice) : false;
         const recDefault = ctx && ctx.voce ? (Number(ctx.voce.recupero_sec) || 0) : 0;
-        if (digits) digits.textContent = formatDurataMinSec(recDefault);
+        if (label) label.textContent = isFatto ? "Pausa opzionale" : "Recupero";
+        if (digits) digits.textContent = formatDurataMinSec(isFatto ? PAUSA_CAMBIO_SEC : (recDefault || PAUSA_CAMBIO_SEC));
         if (ring) ring.setAttribute("stroke-dashoffset", "0");
         return;
       }
@@ -4411,20 +5210,22 @@
           window.clearInterval(stato.timerInterval);
           stato.timerInterval = null;
         }
+        const tipoFinito = sa.timerTipo || "serie";
         const dovevaSegnalare = !sa.timerScadutoSegnalato;
         sa.timerFine = null;
+        sa.timerTipo = null;
         sa.timerScadutoSegnalato = true;
         salvaStatoSedutaAttiva();
 
         if (card) card.classList.remove("attivo");
-        if (label) label.textContent = "Fine recupero";
+        if (label) label.textContent = tipoFinito === "cambio" ? "Fine pausa" : "Fine recupero";
         if (digits) digits.textContent = "0:00";
         if (ring) ring.setAttribute("stroke-dashoffset", circ.toFixed(1));
 
         if (dovevaSegnalare) {
           suonaTreBip();
           lampeggiaSchermo();
-          mostraToast("Recupero terminato!");
+          mostraToast(tipoFinito === "cambio" ? "Pausa cambio terminata!" : "Recupero serie terminato!");
         }
         return;
       }
@@ -4435,7 +5236,7 @@
       const offset = circ * (1 - perc);
 
       if (card) card.classList.add("attivo");
-      if (label) label.textContent = "In corso";
+      if (label) label.textContent = sa.timerTipo === "cambio" ? "Pausa cambio" : "Recupero serie";
       if (digits) digits.textContent = formatDurataMinSec(secRimasti);
       if (ring) ring.setAttribute("stroke-dashoffset", offset.toFixed(1));
     }
@@ -4670,6 +5471,9 @@
           const lbl = document.getElementById("lblUltimoBackup");
           if (lbl) {
             lbl.textContent = "Ultimo backup: " + formatDataItaliana(oggi);
+          }
+          if (stato.route === "allena") {
+            renderHome();
           }
           mostraToast("Backup esportato (" + nomeFile + ")");
         }
