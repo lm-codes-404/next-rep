@@ -26,7 +26,7 @@ Modello di voce:
 |---|---|---|---|---|
 | Progetto | Analisi, design, catalogo, DESIGN.md | Fatto | - | 2026-12-18 |
 | 0 | File di partenza su GitHub | Fatto | - | 2026-12-18 |
-| 1 | Prova tecnica | Da fare | 0.1.0 | - |
+| 1 | Prova tecnica | Fatto | 0.1.0 | 2026-12-18 |
 | 2 | Struttura, dati e backup | Da fare | 0.2.0 | - |
 | 3 | Home e allenamento in corso | Da fare | 0.3.0 | - |
 | 4 | Riepilogo, record, giorno giusto | Da fare | 0.4.0 | - |
@@ -37,6 +37,13 @@ Modello di voce:
 | 8 | Rifinitura e versione 1.0 | Da fare | 1.0.0 | - |
 
 ## Registro
+
+### 2026-12-18 · Passo 1 · versione 0.1.0 · fatto da: Gemini
+- Fatto: creata la mini-app di prova con design system scuro/arancione, font locali da `ASSET_BASE`, service worker offline (pre-cache + aggiornamento in background), manifest PWA e i 6 pulsanti di verifica (Stato, Suono, Timer 10 s, Schermo acceso, Esporta prova, Catalogo).
+- File: `index.html`, `sw.js`, `manifest.webmanifest`.
+- Prove iPhone: tutto ok. Installazione su schermata Home, modalità standalone, service worker attivo, memoria persistente, avvio offline con catalogo (49 esercizi), suono e timer udibili anche con interruttore silenzioso attivo (`audioSession = playback`), timer corretto dopo blocco schermo, wake lock e export da IndexedDB tramite `navigator.share({ files })` verificato dal file JSON prodotto (`"origine": "indexeddb"`).
+- Decisioni: database `next-rep` (v1) già inizializzato con tutti gli archivi della sezione 4.2 di `DESIGN.md` e record di prova salvato in `meta` (`chiave: "prova_passo_1"`) per evitare cambi di schema al passo 2; 3 bip sinusoidali (880, 880, 1175 Hz) e lampeggio di 1 secondo in arancione.
+- Aperto: nessuno. Confermate senza modifiche tutte le regole della sezione 6 di `DESIGN.md` (suono con silenzioso e salvataggio su File).
 
 ### 2026-12-18 · Progetto · fatto da: Claude, con l'utente
 - Fatto: analisi dell'app precedente (scheda in due giorni con storico dei carichi); scelta della strada a costo zero: app web installabile sulla Home dell'iPhone, ospitata su GitHub Pages, codice scritto con Gemini Canvas e caricato su GitHub, tutto dall'iPhone (app Gemini, Safari, app File).
