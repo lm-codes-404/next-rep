@@ -2650,6 +2650,91 @@
       opacity: 0.35;
     }
 
+    /* Passo 6: schede */
+    .sk-title {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 18px;
+      line-height: 1.15;
+      text-transform: uppercase;
+      margin: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .sk-link-sx {
+      align-self: flex-start;
+      padding-left: 0;
+    }
+
+    .sk-voci {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .sk-voce {
+      display: flex;
+      align-items: stretch;
+      gap: 6px;
+      background-color: var(--card-2);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      transition: transform 150ms ease;
+    }
+
+    .sk-voce.trascina {
+      position: relative;
+      z-index: 2;
+      transition: none;
+      border-color: var(--orange);
+      background-color: var(--card);
+    }
+
+    .sk-handle {
+      appearance: none;
+      flex-shrink: 0;
+      width: 44px;
+      min-height: 56px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: grab;
+      touch-action: none;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
+    .sk-voce-main {
+      appearance: none;
+      flex: 1;
+      min-width: 0;
+      min-height: 56px;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      text-align: left;
+      font: inherit;
+      padding: 10px 12px 10px 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 3px;
+      cursor: pointer;
+    }
+
+    .is-testo {
+      min-height: 140px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+    }
+
+    .btn:disabled {
+      opacity: 0.4;
+    }
+
     .sr-only {
       position: absolute;
       width: 1px;
@@ -2752,7 +2837,7 @@
     /* =====================================================================
        CONFIG
        ===================================================================== */
-    const APP_VERSION = "0.5.1";
+    const APP_VERSION = "0.6.0";
     const PAUSA_CAMBIO_DEFAULT_SEC = 180;
     const PAUSA_CAMBIO_MAX_SEC = 300;
     const PAUSA_CAMBIO_PASSO_SEC = 30;
@@ -3767,9 +3852,10 @@
             ${topbarHtml}
             <article class="coming-card">
               <span class="coming-badge">Nessuna scheda</span>
-              <h2 class="coming-title">Importa i tuoi dati</h2>
-              <p class="coming-text">Non c'è ancora una scheda attiva su questo iPhone. Vai nelle Impostazioni e importa il tuo file di backup.</p>
-              <button type="button" class="btn btn-primary" id="btnHomeVaiImp">Apri impostazioni</button>
+              <h2 class="coming-title">Crea la tua prima scheda</h2>
+              <p class="coming-text">Non c'è ancora una scheda attiva su questo dispositivo. Creala dal catalogo o importala, oppure ripristina un backup dalle Impostazioni.</p>
+              <button type="button" class="btn btn-primary" id="btnHomeCreaScheda">Crea la tua prima scheda</button>
+              <button type="button" class="btn btn-ghost" id="btnHomeVaiImp">Importa un backup</button>
             </article>
             ${backupBannerHtml}
           </section>
@@ -3779,6 +3865,9 @@
         });
         document.getElementById("btnHomeVaiImp").addEventListener("click", () => {
           window.location.hash = "#impostazioni";
+        });
+        document.getElementById("btnHomeCreaScheda").addEventListener("click", () => {
+          window.location.hash = "#schede";
         });
         const btnBH = document.getElementById("btnSalvaBackupHome");
         if (btnBH) btnBH.addEventListener("click", esportaBackupCompleto);
@@ -3875,7 +3964,9 @@
 
             ${proposta.nota ? `<p class="hero-note">${escapeHtml(proposta.nota)}</p>` : ""}
 
-            <button type="button" class="btn btn-dark" id="btnIniziaSeduta">Inizia</button>
+            ${totaleVoci > 0
+              ? `<button type="button" class="btn btn-dark" id="btnIniziaSeduta">Inizia</button>`
+              : `<button type="button" class="btn btn-dark" id="btnHomeAggiungiEs">Aggiungi esercizi</button>`}
           </article>
 
           ${altriHtml ? `<div class="alt-day-links">${altriHtml}</div>` : ""}
@@ -3908,9 +3999,19 @@
         });
       }
 
-      document.getElementById("btnIniziaSeduta").addEventListener("click", async () => {
-        await avviaNuovaSeduta(scheda, giornoMostrato);
-      });
+      const btnInizia = document.getElementById("btnIniziaSeduta");
+      if (btnInizia) {
+        btnInizia.addEventListener("click", async () => {
+          await avviaNuovaSeduta(scheda, giornoMostrato);
+        });
+      }
+      const btnAggEs = document.getElementById("btnHomeAggiungiEs");
+      if (btnAggEs) {
+        btnAggEs.addEventListener("click", () => {
+          stato.schedeGiorno = giornoMostrato.id;
+          window.location.hash = "#schede";
+        });
+      }
 
       document.querySelectorAll("[data-scegli-giorno]").forEach((btn) => {
         btn.addEventListener("click", () => {
@@ -4178,7 +4279,6 @@
           <summary class="advice-summary">
             <div class="advice-summary-left">
               <span class="advice-title">Consigli di esecuzione</span>
-              ${ex.attenzione_cervicale ? `<span class="badge-chip arancione">Attenzione cervicale</span>` : ""}
             </div>
             <svg class="advice-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <polyline points="6 9 12 15 18 9"></polyline>
@@ -4198,6 +4298,7 @@
       const esecuzione = Array.isArray(c.esecuzione) ? c.esecuzione.filter(Boolean) : [];
       const respirazione = c.respirazione || "";
       const errori = Array.isArray(c.errori) ? c.errori.filter(Boolean) : [];
+      const collo = typeof c.collo === "string" ? c.collo.trim() : "";
 
       let blocchiHtml = "";
       if (posizione) {
@@ -4229,6 +4330,14 @@
           <div class="advice-block">
             <strong>Errori comuni</strong>
             <ul>${errori.map((e) => `<li>${escapeHtml(e)}</li>`).join("")}</ul>
+          </div>
+        `;
+      }
+      if (collo) {
+        blocchiHtml += `
+          <div class="advice-block">
+            <strong>Collo</strong>
+            <p>${escapeHtml(collo)}</p>
           </div>
         `;
       }
@@ -5183,8 +5292,7 @@
 
     /* ---------------------------------------------------------------------
        SELETTORE ESERCIZI riutilizzabile (Sostituisci, Aggiungi extra, ...)
-       Consigliati in cima, ricerca per nome, chip dei gruppi e conferma
-       per gli esercizi con attenzione_cervicale: true.
+       Consigliati in cima, ricerca per nome e chip dei gruppi.
        --------------------------------------------------------------------- */
     function getEserciziSelezionabili() {
       return stato.esercizi
@@ -5226,18 +5334,8 @@
         gruppi.map((g) => chip(g, g + " (" + conteggi.get(g) + ")")).join("");
     }
 
-    // Prima alternativa consigliata e sicura per un esercizio con attenzione cervicale
-    function getAlternativaSicura(ex) {
-      const ids = ex && Array.isArray(ex.alternative) ? ex.alternative : [];
-      for (const id of ids) {
-        const alt = stato.eserciziById.get(id);
-        if (alt && !alt.archiviato && !alt.attenzione_cervicale) return alt;
-      }
-      return null;
-    }
-
     /* opz: { titolo, testo, sezioni: [{ titolo, ids, sub(id) }], titoloCatalogo,
-              attivoId, senzaAvviso: [id], nessunAvviso, escludi: [id], onScelta: async (id) => {},
+              attivoId, escludi: [id], onScelta: async (id) => {},
               onAnnulla: () => {} } */
     function apriSelettoreEsercizi(opz) {
       const lista = getEserciziSelezionabili();
@@ -5248,7 +5346,6 @@
       }
       const escludi = new Set(opz.escludi || []);
       const listaRicerca = lista.filter((ex) => !giaInCima.has(ex.id) && !escludi.has(ex.id));
-      const senzaAvviso = new Set(opz.senzaAvviso || []);
       const statoSel = { testo: "", gruppo: "" };
 
       const rigaHtml = (id, sub) => {
@@ -5260,7 +5357,6 @@
           <button type="button" class="alt-option-btn${attiva ? " attiva" : ""}" data-sel-ex="${escapeHtml(id)}">
             <span class="alt-option-name">${escapeHtml(nome)}</span>
             <span class="alt-option-sub">${escapeHtml(dettagli)}</span>
-            ${ex && ex.attenzione_cervicale ? `<span class="badge-chip arancione">Attenzione cervicale</span>` : ""}
           </button>
         `;
       };
@@ -5284,31 +5380,7 @@
         await opz.onScelta(id);
       }
 
-      function mostraAvvisoCervicale(id) {
-        const ex = stato.eserciziById.get(id);
-        const altEx = getAlternativaSicura(ex);
-        apriModale("Attenzione cervicale", `
-          <span class="badge-chip arancione badge-inizio">Attenzione cervicale</span>
-          <p class="modal-warning">${escapeHtml(ex.nome)} è segnalato come impegnativo per il collo e la cervicale.${altEx ? " Alternativa consigliata: " + escapeHtml(altEx.nome) + "." : " Mantieni il collo in posizione neutra."}</p>
-          <div class="modal-stack">
-            ${altEx ? `<button type="button" class="btn btn-primary" id="btnCervAlt">Usa alternativa</button>` : ""}
-            <button type="button" class="btn btn-secondary" id="btnCervComunque">Usa comunque</button>
-            <button type="button" class="btn btn-ghost" id="btnCervIndietro">Indietro</button>
-          </div>
-        `);
-        if (altEx) {
-          document.getElementById("btnCervAlt").addEventListener("click", () => concludi(altEx.id));
-        }
-        document.getElementById("btnCervComunque").addEventListener("click", () => concludi(id));
-        document.getElementById("btnCervIndietro").addEventListener("click", renderSelettore);
-      }
-
       function gestisciScelta(id) {
-        const ex = stato.eserciziById.get(id);
-        if (ex && ex.attenzione_cervicale && !opz.nessunAvviso && !senzaAvviso.has(id)) {
-          mostraAvvisoCervicale(id);
-          return;
-        }
         concludi(id);
       }
 
@@ -5385,7 +5457,6 @@
         testo: "Vale solo per questa seduta: la scheda non cambia e la registrazione va sull'esercizio svolto davvero.",
         sezioni,
         attivoId: exEffettivoId,
-        senzaAvviso: [isExtra ? exEffettivoId : exOriginaleId],
         onScelta: async (sceltaId) => {
           if (sceltaId === exEffettivoId) return;
           if (isExtra) {
@@ -6132,7 +6203,6 @@
         parti.push(`<span class="day-badge${cls}" aria-label="Nel giorno ${escapeHtml(g.id)} della scheda">${escapeHtml(g.id)}</span>`);
       }
       if (info.alternative.has(ex.id)) parti.push(`<span class="badge-chip">Alternativa</span>`);
-      if (ex.attenzione_cervicale) parti.push(`<span class="badge-chip arancione">Attenzione cervicale</span>`);
       if (isEsercizioPersonale(ex)) parti.push(`<span class="badge-chip">Personale</span>`);
       if (ex.archiviato) parti.push(`<span class="badge-chip">Archiviato</span>`);
       return parti.join("");
@@ -6259,6 +6329,7 @@
         esecuzione: Array.isArray(c.esecuzione) ? c.esecuzione.join("\n") : "",
         respirazione: c.respirazione || "",
         errori: Array.isArray(c.errori) ? c.errori.join("\n") : "",
+        collo: c.collo || "",
         video: exEsistente && exEsistente.video ? exEsistente.video : "",
         alternative: exEsistente && Array.isArray(exEsistente.alternative) ? exEsistente.alternative.slice() : []
       };
@@ -6273,7 +6344,7 @@
       }).join("");
       const gruppi = GRUPPI_MUSCOLARI.includes(bozza.gruppo) || !bozza.gruppo ? GRUPPI_MUSCOLARI : GRUPPI_MUSCOLARI.concat([bozza.gruppo]);
       const attrezzi = ATTREZZI.includes(bozza.attrezzo) || !bozza.attrezzo ? ATTREZZI : ATTREZZI.concat([bozza.attrezzo]);
-      const haConsigli = Boolean(bozza.posizione || bozza.esecuzione || bozza.respirazione || bozza.errori);
+      const haConsigli = Boolean(bozza.posizione || bozza.esecuzione || bozza.respirazione || bozza.errori || bozza.collo);
 
       const altHtml = bozza.alternative.length
         ? bozza.alternative.map((id) => {
@@ -6328,6 +6399,10 @@
               <span class="field-label">Errori comuni (uno per riga)</span>
               <textarea class="note-textarea form-textarea" id="frmErrori">${escapeHtml(bozza.errori)}</textarea>
             </label>
+            <label class="form-field">
+              <span class="field-label">Collo</span>
+              <textarea class="note-textarea form-textarea" id="frmCollo" placeholder="Es. spalle basse, mento leggermente rientrato">${escapeHtml(bozza.collo)}</textarea>
+            </label>
           </div>
         </details>
         <label class="form-field">
@@ -6355,6 +6430,7 @@
         bozza.esecuzione = document.getElementById("frmEsecuzione").value;
         bozza.respirazione = document.getElementById("frmRespirazione").value;
         bozza.errori = document.getElementById("frmErrori").value;
+        bozza.collo = document.getElementById("frmCollo").value;
         bozza.video = document.getElementById("frmVideo").value;
       };
 
@@ -6374,7 +6450,6 @@
           testo: "Esercizio da proporre al posto di questo quando la macchina è occupata.",
           titoloCatalogo: "Catalogo ed esercizi personali",
           escludi: [exEsistente ? exEsistente.id : ""].concat(bozza.alternative),
-          nessunAvviso: true,
           onScelta: async (id) => {
             if (!bozza.alternative.includes(id)) bozza.alternative.push(id);
             renderModuloEsercizio(bozza, exEsistente);
@@ -6442,7 +6517,8 @@
           posizione: bozza.posizione.trim(),
           esecuzione: righe(bozza.esecuzione),
           respirazione: bozza.respirazione.trim(),
-          errori: righe(bozza.errori)
+          errori: righe(bozza.errori),
+          collo: bozza.collo.trim()
         }),
         video: bozza.video.trim(),
         alternative: bozza.alternative.filter((a) => a !== id)
@@ -6550,7 +6626,6 @@
 
       const info = getInfoSchedaAttivaPerEsercizi();
       const badges = renderBadgeEsercizioHtml(ex, info);
-      const altSicura = ex.attenzione_cervicale ? getAlternativaSicura(ex) : null;
       const foto = getFotoEsercizio(ex.id);
       const videoUrl = getVideoEsercizio(ex);
       const haVideoPersonale = Boolean(stato.videoPersonali && stato.videoPersonali[ex.id]);
@@ -6563,14 +6638,6 @@
           ${topbarHtml([ex.gruppo, ex.attrezzo].filter(Boolean).join(" · "))}
           <h1 class="detail-title">${escapeHtml(ex.nome)}</h1>
           ${badges ? `<div class="ex-badges">${badges}</div>` : ""}
-
-          ${ex.attenzione_cervicale ? `
-            <article class="card-soft">
-              <span class="badge-chip arancione badge-inizio">Attenzione cervicale</span>
-              <p class="card-text">Esercizio impegnativo per collo e cervicale: tieni il collo in posizione neutra${altSicura ? " oppure scegli l'alternativa consigliata." : "."}</p>
-              ${altSicura ? `<button type="button" class="btn btn-primary" data-apri-ex="${escapeHtml(altSicura.id)}">${escapeHtml(altSicura.nome)}</button>` : ""}
-            </article>
-          ` : ""}
 
           <div class="ex-media-box" id="detMediaBox">
             <img id="detMediaImg" src="${escapeHtml(ASSET_BASE + "img/" + encodeURIComponent(ex.id) + ".jpg")}" alt="${escapeHtml(ex.nome)}: posizione iniziale e finale">
@@ -7170,6 +7237,1121 @@
       });
     }
 
+    /* ---------------------------------------------------------------------
+       SCHEDE (#schede) — sezioni 4.2, 4.3b, 5.6
+       Le modifiche alla scheda attiva valgono da subito, anche per la seduta
+       in corso: lo stato della seduta (indici) viene riallineato.
+       --------------------------------------------------------------------- */
+    const RUOLI_GIORNO = [
+      { val: "base", label: "Base" },
+      { val: "complementare", label: "Complementare" },
+      { val: "", label: "Nessuno" }
+    ];
+    const RECUPERI_SEC = [0, 30, 45, 60, 75, 90, 120, 150, 180, 240];
+    const LETTERE_GIORNI = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+
+    const ICONA_MANIGLIA = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="5" y1="8" x2="19" y2="8"></line><line x1="5" y1="12" x2="19" y2="12"></line><line x1="5" y1="16" x2="19" y2="16"></line></svg>`;
+
+    function etichettaRuolo(ruolo) {
+      if (ruolo === "base") return "Base";
+      if (ruolo === "complementare") return "Complementare";
+      return "";
+    }
+
+    function dataIeriIso() {
+      const d = new Date();
+      d.setDate(d.getDate() - 1);
+      return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    }
+
+    function nuovoIdScheda() {
+      return "scheda-" + Date.now().toString(36);
+    }
+
+    function getSchedeArchiviate() {
+      const attiva = getSchedaAttiva();
+      return stato.schede
+        .filter((s) => s && s !== attiva)
+        .sort((a, b) => String(b.inizio || "").localeCompare(String(a.inizio || "")));
+    }
+
+    function getGiornoSchedeSelezionato(scheda) {
+      const giorni = Array.isArray(scheda.giorni) ? scheda.giorni : [];
+      return giorni.find((g) => g.id === stato.schedeGiorno) || giorni[0] || null;
+    }
+
+    function prossimaLetteraGiorno(scheda) {
+      const usati = new Set((scheda.giorni || []).map((g) => g.id));
+      for (const l of LETTERE_GIORNI) {
+        if (!usati.has(l)) return l;
+      }
+      return "G" + Date.now().toString(36);
+    }
+
+    async function salvaScheda(scheda) {
+      await dbPut("schede", scheda);
+      const idx = stato.schede.findIndex((s) => s.id === scheda.id);
+      if (idx >= 0) {
+        stato.schede[idx] = scheda;
+      } else {
+        stato.schede.push(scheda);
+      }
+      stato.conteggi.schede = stato.schede.length;
+    }
+
+    // Valori base di una voce nuova in scheda (regole della fonte di allenamento)
+    function creaVoceScheda(ex) {
+      const tipo = getTipoEsercizio(ex);
+      if (tipo === "tempo") {
+        return { esercizio: ex.id, serie: 3, rip_min: null, rip_max: null, tempo: { massimo: true }, recupero_sec: 60, opzionale: false };
+      }
+      if (tipo === "cardio") {
+        return { esercizio: ex.id, serie: 1, rip_min: null, rip_max: null, tempo: { min_minuti: 5, max_minuti: 10 }, recupero_sec: 0, opzionale: false };
+      }
+      if (tipo === "rip" || ex.gruppo === "Addome") {
+        return { esercizio: ex.id, serie: 3, rip_min: 10, rip_max: 12, recupero_sec: 60, opzionale: false };
+      }
+      return { esercizio: ex.id, serie: 3, rip_min: 8, rip_max: 10, recupero_sec: 90, opzionale: false };
+    }
+
+    /* Applica una modifica alle voci di un giorno. Se la seduta in corso usa quel
+       giorno, riallinea gli indici (fatti, serie spuntate, registrazioni, esercizio
+       mostrato) seguendo gli oggetti voce, che restano gli stessi. */
+    async function modificaVociGiorno(scheda, giorno, modifica) {
+      if (!Array.isArray(giorno.voci)) giorno.voci = [];
+      const vecchie = giorno.voci.slice();
+      modifica(giorno.voci);
+      const nuove = giorno.voci;
+
+      const sa = stato.sedutaAttiva;
+      if (sa && sa.scheda === scheda.id && sa.giorno === giorno.id) {
+        const nExtra = Array.isArray(sa.extraVoci) ? sa.extraVoci.length : 0;
+        if (nuove.length + nExtra === 0) {
+          giorno.voci = vecchie;
+          mostraToast("L'allenamento in corso deve avere almeno un esercizio");
+          return false;
+        }
+        const mappa = (chiave) => {
+          const i = Number(chiave);
+          if (i < vecchie.length) return nuove.indexOf(vecchie[i]);
+          return nuove.length + (i - vecchie.length);
+        };
+        const rimappa = (obj) => {
+          const out = {};
+          for (const [k, v] of Object.entries(obj || {})) {
+            const j = mappa(k);
+            if (j >= 0) out[j] = v;
+          }
+          return out;
+        };
+        sa.serieFattiPerIndice = rimappa(sa.serieFattiPerIndice);
+        sa.registrazioniPerIndice = rimappa(sa.registrazioniPerIndice);
+        sa.fattiIndici = (sa.fattiIndici || []).map(mappa).filter((j) => j >= 0);
+        const vecchioIndice = sa.indice || 0;
+        let nuovoIndice = mappa(vecchioIndice);
+        if (nuovoIndice < 0) nuovoIndice = vecchioIndice;
+        sa.indice = Math.max(0, Math.min(nuovoIndice, nuove.length + nExtra - 1));
+        stato.bozzaChiave = null;
+        stato.bozzaInput = null;
+        await salvaStatoSedutaAttiva();
+      }
+      await salvaScheda(scheda);
+      return true;
+    }
+
+    function rinfrescaSchede() {
+      const y = window.scrollY;
+      renderSchede();
+      window.scrollTo(0, y);
+    }
+
+    function renderSchede() {
+      const root = document.getElementById("appRoot");
+      const scheda = getSchedaAttiva();
+      const archiviate = getSchedeArchiviate();
+
+      const azioniHtml = (conVersione) => `
+        <div class="modal-stack">
+          ${conVersione ? `<button type="button" class="btn btn-secondary" id="btnSkVersione">Nuova versione</button>` : ""}
+          <button type="button" class="btn btn-secondary" id="btnSkImporta">Importa scheda</button>
+          <button type="button" class="btn btn-secondary" id="btnSkPrompt">Copia prompt AI</button>
+          <button type="button" class="btn btn-ghost" id="btnSkNuova">Nuova scheda</button>
+        </div>
+      `;
+
+      const archivioHtml = archiviate.length ? `
+        <p class="section-label">Archivio</p>
+        <div class="lib-lista">
+          ${archiviate.map((s) => `
+            <button type="button" class="lib-card" data-sk-archivio="${escapeHtml(s.id)}">
+              <span class="lib-info">
+                <span class="lib-name">${escapeHtml(s.nome || "Scheda")} · v${escapeHtml(String(s.versione || 1))}</span>
+                <span class="lib-sub">${escapeHtml(formatDataItaliana(s.inizio))} - ${escapeHtml(s.fine ? formatDataItaliana(s.fine) : "-")}</span>
+              </span>
+              <span class="lib-chevron">${ICONA_AVANTI}</span>
+            </button>
+          `).join("")}
+        </div>
+      ` : "";
+
+      if (!scheda) {
+        root.innerHTML = `
+          <section class="screen">
+            <header class="topbar"><h1 class="screen-title">Schede</h1></header>
+            <article class="coming-card">
+              <span class="coming-badge">Nessuna scheda</span>
+              <h2 class="coming-title">Crea la tua prima scheda</h2>
+              <p class="coming-text">Creala da zero scegliendo gli esercizi dal catalogo, oppure importala da un file creato con un'AI usando "Copia prompt AI".</p>
+            </article>
+            ${azioniHtml(false)}
+            ${archivioHtml}
+          </section>
+        `;
+        collegaAzioniSchede(null);
+        return;
+      }
+
+      if (!Array.isArray(scheda.giorni)) scheda.giorni = [];
+      const giorno = getGiornoSchedeSelezionato(scheda);
+      const sa = stato.sedutaAttiva;
+      const sedutaQui = Boolean(sa && sa.scheda === scheda.id);
+
+      const chipGiorniHtml = scheda.giorni.map((g) => {
+        const ruolo = etichettaRuolo(g.ruolo);
+        return `<button type="button" class="filter-chip${giorno && g.id === giorno.id ? " attivo" : ""}" data-sk-giorno="${escapeHtml(g.id)}">${escapeHtml(g.id)}${ruolo ? " · " + escapeHtml(ruolo) : ""}</button>`;
+      }).join("") + `<button type="button" class="filter-chip" id="btnSkAggiungiGiorno" aria-label="Aggiungi un giorno">+ Giorno</button>`;
+
+      let giornoHtml = "";
+      if (giorno) {
+        const voci = Array.isArray(giorno.voci) ? giorno.voci : [];
+        const righe = voci.map((v, i) => {
+          const ex = stato.eserciziById.get(v.esercizio) || { id: v.esercizio, nome: v.esercizio, tipo: "peso" };
+          const sub = formatObiettivoVoce(v, ex) + " · " + formatRecuperoBreve(Number(v.recupero_sec) || 0);
+          return `
+            <div class="sk-voce" data-sk-idx="${i}">
+              <button type="button" class="sk-handle" aria-label="Trascina per spostare ${escapeHtml(ex.nome)}">${ICONA_MANIGLIA}</button>
+              <button type="button" class="sk-voce-main" data-sk-voce="${i}">
+                <span class="lib-name">${escapeHtml(ex.nome)}</span>
+                <span class="lib-sub">${escapeHtml(sub)}</span>
+                ${v.opzionale || ex.archiviato ? `
+                  <span class="lib-badges">
+                    ${v.opzionale ? `<span class="badge-chip">Opzionale</span>` : ""}
+                    ${ex.archiviato ? `<span class="badge-chip">Archiviato</span>` : ""}
+                  </span>
+                ` : ""}
+              </button>
+            </div>
+          `;
+        }).join("");
+        giornoHtml = `
+          <article class="card">
+            <div class="card-head-row">
+              <h2 class="card-title">${escapeHtml(giorno.nome || "Giorno " + giorno.id)}</h2>
+              <button type="button" class="mini-pill-btn" id="btnSkModGiorno">Modifica giorno</button>
+            </div>
+            ${giorno.focus || etichettaRuolo(giorno.ruolo) ? `<p class="card-text">${escapeHtml([etichettaRuolo(giorno.ruolo), giorno.focus].filter(Boolean).join(" · "))}</p>` : ""}
+            <div class="sk-voci" id="skVoci">
+              ${righe || `<p class="card-text">Nessun esercizio in questo giorno.</p>`}
+            </div>
+            ${voci.length > 1 ? `<p class="chart-note">Tieni premuta la maniglia a sinistra e trascina per cambiare l'ordine. Tocca un esercizio per modificarlo.</p>` : ""}
+            <button type="button" class="btn btn-primary" id="btnSkAggiungi">+ Aggiungi esercizio</button>
+          </article>
+        `;
+      }
+
+      root.innerHTML = `
+        <section class="screen">
+          <header class="topbar"><h1 class="screen-title">Schede</h1></header>
+          <article class="card">
+            <div class="card-head-row">
+              <h2 class="sk-title">${escapeHtml(scheda.nome || "Scheda")}</h2>
+              <span class="badge-chip arancione">Attiva</span>
+            </div>
+            <p class="card-text">Versione ${escapeHtml(String(scheda.versione || 1))} · dal ${escapeHtml(formatDataItaliana(scheda.inizio))}</p>
+            ${scheda.descrizione ? `<p class="card-text">${escapeHtml(scheda.descrizione)}</p>` : ""}
+            <button type="button" class="link-btn link-btn-accent sk-link-sx" id="btnSkModScheda">Modifica nome e descrizione</button>
+          </article>
+          ${sedutaQui ? `
+            <article class="card-soft">
+              <p class="card-text">Allenamento in corso: le modifiche a questa scheda valgono anche per la seduta di oggi.</p>
+            </article>
+          ` : ""}
+          <div class="chip-scroll" id="skGiorni">${chipGiorniHtml}</div>
+          ${giornoHtml}
+          ${azioniHtml(true)}
+          ${archivioHtml}
+        </section>
+      `;
+
+      document.getElementById("skGiorni").addEventListener("click", (event) => {
+        const chip = event.target.closest("[data-sk-giorno]");
+        if (!chip) return;
+        stato.schedeGiorno = chip.dataset.skGiorno;
+        rinfrescaSchede();
+      });
+      document.getElementById("btnSkAggiungiGiorno").addEventListener("click", () => aggiungiGiornoScheda(scheda));
+      document.getElementById("btnSkModScheda").addEventListener("click", () => apriModaleDatiScheda(scheda));
+
+      if (giorno) {
+        document.getElementById("btnSkModGiorno").addEventListener("click", () => apriModaleGiorno(scheda, giorno));
+        document.getElementById("btnSkAggiungi").addEventListener("click", () => apriAggiungiVoceScheda(scheda, giorno));
+        document.querySelectorAll("[data-sk-voce]").forEach((btn) => {
+          btn.addEventListener("click", () => apriModaleVoceScheda(scheda, giorno, Number(btn.dataset.skVoce)));
+        });
+        abilitaRiordinoVoci(document.getElementById("skVoci"), async (da, a) => {
+          const ok = await modificaVociGiorno(scheda, giorno, (voci) => {
+            const [voce] = voci.splice(da, 1);
+            voci.splice(a, 0, voce);
+          });
+          if (ok) {
+            rinfrescaSchede();
+            mostraToast("Ordine aggiornato");
+          }
+        });
+      }
+
+      collegaAzioniSchede(scheda);
+    }
+
+    function collegaAzioniSchede(scheda) {
+      const btnVersione = document.getElementById("btnSkVersione");
+      if (btnVersione && scheda) {
+        btnVersione.addEventListener("click", () => apriModaleNuovaVersione(scheda));
+      }
+      document.getElementById("btnSkImporta").addEventListener("click", apriModaleImportaScheda);
+      document.getElementById("btnSkPrompt").addEventListener("click", copiaPromptAi);
+      document.getElementById("btnSkNuova").addEventListener("click", apriModaleNuovaScheda);
+      document.querySelectorAll("[data-sk-archivio]").forEach((btn) => {
+        btn.addEventListener("click", () => apriModaleSchedaArchiviata(btn.dataset.skArchivio));
+      });
+    }
+
+    /* Riordino trascinando la maniglia: Pointer Events, funziona col dito su iPhone */
+    function abilitaRiordinoVoci(cont, onRiordina) {
+      if (!cont) return;
+      cont.querySelectorAll(".sk-handle").forEach((maniglia) => {
+        maniglia.addEventListener("pointerdown", (event) => {
+          if (event.button !== undefined && event.button !== 0) return;
+          const righe = Array.from(cont.querySelectorAll(".sk-voce"));
+          const riga = maniglia.closest(".sk-voce");
+          const da = righe.indexOf(riga);
+          if (da < 0 || righe.length < 2) return;
+          event.preventDefault();
+          try {
+            maniglia.setPointerCapture(event.pointerId);
+          } catch (err) {
+            // Ignora
+          }
+          const rects = righe.map((r) => r.getBoundingClientRect());
+          const passo = rects.length > 1 ? Math.abs(rects[1].top - rects[0].top) : rects[da].height + 8;
+          const startY = event.clientY;
+          let a = da;
+          riga.classList.add("trascina");
+
+          const muovi = (ev) => {
+            const dy = ev.clientY - startY;
+            riga.style.transform = "translateY(" + dy + "px)";
+            const centro = rects[da].top + rects[da].height / 2 + dy;
+            a = da;
+            for (let i = 0; i < da; i++) {
+              if (centro < rects[i].top + rects[i].height / 2) {
+                a = i;
+                break;
+              }
+            }
+            for (let i = rects.length - 1; i > da; i--) {
+              if (centro > rects[i].top + rects[i].height / 2) {
+                a = i;
+                break;
+              }
+            }
+            righe.forEach((r, i) => {
+              if (i === da) return;
+              let s = 0;
+              if (a > da && i > da && i <= a) s = -passo;
+              if (a < da && i >= a && i < da) s = passo;
+              r.style.transform = s ? "translateY(" + s + "px)" : "";
+            });
+          };
+          const fine = () => {
+            maniglia.removeEventListener("pointermove", muovi);
+            maniglia.removeEventListener("pointerup", fine);
+            maniglia.removeEventListener("pointercancel", fine);
+            righe.forEach((r) => {
+              r.style.transform = "";
+              r.classList.remove("trascina");
+            });
+            if (a !== da) onRiordina(da, a);
+          };
+          maniglia.addEventListener("pointermove", muovi);
+          maniglia.addEventListener("pointerup", fine);
+          maniglia.addEventListener("pointercancel", fine);
+        });
+      });
+    }
+
+    function apriAggiungiVoceScheda(scheda, giorno) {
+      const giaPresenti = (giorno.voci || []).map((v) => v.esercizio);
+      apriSelettoreEsercizi({
+        titolo: "Aggiungi a " + (giorno.nome || "giorno " + giorno.id),
+        testo: "Scegli l'esercizio da aggiungere in fondo al giorno. Puoi poi spostarlo trascinandolo.",
+        titoloCatalogo: "Catalogo ed esercizi personali",
+        escludi: giaPresenti,
+        onScelta: async (id) => {
+          const ex = stato.eserciziById.get(id);
+          if (!ex) return;
+          const ok = await modificaVociGiorno(scheda, giorno, (voci) => {
+            voci.push(creaVoceScheda(ex));
+          });
+          if (ok) {
+            rinfrescaSchede();
+            mostraToast("Aggiunto: " + ex.nome);
+          }
+        }
+      });
+    }
+
+    function apriModaleVoceScheda(scheda, giorno, indice) {
+      const voce = giorno.voci && giorno.voci[indice];
+      if (!voce) return;
+      const ex = stato.eserciziById.get(voce.esercizio) || { id: voce.esercizio, nome: voce.esercizio, tipo: "peso" };
+      const tipo = getTipoEsercizio(ex);
+      const recuperi = RECUPERI_SEC.includes(Number(voce.recupero_sec)) ? RECUPERI_SEC : RECUPERI_SEC.concat([Number(voce.recupero_sec) || 0]).sort((x, y) => x - y);
+      const campo = (id, etichetta, valore, unita) => `
+        <label class="form-field">
+          <span class="field-label">${escapeHtml(etichetta)}</span>
+          <span class="field-input-box">
+            <input type="text" inputmode="numeric" class="field-input" id="${id}" value="${escapeHtml(valore === null || valore === undefined ? "" : String(valore))}">
+            <span class="field-unit">${escapeHtml(unita)}</span>
+          </span>
+        </label>
+      `;
+      let campiHtml = "";
+      if (tipo === "cardio") {
+        const t = voce.tempo || {};
+        campiHtml = `
+          <div class="two-col-fields">
+            ${campo("vsMinMin", "Minuti da", t.min_minuti || 5, "min")}
+            ${campo("vsMinMax", "Minuti a", t.max_minuti || t.min_minuti || 10, "min")}
+          </div>
+        `;
+      } else if (tipo === "tempo") {
+        campiHtml = `
+          ${campo("vsSerie", "Serie", voce.serie || 3, "serie")}
+          <p class="card-text">Ogni serie dura il più possibile (tempo massimo).</p>
+        `;
+      } else {
+        campiHtml = `
+          ${campo("vsSerie", "Serie", voce.serie || 3, "serie")}
+          <div class="two-col-fields">
+            ${campo("vsRipMin", "Ripetizioni da", voce.rip_min || voce.rip_max || "", "rip")}
+            ${campo("vsRipMax", "Ripetizioni a", voce.rip_max || voce.rip_min || "", "rip")}
+          </div>
+        `;
+      }
+
+      apriModale(ex.nome, `
+        ${campiHtml}
+        <div class="two-col-fields">
+          <label class="form-field">
+            <span class="field-label">Recupero</span>
+            <select class="form-select" id="vsRecupero">
+              ${recuperi.map((s) => `<option value="${s}"${s === (Number(voce.recupero_sec) || 0) ? " selected" : ""}>${escapeHtml(s === 0 ? "Nessuno" : formatRecuperoBreve(s))}</option>`).join("")}
+            </select>
+          </label>
+          <label class="form-field">
+            <span class="field-label">Opzionale</span>
+            <select class="form-select" id="vsOpzionale">
+              <option value="no"${voce.opzionale ? "" : " selected"}>No</option>
+              <option value="si"${voce.opzionale ? " selected" : ""}>Sì</option>
+            </select>
+          </label>
+        </div>
+        <p class="modal-warning" id="vsErrore" hidden></p>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" id="vsSu"${indice === 0 ? " disabled" : ""}>Sposta su</button>
+          <button type="button" class="btn btn-ghost" id="vsGiu"${indice >= giorno.voci.length - 1 ? " disabled" : ""}>Sposta giù</button>
+        </div>
+        <div class="modal-stack">
+          <button type="button" class="btn btn-primary" id="vsSalva">Salva</button>
+          <button type="button" class="btn btn-secondary" id="vsDettaglio">Apri dettaglio esercizio</button>
+          <button type="button" class="btn btn-secondary" id="vsRimuovi">Rimuovi dal giorno</button>
+          <button type="button" class="btn btn-ghost" id="vsAnnulla">Annulla</button>
+        </div>
+      `);
+
+      const leggiIntero = (id, min, max) => {
+        const el = document.getElementById(id);
+        if (!el) return null;
+        const n = parseNumeroLocale(el.value);
+        if (Number.isNaN(n)) return NaN;
+        const r = Math.round(n);
+        return r < min || r > max ? NaN : r;
+      };
+      const errore = (testo) => {
+        const el = document.getElementById("vsErrore");
+        el.textContent = testo;
+        el.hidden = false;
+      };
+      const sposta = async (delta) => {
+        const nuovo = indice + delta;
+        const ok = await modificaVociGiorno(scheda, giorno, (voci) => {
+          const [v] = voci.splice(indice, 1);
+          voci.splice(nuovo, 0, v);
+        });
+        if (ok) {
+          rinfrescaSchede();
+          apriModaleVoceScheda(scheda, giorno, nuovo);
+        }
+      };
+
+      document.getElementById("vsAnnulla").addEventListener("click", chiudiModale);
+      document.getElementById("vsSu").addEventListener("click", () => sposta(-1));
+      document.getElementById("vsGiu").addEventListener("click", () => sposta(1));
+      document.getElementById("vsDettaglio").addEventListener("click", () => {
+        chiudiModale();
+        window.location.hash = "#esercizio/" + encodeURIComponent(ex.id);
+      });
+      document.getElementById("vsRimuovi").addEventListener("click", async () => {
+        const ok = await modificaVociGiorno(scheda, giorno, (voci) => {
+          voci.splice(indice, 1);
+        });
+        if (ok) {
+          chiudiModale();
+          rinfrescaSchede();
+          mostraToast("Rimosso: " + ex.nome);
+        }
+      });
+      document.getElementById("vsSalva").addEventListener("click", async () => {
+        const agg = {};
+        if (tipo === "cardio") {
+          const mMin = leggiIntero("vsMinMin", 1, 180);
+          const mMax = leggiIntero("vsMinMax", 1, 180);
+          if (Number.isNaN(mMin) || Number.isNaN(mMax) || mMax < mMin) {
+            errore("Minuti non validi: il secondo valore deve essere uguale o maggiore del primo.");
+            return;
+          }
+          agg.serie = 1;
+          agg.rip_min = null;
+          agg.rip_max = null;
+          agg.tempo = { min_minuti: mMin, max_minuti: mMax };
+        } else {
+          const serie = leggiIntero("vsSerie", 1, 10);
+          if (Number.isNaN(serie)) {
+            errore("Le serie vanno da 1 a 10.");
+            return;
+          }
+          agg.serie = serie;
+          if (tipo === "tempo") {
+            agg.rip_min = null;
+            agg.rip_max = null;
+            agg.tempo = { massimo: true };
+          } else {
+            const rMin = leggiIntero("vsRipMin", 1, 50);
+            const rMax = leggiIntero("vsRipMax", 1, 50);
+            if (Number.isNaN(rMin) || Number.isNaN(rMax) || rMax < rMin) {
+              errore("Ripetizioni non valide: da 1 a 50, il secondo valore uguale o maggiore del primo.");
+              return;
+            }
+            agg.rip_min = rMin;
+            agg.rip_max = rMax;
+          }
+        }
+        agg.recupero_sec = Number(document.getElementById("vsRecupero").value) || 0;
+        agg.opzionale = document.getElementById("vsOpzionale").value === "si";
+        // Modifica sullo stesso oggetto voce: la seduta in corso resta allineata
+        await modificaVociGiorno(scheda, giorno, () => {
+          if (tipo !== "cardio" && tipo !== "tempo") delete voce.tempo;
+          Object.assign(voce, agg);
+        });
+        chiudiModale();
+        rinfrescaSchede();
+        mostraToast("Esercizio aggiornato");
+      });
+    }
+
+    async function aggiungiGiornoScheda(scheda) {
+      const lettera = prossimaLetteraGiorno(scheda);
+      scheda.giorni.push({ id: lettera, nome: "Allenamento " + lettera, focus: "", voci: [] });
+      await salvaScheda(scheda);
+      stato.schedeGiorno = lettera;
+      rinfrescaSchede();
+      mostraToast("Aggiunto il giorno " + lettera);
+    }
+
+    function apriModaleGiorno(scheda, giorno) {
+      const sa = stato.sedutaAttiva;
+      const inUso = Boolean(sa && sa.scheda === scheda.id && sa.giorno === giorno.id);
+      const puoEliminare = scheda.giorni.length > 1 && !inUso;
+      apriModale("Giorno " + giorno.id, `
+        <label class="form-field">
+          <span class="field-label">Nome</span>
+          <input type="text" class="search-input" id="mgNome" maxlength="40" value="${escapeHtml(giorno.nome || "")}">
+        </label>
+        <label class="form-field">
+          <span class="field-label">Focus (facoltativo)</span>
+          <input type="text" class="search-input" id="mgFocus" maxlength="60" placeholder="Es. Petto, dorso, braccia" value="${escapeHtml(giorno.focus || "")}">
+        </label>
+        <label class="form-field">
+          <span class="field-label">Ruolo</span>
+          <select class="form-select" id="mgRuolo">
+            ${RUOLI_GIORNO.map((r) => `<option value="${r.val}"${(giorno.ruolo || "") === r.val ? " selected" : ""}>${escapeHtml(r.label)}</option>`).join("")}
+          </select>
+        </label>
+        <p class="card-text">Base: il giorno da fare se vai una volta sola nella settimana. Complementare: la seconda seduta.</p>
+        <div class="modal-stack">
+          <button type="button" class="btn btn-primary" id="mgSalva">Salva</button>
+          ${scheda.giorni.length > 1 ? `<button type="button" class="btn btn-secondary" id="mgElimina"${puoEliminare ? "" : " disabled"}>Elimina giorno</button>` : ""}
+          ${scheda.giorni.length > 1 && inUso ? `<p class="card-text">Non puoi eliminarlo durante l'allenamento in corso su questo giorno.</p>` : ""}
+          <button type="button" class="btn btn-ghost" id="mgAnnulla">Annulla</button>
+        </div>
+      `);
+      document.getElementById("mgAnnulla").addEventListener("click", chiudiModale);
+      document.getElementById("mgSalva").addEventListener("click", async () => {
+        const nome = document.getElementById("mgNome").value.trim();
+        const ruolo = document.getElementById("mgRuolo").value;
+        giorno.nome = nome || "Allenamento " + giorno.id;
+        giorno.focus = document.getElementById("mgFocus").value.trim();
+        let spostato = "";
+        if (ruolo) {
+          // Un solo giorno per ruolo: chi lo aveva torna "nessuno"
+          for (const g of scheda.giorni) {
+            if (g !== giorno && g.ruolo === ruolo) {
+              delete g.ruolo;
+              spostato = g.id;
+            }
+          }
+          giorno.ruolo = ruolo;
+        } else {
+          delete giorno.ruolo;
+        }
+        await salvaScheda(scheda);
+        chiudiModale();
+        rinfrescaSchede();
+        mostraToast(spostato ? "Ruolo spostato dal giorno " + spostato : "Giorno aggiornato");
+      });
+      const btnEl = document.getElementById("mgElimina");
+      if (btnEl && puoEliminare) {
+        btnEl.addEventListener("click", () => {
+          apriModale("Eliminare il giorno " + giorno.id + "?", `
+            <p class="card-text">${escapeHtml(giorno.nome || "")} e i suoi ${(giorno.voci || []).length} esercizi verranno tolti dalla scheda. Lo storico non cambia.</p>
+            <div class="modal-actions">
+              <button type="button" class="btn btn-ghost" id="mgNoElimina">Annulla</button>
+              <button type="button" class="btn btn-primary" id="mgSiElimina">Elimina</button>
+            </div>
+          `);
+          document.getElementById("mgNoElimina").addEventListener("click", () => apriModaleGiorno(scheda, giorno));
+          document.getElementById("mgSiElimina").addEventListener("click", async () => {
+            scheda.giorni = scheda.giorni.filter((g) => g !== giorno);
+            await salvaScheda(scheda);
+            stato.schedeGiorno = scheda.giorni[0] ? scheda.giorni[0].id : null;
+            chiudiModale();
+            rinfrescaSchede();
+            mostraToast("Giorno eliminato");
+          });
+        });
+      }
+    }
+
+    function apriModaleDatiScheda(scheda) {
+      apriModale("Nome e descrizione", `
+        <label class="form-field">
+          <span class="field-label">Nome</span>
+          <input type="text" class="search-input" id="mdNome" maxlength="40" value="${escapeHtml(scheda.nome || "")}">
+        </label>
+        <label class="form-field">
+          <span class="field-label">Descrizione (facoltativa)</span>
+          <textarea class="note-textarea form-textarea" id="mdDescr" maxlength="200">${escapeHtml(scheda.descrizione || "")}</textarea>
+        </label>
+        <p class="modal-warning" id="mdErrore" hidden></p>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" id="mdAnnulla">Annulla</button>
+          <button type="button" class="btn btn-primary" id="mdSalva">Salva</button>
+        </div>
+      `);
+      document.getElementById("mdAnnulla").addEventListener("click", chiudiModale);
+      document.getElementById("mdSalva").addEventListener("click", async () => {
+        const nome = document.getElementById("mdNome").value.trim();
+        if (!nome) {
+          const el = document.getElementById("mdErrore");
+          el.textContent = "Scrivi il nome della scheda.";
+          el.hidden = false;
+          return;
+        }
+        scheda.nome = nome;
+        scheda.descrizione = document.getElementById("mdDescr").value.trim();
+        await salvaScheda(scheda);
+        chiudiModale();
+        rinfrescaSchede();
+        mostraToast("Scheda aggiornata");
+      });
+    }
+
+    // Archivia la scheda attiva (fine = ieri, mai prima dell'inizio) e attiva la nuova
+    async function attivaNuovaScheda(nuova) {
+      const oggi = dataOggiIso();
+      const precedente = getSchedaAttiva();
+      if (precedente && precedente.stato === "attiva") {
+        precedente.stato = "archiviata";
+        const ieri = dataIeriIso();
+        precedente.fine = precedente.inizio && ieri < precedente.inizio ? precedente.inizio : ieri;
+        await salvaScheda(precedente);
+      }
+      nuova.inizio = oggi;
+      nuova.fine = null;
+      nuova.stato = "attiva";
+      await salvaScheda(nuova);
+      stato.schedeGiorno = nuova.giorni && nuova.giorni[0] ? nuova.giorni[0].id : null;
+      stato.giornoHomeScelto = null;
+    }
+
+    function apriModaleNuovaVersione(scheda) {
+      const v = (Number(scheda.versione) || 1) + 1;
+      const sa = stato.sedutaAttiva;
+      apriModale("Nuova versione", `
+        <p class="card-text">Crea la versione ${v} di ${escapeHtml(scheda.nome || "questa scheda")}, uguale a quella attuale, attiva da oggi. La versione ${escapeHtml(String(scheda.versione || 1))} va in archivio con fine ieri. Lo storico non cambia.</p>
+        ${sa && sa.scheda === scheda.id ? `<p class="modal-warning">L'allenamento in corso resta sulla versione attuale.</p>` : ""}
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" id="nvAnnulla">Annulla</button>
+          <button type="button" class="btn btn-primary" id="nvCrea">Crea v${v}</button>
+        </div>
+      `);
+      document.getElementById("nvAnnulla").addEventListener("click", chiudiModale);
+      document.getElementById("nvCrea").addEventListener("click", async () => {
+        const copia = JSON.parse(JSON.stringify(scheda));
+        copia.id = nuovoIdScheda();
+        copia.versione = v;
+        await attivaNuovaScheda(copia);
+        chiudiModale();
+        rinfrescaSchede();
+        mostraToast("Versione " + v + " attiva");
+      });
+    }
+
+    function apriModaleNuovaScheda() {
+      const attiva = getSchedaAttiva();
+      apriModale("Nuova scheda", `
+        <label class="form-field">
+          <span class="field-label">Nome (obbligatorio)</span>
+          <input type="text" class="search-input" id="nsNome" maxlength="40" placeholder="Es. Upper body">
+        </label>
+        <label class="form-field">
+          <span class="field-label">Descrizione (facoltativa)</span>
+          <textarea class="note-textarea form-textarea" id="nsDescr" maxlength="200"></textarea>
+        </label>
+        <label class="form-field">
+          <span class="field-label">Giorni</span>
+          <select class="form-select" id="nsGiorni">
+            <option value="1">1 giorno (A base)</option>
+            <option value="2" selected>2 giorni (A base, B complementare)</option>
+            <option value="3">3 giorni (A base, B complementare, C)</option>
+          </select>
+        </label>
+        <p class="card-text">Dopo la creazione aggiungi gli esercizi dal catalogo, giorno per giorno.${attiva ? " La scheda attuale va in archivio; lo storico non cambia." : ""}</p>
+        <p class="modal-warning" id="nsErrore" hidden></p>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" id="nsAnnulla">Annulla</button>
+          <button type="button" class="btn btn-primary" id="nsCrea">Crea</button>
+        </div>
+      `);
+      document.getElementById("nsAnnulla").addEventListener("click", chiudiModale);
+      document.getElementById("nsCrea").addEventListener("click", async () => {
+        const nome = document.getElementById("nsNome").value.trim();
+        if (!nome) {
+          const el = document.getElementById("nsErrore");
+          el.textContent = "Scrivi il nome della scheda.";
+          el.hidden = false;
+          return;
+        }
+        const n = Number(document.getElementById("nsGiorni").value) || 2;
+        const giorni = [];
+        for (let i = 0; i < n; i++) {
+          const g = { id: LETTERE_GIORNI[i], nome: "Allenamento " + LETTERE_GIORNI[i], focus: "", voci: [] };
+          if (i === 0) g.ruolo = "base";
+          if (i === 1) g.ruolo = "complementare";
+          giorni.push(g);
+        }
+        await attivaNuovaScheda({
+          id: nuovoIdScheda(),
+          nome: nome,
+          versione: 1,
+          descrizione: document.getElementById("nsDescr").value.trim(),
+          giorni: giorni
+        });
+        chiudiModale();
+        if (stato.route === "schede") {
+          rinfrescaSchede();
+        } else {
+          window.location.hash = "#schede";
+        }
+        mostraToast("Scheda creata: aggiungi gli esercizi");
+      });
+    }
+
+    function apriModaleSchedaArchiviata(id) {
+      const s = stato.schede.find((x) => x.id === id);
+      if (!s) return;
+      const giorniHtml = (s.giorni || []).map((g) => `
+        <p class="section-label">${escapeHtml(g.id)} · ${escapeHtml(g.nome || "")}${etichettaRuolo(g.ruolo) ? " · " + escapeHtml(etichettaRuolo(g.ruolo)) : ""}</p>
+        <div class="reg-lista">
+          ${(g.voci || []).map((v) => {
+            const ex = stato.eserciziById.get(v.esercizio) || { nome: v.esercizio, tipo: "peso" };
+            return `
+              <div class="reg-row">
+                <div class="reg-info">
+                  <span class="reg-date">${escapeHtml(ex.nome)}</span>
+                  <span class="reg-serie">${escapeHtml(formatObiettivoVoce(v, ex) + " · " + formatRecuperoBreve(Number(v.recupero_sec) || 0) + (v.opzionale ? " · opzionale" : ""))}</span>
+                </div>
+              </div>
+            `;
+          }).join("") || `<p class="card-text">Nessun esercizio.</p>`}
+        </div>
+      `).join("");
+      apriModale((s.nome || "Scheda") + " · v" + (s.versione || 1), `
+        <p class="card-text">In archivio, sola lettura. Dal ${escapeHtml(formatDataItaliana(s.inizio))} al ${escapeHtml(s.fine ? formatDataItaliana(s.fine) : "-")}.</p>
+        ${s.descrizione ? `<p class="card-text">${escapeHtml(s.descrizione)}</p>` : ""}
+        ${giorniHtml}
+        <button type="button" class="btn btn-ghost" id="saChiudi">Chiudi</button>
+      `);
+      document.getElementById("saChiudi").addEventListener("click", chiudiModale);
+    }
+
+    /* ---------------------------------------------------------------------
+       IMPORTA SCHEDA (formato next-rep-scheda, sezione 4.3b) e PROMPT AI
+       --------------------------------------------------------------------- */
+    function estraiJsonDaTesto(testo) {
+      const t = String(testo || "").trim();
+      const inizio = t.indexOf("{");
+      const fine = t.lastIndexOf("}");
+      if (inizio < 0 || fine <= inizio) throw new Error("Nel testo non c'è un oggetto JSON.");
+      return JSON.parse(t.slice(inizio, fine + 1));
+    }
+
+    function interoLimitato(v, min, max, predefinito) {
+      const n = Number(v);
+      if (!Number.isFinite(n)) return predefinito;
+      return Math.min(max, Math.max(min, Math.round(n)));
+    }
+
+    // Controlla e normalizza un file next-rep-scheda. Ritorna { errori, scheda, nuovi, giaPresenti }
+    function validaSchedaImport(dati) {
+      const errori = [];
+      if (!dati || typeof dati !== "object") return { errori: ["Il contenuto non è un oggetto JSON."] };
+      if (dati.formato !== "next-rep-scheda") errori.push("Il campo \"formato\" deve essere \"next-rep-scheda\".");
+      if (Number(dati.versione_formato) !== 1) errori.push("Il campo \"versione_formato\" deve essere 1.");
+      const s = dati.scheda;
+      if (!s || typeof s !== "object") errori.push("Manca l'oggetto \"scheda\".");
+      if (errori.length) return { errori };
+      if (!Array.isArray(s.giorni) || !s.giorni.length) return { errori: ["La scheda deve avere almeno un giorno in \"giorni\"."] };
+
+      const nuovi = [];
+      const giaPresenti = [];
+      const idNuovi = new Set();
+      for (const n of (Array.isArray(dati.nuovi_esercizi) ? dati.nuovi_esercizi : [])) {
+        if (!n || typeof n !== "object" || typeof n.id !== "string" || !n.id.startsWith("mio-")) {
+          errori.push("Ogni esercizio in \"nuovi_esercizi\" deve avere un id che inizia con \"mio-\".");
+          continue;
+        }
+        if (!n.nome || typeof n.nome !== "string") {
+          errori.push("L'esercizio nuovo " + n.id + " non ha il nome.");
+          continue;
+        }
+        idNuovi.add(n.id);
+        if (stato.eserciziById.has(n.id)) {
+          giaPresenti.push(n.id);
+          continue;
+        }
+        const c = n.consigli && typeof n.consigli === "object" ? n.consigli : {};
+        const elenco = (x) => (Array.isArray(x) ? x.map((r) => String(r)).filter(Boolean) : (x ? [String(x)] : []));
+        nuovi.push({
+          id: n.id,
+          nome: String(n.nome).trim(),
+          gruppo: typeof n.gruppo === "string" && n.gruppo ? n.gruppo : "Altro",
+          attrezzo: typeof n.attrezzo === "string" ? n.attrezzo : "",
+          tipo: ["peso", "rip", "tempo", "cardio"].includes(n.tipo) ? n.tipo : "peso",
+          muscoli_secondari: elenco(n.muscoli_secondari),
+          assistito: n.assistito === true,
+          attenzione_cervicale: n.attenzione_cervicale === true,
+          consigli: {
+            posizione: typeof c.posizione === "string" ? c.posizione : "",
+            esecuzione: elenco(c.esecuzione),
+            respirazione: typeof c.respirazione === "string" ? c.respirazione : "",
+            errori: elenco(c.errori),
+            collo: typeof c.collo === "string" ? c.collo : ""
+          },
+          video: isUrlWebValido(n.video) ? String(n.video).trim() : "",
+          immagini: [],
+          alternative: elenco(n.alternative)
+        });
+      }
+
+      const mancanti = new Set();
+      const idGiorni = new Set();
+      const giorni = s.giorni.map((g, gi) => {
+        const og = g && typeof g === "object" ? g : {};
+        let id = typeof og.id === "string" && og.id.trim() ? og.id.trim().slice(0, 4) : LETTERE_GIORNI[gi] || "G" + gi;
+        if (idGiorni.has(id)) id = LETTERE_GIORNI.split("").find((l) => !idGiorni.has(l)) || id + gi;
+        idGiorni.add(id);
+        const giorno = {
+          id: id,
+          nome: typeof og.nome === "string" && og.nome.trim() ? og.nome.trim() : "Allenamento " + id,
+          focus: typeof og.focus === "string" ? og.focus.trim() : "",
+          voci: []
+        };
+        if (og.ruolo === "base" || og.ruolo === "complementare") giorno.ruolo = og.ruolo;
+        for (const v of (Array.isArray(og.voci) ? og.voci : [])) {
+          if (!v || typeof v.esercizio !== "string") continue;
+          const exId = v.esercizio.trim();
+          const ex = stato.eserciziById.get(exId) || nuovi.find((n) => n.id === exId);
+          if (!ex) {
+            mancanti.add(exId);
+            continue;
+          }
+          const tipo = getTipoEsercizio(ex);
+          const voce = {
+            esercizio: exId,
+            serie: interoLimitato(v.serie, 1, 10, tipo === "cardio" ? 1 : 3),
+            rip_min: v.rip_min === null || v.rip_min === undefined ? null : interoLimitato(v.rip_min, 1, 50, null),
+            rip_max: v.rip_max === null || v.rip_max === undefined ? null : interoLimitato(v.rip_max, 1, 50, null),
+            recupero_sec: interoLimitato(v.recupero_sec, 0, 600, tipo === "cardio" ? 0 : 90),
+            opzionale: v.opzionale === true
+          };
+          if (voce.rip_min && voce.rip_max && voce.rip_max < voce.rip_min) {
+            const t = voce.rip_min;
+            voce.rip_min = voce.rip_max;
+            voce.rip_max = t;
+          }
+          if (tipo === "tempo") {
+            voce.rip_min = null;
+            voce.rip_max = null;
+            voce.tempo = { massimo: true };
+          } else if (tipo === "cardio") {
+            const t = v.tempo && typeof v.tempo === "object" ? v.tempo : {};
+            const mMin = interoLimitato(t.min_minuti, 1, 180, 5);
+            voce.rip_min = null;
+            voce.rip_max = null;
+            voce.tempo = { min_minuti: mMin, max_minuti: Math.max(mMin, interoLimitato(t.max_minuti, 1, 180, mMin)) };
+          } else if (!voce.rip_min && !voce.rip_max) {
+            voce.rip_min = 8;
+            voce.rip_max = 10;
+          }
+          giorno.voci.push(voce);
+        }
+        return giorno;
+      });
+
+      if (mancanti.size) {
+        errori.push("Esercizi non trovati nel catalogo: " + Array.from(mancanti).join(", ") + ". Usa solo gli id del prompt AI oppure aggiungili in \"nuovi_esercizi\".");
+      }
+      // Un solo giorno per ruolo
+      for (const ruolo of ["base", "complementare"]) {
+        const conRuolo = giorni.filter((g) => g.ruolo === ruolo);
+        conRuolo.slice(1).forEach((g) => delete g.ruolo);
+      }
+      if (!giorni.some((g) => g.voci.length)) errori.push("La scheda non contiene esercizi.");
+
+      return {
+        errori,
+        nuovi,
+        giaPresenti,
+        scheda: {
+          nome: typeof s.nome === "string" && s.nome.trim() ? s.nome.trim().slice(0, 40) : "Scheda importata",
+          descrizione: typeof s.descrizione === "string" ? s.descrizione.trim().slice(0, 200) : "",
+          giorni
+        }
+      };
+    }
+
+    function apriModaleImportaScheda() {
+      apriModale("Importa scheda", `
+        <p class="card-text">Scegli un file .json (per esempio da iCloud Drive) oppure incolla il JSON che ti ha dato l'AI.</p>
+        <button type="button" class="btn btn-secondary" id="isFile">Scegli file .json</button>
+        <input type="file" accept="application/json,.json,text/plain" id="isInputFile" class="sr-only" tabindex="-1">
+        <label class="form-field">
+          <span class="field-label">Oppure incolla qui il JSON</span>
+          <textarea class="note-textarea form-textarea is-testo" id="isTesto" placeholder='{ "formato": "next-rep-scheda", ... }' autocapitalize="off" autocorrect="off" spellcheck="false"></textarea>
+        </label>
+        <p class="modal-warning" id="isErrore" hidden></p>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" id="isAnnulla">Annulla</button>
+          <button type="button" class="btn btn-primary" id="isAnteprima">Anteprima</button>
+        </div>
+      `);
+      const mostraErrori = (lista) => {
+        const el = document.getElementById("isErrore");
+        el.textContent = lista.join(" ");
+        el.hidden = false;
+      };
+      const analizza = (testo) => {
+        let dati;
+        try {
+          dati = estraiJsonDaTesto(testo);
+        } catch (err) {
+          mostraErrori(["JSON non valido: " + (err && err.message ? err.message : "controlla il testo") + "."]);
+          return;
+        }
+        const esito = validaSchedaImport(dati);
+        if (esito.errori.length) {
+          mostraErrori(esito.errori);
+          return;
+        }
+        apriAnteprimaImportScheda(esito, testo);
+      };
+      const inp = document.getElementById("isInputFile");
+      document.getElementById("isAnnulla").addEventListener("click", chiudiModale);
+      document.getElementById("isFile").addEventListener("click", () => {
+        inp.value = "";
+        inp.click();
+      });
+      inp.addEventListener("change", async () => {
+        const file = inp.files && inp.files[0];
+        if (!file) return;
+        try {
+          const testo = await file.text();
+          document.getElementById("isTesto").value = testo;
+          analizza(testo);
+        } catch (err) {
+          mostraErrori(["File non leggibile."]);
+        }
+      });
+      document.getElementById("isAnteprima").addEventListener("click", () => {
+        const testo = document.getElementById("isTesto").value;
+        if (!testo.trim()) {
+          mostraErrori(["Scegli un file o incolla il JSON."]);
+          return;
+        }
+        analizza(testo);
+      });
+    }
+
+    function apriAnteprimaImportScheda(esito, testoOriginale) {
+      const attiva = getSchedaAttiva();
+      const stessoNome = attiva && String(attiva.nome || "").toLowerCase() === esito.scheda.nome.toLowerCase();
+      const versione = stessoNome ? (Number(attiva.versione) || 1) + 1 : 1;
+      const idNuovi = new Set(esito.nuovi.map((n) => n.id));
+      const giorniHtml = esito.scheda.giorni.map((g) => `
+        <p class="section-label">${escapeHtml(g.id)} · ${escapeHtml(g.nome)}${etichettaRuolo(g.ruolo) ? " · " + escapeHtml(etichettaRuolo(g.ruolo)) : ""}</p>
+        <div class="reg-lista">
+          ${g.voci.map((v) => {
+            const ex = stato.eserciziById.get(v.esercizio) || esito.nuovi.find((n) => n.id === v.esercizio) || { nome: v.esercizio, tipo: "peso" };
+            return `
+              <div class="reg-row">
+                <div class="reg-info">
+                  <span class="reg-date">${escapeHtml(ex.nome)}</span>
+                  <span class="reg-serie">${escapeHtml(formatObiettivoVoce(v, ex) + " · " + formatRecuperoBreve(v.recupero_sec) + (v.opzionale ? " · opzionale" : ""))}</span>
+                  ${idNuovi.has(v.esercizio) ? `
+                    <span class="lib-badges">
+                      ${idNuovi.has(v.esercizio) ? `<span class="badge-chip">Nuovo esercizio</span>` : ""}
+                    </span>
+                  ` : ""}
+                </div>
+              </div>
+            `;
+          }).join("") || `<p class="card-text">Nessun esercizio.</p>`}
+        </div>
+      `).join("");
+
+      apriModale("Anteprima", `
+        <h3 class="sk-title">${escapeHtml(esito.scheda.nome)} · v${versione}</h3>
+        ${esito.scheda.descrizione ? `<p class="card-text">${escapeHtml(esito.scheda.descrizione)}</p>` : ""}
+        <p class="card-text">Diventa la scheda attiva da oggi.${attiva ? " " + escapeHtml(attiva.nome || "La scheda attuale") + " v" + escapeHtml(String(attiva.versione || 1)) + " va in archivio." : ""} Lo storico non cambia.</p>
+        ${esito.nuovi.length ? `<p class="card-text">Esercizi nuovi aggiunti ai tuoi esercizi: ${esito.nuovi.length}.</p>` : ""}
+        ${esito.giaPresenti.length ? `<p class="card-text">Già presenti, non modificati: ${escapeHtml(esito.giaPresenti.join(", "))}.</p>` : ""}
+        ${giorniHtml}
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" id="apIndietro">Indietro</button>
+          <button type="button" class="btn btn-primary" id="apImporta">Importa</button>
+        </div>
+      `);
+      document.getElementById("apIndietro").addEventListener("click", () => {
+        apriModaleImportaScheda();
+        document.getElementById("isTesto").value = testoOriginale;
+      });
+      document.getElementById("apImporta").addEventListener("click", async () => {
+        for (const ex of esito.nuovi) {
+          await dbPut("esercizi_personali", ex);
+          stato.eserciziPersonali.push(ex);
+        }
+        if (esito.nuovi.length) {
+          stato.conteggi.esercizi_personali = stato.eserciziPersonali.length;
+          ricostruisciCatalogoUnificato();
+        }
+        await attivaNuovaScheda({
+          id: nuovoIdScheda(),
+          nome: esito.scheda.nome,
+          versione: versione,
+          descrizione: esito.scheda.descrizione,
+          giorni: esito.scheda.giorni
+        });
+        chiudiModale();
+        if (stato.route === "schede") {
+          rinfrescaSchede();
+        } else {
+          window.location.hash = "#schede";
+        }
+        mostraToast("Scheda importata: v" + versione + " attiva");
+      });
+    }
+
+    function creaTestoPromptAi() {
+      const righe = getEserciziSelezionabili().map((ex) => {
+        const tipo = getTipoEsercizio(ex);
+        const note = [];
+        if (ex.assistito) note.push("assistito: meno kg = meglio");
+        if (ex.attenzione_cervicale) note.push("ATTENZIONE CERVICALE");
+        return "- " + ex.id + " · " + ex.nome + " · " + (ex.gruppo || "") + " · " + tipo + (note.length ? " · " + note.join(", ") : "");
+      });
+      return [
+        "Crea una scheda di allenamento per l'app NEXT/REP.",
+        "",
+        "Le mie richieste: [scrivi qui obiettivo, giorni a settimana, durata, limiti fisici]",
+        "",
+        "Rispondi con una tabella leggibile (esercizio, serie × ripetizioni, recupero, opzionale) e poi con un unico blocco JSON valido in questo formato:",
+        "",
+        "{ \"formato\": \"next-rep-scheda\", \"versione_formato\": 1,",
+        "  \"scheda\": { \"nome\": \"Nome scheda\", \"descrizione\": \"testo breve\",",
+        "    \"giorni\": [",
+        "      { \"id\": \"A\", \"nome\": \"Allenamento A\", \"ruolo\": \"base\", \"focus\": \"Petto, dorso, braccia\",",
+        "        \"voci\": [",
+        "          { \"esercizio\": \"chest-press\", \"serie\": 3, \"rip_min\": 8, \"rip_max\": 10, \"recupero_sec\": 90, \"opzionale\": false },",
+        "          { \"esercizio\": \"plank\", \"serie\": 3, \"rip_min\": null, \"rip_max\": null, \"tempo\": { \"massimo\": true }, \"recupero_sec\": 60, \"opzionale\": false }",
+        "        ] } ] },",
+        "  \"nuovi_esercizi\": [] }",
+        "",
+        "Regole del JSON:",
+        "- \"esercizio\" deve essere uno degli id dell'elenco qui sotto. Non inventare id.",
+        "- Giorno A con \"ruolo\": \"base\" (basta da solo se mi alleno una volta a settimana), giorno B con \"ruolo\": \"complementare\" (seconda seduta, non ripete gli esercizi principali di A).",
+        "- Esercizi di tipo tempo: \"rip_min\": null, \"rip_max\": null, \"tempo\": { \"massimo\": true }.",
+        "- Esercizi di tipo cardio: \"serie\": 1, \"tempo\": { \"min_minuti\": 5, \"max_minuti\": 10 }.",
+        "- \"recupero_sec\" in secondi; \"opzionale\": true solo per gli esercizi che si possono saltare.",
+        "- Evita gli esercizi segnati ATTENZIONE CERVICALE se ho problemi al collo.",
+        "- Se serve un esercizio che non è nell'elenco, mettilo in \"nuovi_esercizi\" con: id che inizia con \"mio-\", nome, gruppo, attrezzo, tipo (peso, rip, tempo o cardio), consigli { posizione, esecuzione [passi], respirazione, errori [elenco], collo }, video (link o vuoto), alternative [id].",
+        "- Controlla che il JSON sia valido prima di consegnarlo.",
+        "",
+        "Esercizi disponibili (id · nome · gruppo · tipo):",
+        righe.join("\n")
+      ].join("\n");
+    }
+
+    async function copiaPromptAi() {
+      const testo = creaTestoPromptAi();
+      try {
+        if (!navigator.clipboard || !navigator.clipboard.writeText) throw new Error("appunti non disponibili");
+        await navigator.clipboard.writeText(testo);
+        mostraToast("Prompt copiato: incollalo in Gemini");
+      } catch (err) {
+        apriModale("Copia il prompt", `
+          <p class="card-text">Non riesco a copiare da solo: tieni premuto nel riquadro, Seleziona tutto e Copia.</p>
+          <textarea class="note-textarea form-textarea is-testo" id="ptTesto" readonly>${escapeHtml(testo)}</textarea>
+          <button type="button" class="btn btn-ghost" id="ptChiudi">Chiudi</button>
+        `);
+        document.getElementById("ptChiudi").addEventListener("click", chiudiModale);
+        const area = document.getElementById("ptTesto");
+        area.focus();
+        area.select();
+      }
+    }
+
     async function renderSchermataCorrente() {
       const parsed = parseHashRoute();
       stato.route = parsed.route;
@@ -7194,7 +8376,7 @@
           renderEsercizi();
           break;
         case "schede":
-          renderSchermataInArrivo("Schede", "In arrivo al passo 6.", false, false);
+          renderSchede();
           break;
         case "corpo":
           renderSchermataInArrivo("Corpo", "In arrivo al passo 7.", false, false);

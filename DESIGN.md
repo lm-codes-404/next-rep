@@ -1,6 +1,6 @@
 # NEXT/REP: documento di progetto
 
-Versione 1.1 del 18/12/2026. App personale per la palestra, progettata per iPhone 17 Pro e utilizzabile in autonomia da chiunque sul proprio dispositivo (dati solo locali).
+Versione 1.2 del 18/12/2026. App personale per la palestra, progettata per iPhone 17 Pro e utilizzabile in autonomia da chiunque sul proprio dispositivo (dati solo locali).
 Questo documento è la fonte unica: ogni passo di costruzione si basa solo su quello che è scritto qui.
 
 ---
@@ -53,7 +53,7 @@ Sei lo sviluppatore di NEXT/REP. Regole obbligatorie:
 | Dati personali | Solo sul dispositivo (IndexedDB). Mai nel repository |
 | Privacy | Nessun tracciamento, nessuna statistica, nessuna chiamata esterna, salvo l'apertura di un video YouTube quando l'utente lo tocca |
 | Allenamento | Schede flessibili a uno o più giorni (es. giorno A = **Base**, giorno B = **Complementare**), con supporto a qualsiasi gruppo muscolare presente nel catalogo |
-| Salute | Esercizi con `attenzione_cervicale: true` segnalati con badge dedicato e proposta di alternativa quando aggiunti a una scheda o a una seduta |
+| Salute | Ogni esercizio ha un'indicazione per il collo (`consigli.collo`), mostrata come riga "Collo" nei consigli di esecuzione. Nessun badge o avviso bloccante |
 
 ---
 
@@ -149,8 +149,8 @@ Già pronto, 49 esercizi. Struttura di ogni esercizio:
 - `attrezzo`: Macchinario, Manubri, Bilanciere, Cavi, Corpo libero, Cardio.
 - `tipo`: `peso` (kg × ripetizioni), `rip` (solo ripetizioni), `tempo` (secondi), `cardio` (minuti e livello).
 - `assistito: true` (solo trazioni assistite): il peso **aiuta**, quindi meno kg = meglio. Record e grafici vanno letti al contrario.
-- `consigli`: `posizione`, `esecuzione`, `respirazione`, `errori` vengono mostrati nei **Consigli di esecuzione** (pannello espandibile in allenamento e card ESECUZIONE nel dettaglio). Il campo `collo` resta nei dati del catalogo senza riquadro dedicato in interfaccia.
-- `attenzione_cervicale: true` (tirate al mento, squat con bilanciere): badge "attenzione cervicale" in libreria, dettaglio e consigli di esecuzione; quando si aggiunge a una scheda o a una seduta, l'app chiede conferma e propone l'alternativa.
+- `consigli`: `posizione`, `esecuzione`, `respirazione`, `errori` e `collo` vengono mostrati nei **Consigli di esecuzione** (pannello espandibile in allenamento e card ESECUZIONE nel dettaglio). `collo` compare come riga "Collo", per ogni esercizio che ce l'ha.
+- `attenzione_cervicale: true` (tirate al mento, squat con bilanciere): resta nei dati e nel "Copia prompt AI" (così l'AI evita quegli esercizi), ma l'interfaccia non lo usa: niente badge, niente riquadro e niente conferma. L'indicazione morbida è la riga "Collo".
 - `immagini`: lasciato vuoto. L'app cerca da sola `ASSET_BASE + "img/<id>.jpg"`: **un'immagine per esercizio, larga 1200 × 600, con due riquadri** (va bene anche un'altra misura: l'app la mostra in un riquadro 2:1 con `object-fit: cover`) (a sinistra posizione iniziale, a destra posizione finale). Se non esiste, mostra un riquadro con l'icona del gruppo muscolare. Per aggiungere immagini basta caricarle nella cartella `img/`, senza toccare il catalogo (vedi passo 5b).
 - `video`: per ora una ricerca YouTube. L'utente può sostituirlo con un video preciso (sezione 4.2, `video_personali`).
 
@@ -246,7 +246,7 @@ Gemini (o qualsiasi altra AI usando il prompt copiabile dall'app) può creare un
 ```
 - Ogni `esercizio` deve esistere nel catalogo o negli esercizi personali (o in `nuovi_esercizi`). Se manca, l'import si ferma e mostra quali id mancano.
 - `nuovi_esercizi`: esercizi non presenti nel catalogo, nella struttura della sezione 4.1, con id che inizia con `mio-`. Vengono aggiunti agli esercizi personali.
-- Import: accetta sia un **file `.json`** sia il **testo JSON incollato** direttamente in un riquadro. Mostra l'anteprima (giorni ed esercizi, con badge "attenzione cervicale" se presenti), poi alla conferma crea la versione successiva attiva da oggi e archivia la precedente. Lo storico non cambia.
+- Import: accetta sia un **file `.json`** sia il **testo JSON incollato** direttamente in un riquadro. Mostra l'anteprima (giorni ed esercizi, con badge "nuovo esercizio" per quelli di `nuovi_esercizi`), poi alla conferma crea la versione successiva attiva da oggi e archivia la precedente. Lo storico non cambia.
 
 ### 4.4 Regole di calcolo
 
@@ -285,7 +285,7 @@ Barra di navigazione: **Allena** (Home), **Esercizi**, **Schede**, **Corpo**. Im
 - Riga titolo: nome esercizio grande in MAIUSCOLO (toccandolo apre il dettaglio 5.5) + **checkbox quadrata** a destra per segnare o riaprire l'esercizio.
 - Riquadro immagine (prima foto dell'utente, altrimenti immagine del catalogo, altrimenti icona del gruppo).
 - Riga: obiettivo (es. 3 × 8-10) e ultima volta (es. 50 kg · 15/12). Regolazioni se presenti.
-- Pannello espandibile **CONSIGLI DI ESECUZIONE** (chiuso di default): posizione, passi numerati, respirazione, errori comuni. Se `attenzione_cervicale: true`, mostra il badge `ATTENZIONE CERVICALE` nell'intestazione del pannello.
+- Pannello espandibile **CONSIGLI DI ESECUZIONE** (chiuso di default): posizione, passi numerati, respirazione, errori comuni, collo.
 - Riquadro inserimento: **− [peso] +**, serie, ripetizioni, link "serie diverse". Per i tipi `tempo`, `rip` e `cardio` i campi si adattano (secondi, ripetizioni, minuti e livello).
 - **Checkbox numerate per ogni serie:** spuntando una serie parte automaticamente il timer breve di recupero tra le serie (`recupero_sec`), tranne sull'ultima serie.
 - Pulsante arancione **SALVA**: salva la registrazione, segna l'esercizio come fatto, controlla il record.
@@ -294,7 +294,7 @@ Barra di navigazione: **Allena** (Home), **Esercizi**, **Schede**, **Corpo**. Im
   - l'app passa automaticamente all'**esercizio successivo** mostrando subito il nuovo esercizio mentre il timer scorre in alto (con pulsante **SALTA** per azzerarlo subito).
   - Rimuovere la spunta (riaprire l'esercizio) non avvia timer e non cambia esercizio.
 - Card timer in basso: quando nessun timer è attivo, offre i pulsanti rapidi per avviare manualmente il recupero serie (`recupero_sec`) o la pausa cambio (`pausa_cambio_sec`, se > 0).
-- Pulsante **SOSTITUISCI (SOLO OGGI)**: apre le alternative consigliate in cima e una ricerca/filtro su **tutto il catalogo** (+ esercizi personali) per rimpiazzare l'esercizio solo per questa seduta (avviso se `attenzione_cervicale: true`). Non modifica la scheda.
+- Pulsante **SOSTITUISCI (SOLO OGGI)**: apre le alternative consigliate in cima e una ricerca/filtro su **tutto il catalogo** (+ esercizi personali) per rimpiazzare l'esercizio solo per questa seduta. Non modifica la scheda.
 - In fondo: "prossimo: NOME ESERCIZIO" (o "termina seduta" sull'ultimo), tocco per andare avanti. Scorrimento a sinistra e a destra tra gli esercizi.
 - **Elenco:** pannello con tutti gli esercizi della seduta (fatti, da fare, opzionali, sostituiti, extra) per saltare a uno qualsiasi, con checkbox quadrata per ogni riga, possibilità di rimuovere un esercizio `EXTRA` e pulsante **+ AGGIUNGI ESERCIZIO (SOLO OGGI)** per accodare qualsiasi esercizio dal catalogo senza modificare la scheda.
 - Saltare un esercizio: basta lasciarlo non spuntato; gli esercizi opzionali si saltano senza comparire tra i saltati nel riepilogo.
@@ -311,11 +311,11 @@ Barra di navigazione: **Allena** (Home), **Esercizi**, **Schede**, **Corpo**. Im
 - Titolo ESERCIZI e pulsante + (nuovo esercizio).
 - Ricerca per nome.
 - Chip orizzontali dei gruppi muscolari, con il numero di esercizi.
-- Elenco a card: icona del gruppo, nome, attrezzo, badge del giorno (A/B) se è nella scheda attiva, "alternativa" se lo è, badge "attenzione cervicale" se `attenzione_cervicale: true`.
+- Elenco a card: icona del gruppo, nome, attrezzo, badge del giorno (A/B) se è nella scheda attiva, "alternativa" se lo è, "personale" per gli esercizi creati dall'utente.
 - Catalogo + esercizi personali insieme.
 
 ### 5.5 Dettaglio esercizio (`#esercizio/<id>`)
-- Gruppo e attrezzo, nome grande. Se `attenzione_cervicale: true`, badge "attenzione cervicale" in alto e link all'alternativa consigliata.
+- Gruppo e attrezzo, nome grande, badge (giorno, alternativa, personale, archiviato).
 - Immagine dell'esercizio (`img/<id>.jpg`, due riquadri: inizio e fine) e le foto dell'utente, con pulsante **aggiungi foto** (`<input type="file" accept="image/*">`, foto rimpicciolita a lato lungo 1200 px, JPEG qualità 0,8, salvata come Blob).
 - Pulsante arancione GUARDA IL VIDEO (apre `video_personali` se presente, altrimenti il catalogo) e "cambia video" per incollare un link.
 - Card ESECUZIONE con i passi numerati, posizione, respirazione, errori comuni.
@@ -330,7 +330,7 @@ Barra di navigazione: **Allena** (Home), **Esercizi**, **Schede**, **Corpo**. Im
 - Titolo con nome e versione della scheda attiva, badge "attiva", data di inizio.
 - Selettore dei giorni (A, B, ...), pulsante per aggiungere un giorno.
 - Elenco voci: maniglia per trascinare e riordinare, nome, "3 × 8-10 · 1'30"" o "opzionale", menu con modifica (serie, ripetizioni min e max, recupero, opzionale) e rimuovi.
-- Pulsante **Aggiungi** (sceglie dalla libreria con ricerca e filtro per gruppo, con avviso se `attenzione_cervicale: true`).
+- Pulsante **Aggiungi** (sceglie dalla libreria con ricerca e filtro per gruppo).
 - Pulsante **Nuova scheda**: crea da zero una nuova scheda scegliendo nome, descrizione e giorni dal catalogo (archivia l'eventuale scheda attiva precedente, mantenendo intatto tutto lo storico).
 - Pulsante **Nuova versione**: copia la scheda attiva come versione +1, la rende attiva da oggi, archivia la precedente con data di fine ieri.
 - Pulsante **Importa scheda**: legge un file `next-rep-scheda` oppure permette di **incollare il JSON** direttamente (sezione 4.3b).
@@ -481,7 +481,7 @@ Completa il riepilogo (5.3) con durata, serie, kg totali, nuovi record (regola d
 **Prompt:**
 ```
 Esegui il PASSO 5 di DESIGN.md partendo dal codice allegato.
-1) Costruisci la libreria (5.4) con ricerca e chip dei gruppi, il dettaglio esercizio (5.5) con card ESECUZIONE, badge attenzione cervicale + alternativa se previsto, video e "cambia video", foto dell'utente, regolazioni, storico con grafico e modifica o cancellazione delle registrazioni, alternative, e il modulo "nuovo esercizio".
+1) Costruisci la libreria (5.4) con ricerca e chip dei gruppi, il dettaglio esercizio (5.5) con card ESECUZIONE (compresa la riga Collo), video e "cambia video", foto dell'utente, regolazioni, storico con grafico e modifica o cancellazione delle registrazioni, alternative, e il modulo "nuovo esercizio".
 2) Aggiorna la seduta (5.2) e Impostazioni (5.8) secondo DESIGN.md v1.1:
    - opzione "Pausa cambio esercizio" in Impostazioni (default 3:00, passi di 30 s, disattivabile);
    - check esercizio / SALVA avvia in automatico la pausa cambio (se non è l'ultimo esercizio) e passa all'esercizio successivo, con banner timer in alto e pulsante SALTA;
@@ -527,12 +527,12 @@ Priorità: prima gli esercizi della scheda attiva, poi le loro alternative, poi 
 **Prompt:**
 ```
 Esegui il PASSO 6 di DESIGN.md partendo dal codice allegato.
-Costruisci la sezione Schede (5.6): giorni con ruolo, riordino trascinando (con supporto al tocco su iPhone), modifica delle voci, aggiungi dalla libreria con avviso per attenzione_cervicale, rimuovi, Nuova scheda da zero dal catalogo, Nuova versione con archivio, Copia prompt AI con gli id del catalogo, Importa scheda dal formato next-rep-scheda (4.3b) sia da file .json sia incollando il JSON. Aggiorna lo stato vuoto della Home (5.1) con il pulsante "Crea la tua prima scheda". APP_VERSION "0.6.0", CACHE_VERSION "v0.6.0".
+Costruisci la sezione Schede (5.6): giorni con ruolo, riordino trascinando (con supporto al tocco su iPhone), modifica delle voci, aggiungi dalla libreria, rimuovi, Nuova scheda da zero dal catalogo, Nuova versione con archivio, Copia prompt AI con gli id del catalogo, Importa scheda dal formato next-rep-scheda (4.3b) sia da file .json sia incollando il JSON. Aggiorna lo stato vuoto della Home (5.1) con il pulsante "Crea la tua prima scheda". APP_VERSION "0.6.0", CACHE_VERSION "v0.6.0".
 ```
 
 **Lista di controllo:**
 - [ ] La scheda attiva è "Full upper body v2", con il ruolo corretto sui giorni.
-- [ ] Aggiungendo TIRATE AL MENTO compare l'avviso cervicale con la proposta della Y-raise.
+- [ ] Aggiungendo TIRATE AL MENTO non compare nessun avviso; nei consigli di esecuzione c'è la riga "Collo".
 - [ ] "Copia prompt AI" copia il testo con le istruzioni JSON e gli id del catalogo.
 - [ ] "Importa scheda" funziona sia caricando un file .json sia incollando un JSON valido.
 - [ ] "Nuova scheda" permette di creare una scheda da zero dal catalogo.
