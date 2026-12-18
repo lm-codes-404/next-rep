@@ -35,9 +35,27 @@ Modello di voce:
 | 5b | Immagini degli esercizi | Da fare | - | - |
 | 6 | Schede | Da provare su iPhone | 0.6.0 | 2026-12-18 |
 | 7 | Corpo e misure | Da provare su iPhone | 0.7.0 | 2026-12-18 |
-| 8 | Rifinitura e versione 1.0 | Da fare | 1.0.0 | - |
+| 8 | Rifinitura e versione 1.0 | Da provare su iPhone | 1.0.0 | 2026-12-18 |
 
 ## Registro
+
+### 2026-12-18 · Passo 8 · versione 1.0.0 · fatto da: Claude
+- Fatto: revisione di tutta l'app rispetto a DESIGN (sezioni 1, 3, 5, 6). Problemi trovati e corretti:
+  1. Campi numerici (kg, serie, ripetizioni, misure): rispondeva al tocco solo la riga di testo alta 24 punti al centro del riquadro da 54. Ora tutto il riquadro è toccabile, anche l'unità ("kg", "cm").
+  2. Nome dell'esercizio nella seduta (apre il dettaglio): area di tocco alta 28 punti, ora 44, senza spostare il layout.
+  3. Chip dei giorni in Schede ("A", "B"): larghi 39 punti, ora almeno 44.
+  4. Testi legati all'iPhone resi generici: "questo dispositivo" al posto di "questo iPhone" (Impostazioni, conferma dell'import) e niente più iCloud Drive obbligatorio nei testi del backup e dell'import scheda.
+  5. Messaggi di errore di export e import: prima mostravano il messaggio tecnico del browser, a volte in inglese. Ora dicono cosa fare ("libera spazio sul dispositivo", "usa un file di backup esportato da NEXT/REP"). I messaggi lunghi restano a schermo fino a 6 secondi invece di 2,8.
+  6. "Prompt copiato: incollalo in Gemini" diventa "incollalo nella chat della tua AI".
+  7. Primo avvio su un dispositivo nuovo: l'app si ricaricava da sola appena installato il service worker, e poteva chiudere la finestra di import del primo backup. Ora si ricarica solo dopo AGGIORNA.
+  8. Home di un dispositivo nuovo senza dati: non mostra più il promemoria "Nessun backup", perché non c'è niente da salvare.
+  9. Riepilogo: i nomi in "Esercizi saltati" ora sono in maiuscolo come nel resto dell'app.
+  10. Pagina di una misura mai registrata: niente contatore "0" e un testo che dice come aggiungerla.
+- Controllato senza bisogno di correzioni: margini per Dynamic Island e barra Home (contenuto, barra di navigazione, avvisi, finestre, intestazione della seduta), titoli e nomi degli esercizi in maiuscolo in tutte le schermate e le finestre, stati vuoti (Home, Schede, Corpo, esercizio non trovato), animazioni tra 150 e 250 ms (il lampo di fine recupero dura 1 secondo come da DESIGN).
+- File: `index.html`, `sw.js`, `DESIGN.md`, `CHANGELOG.md`.
+- Prove iPhone: da fare con la lista di controllo del passo 8 (allenamento completo, modalità aereo, backup finale). Provato in un browser in formato iPhone (402 × 874): misura di tutti gli elementi toccabili in 9 schermate e 8 finestre (nessuno sotto 44 punti), dispositivo vuoto, flusso di aggiornamento con AGGIORNA (ricarica e cache nuova), seduta con serie salvata e riepilogo, nessun errore in console.
+- Decisioni: promemoria backup nascosto finché non ci sono dati (scritto in DESIGN 5.1).
+- Aperto: passo 5b (immagini degli esercizi).
 
 ### 2026-12-18 · Passo 7 · versione 0.7.0 · fatto da: Claude
 - Fatto: schermata Corpo (`#corpo`) con badge "facoltativo", data dell'ultima misurazione, regola generale (ogni 2-4 settimane, stessa ora, metro aderente), riquadro grande per il peso e riquadri per vita, petto, braccio, coscia, fianchi, collo, massa grassa con l'ultimo valore e la differenza dalla misura precedente ("-" se mai misurato). "Nuova misurazione": data (predefinita oggi) e tutti i campi facoltativi, ognuno con la sua guida "come misurare". Pagina della singola misura (`#corpo/<campo>`) con guida, grafico a linea (ultime 20 misurazioni) e storico con Modifica e Cancella.
