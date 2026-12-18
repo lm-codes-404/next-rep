@@ -28,7 +28,7 @@ Modello di voce:
 | 0 | File di partenza su GitHub | Fatto | - | 2026-12-18 |
 | 1 | Prova tecnica | Fatto | 0.1.0 | 2026-12-18 |
 | 2 | Struttura, dati e backup | Fatto | 0.2.0 | 2026-12-18 |
-| 3 | Home e allenamento in corso | Da fare | 0.3.0 | - |
+| 3 | Home e allenamento in corso | Fatto | 0.3.0 | 2026-12-18 |
 | 4 | Riepilogo, record, giorno giusto | Da fare | 0.4.0 | - |
 | 5 | Libreria e dettaglio esercizio | Da fare | 0.5.0 | - |
 | 5b | Immagini degli esercizi | Da fare | - | - |
@@ -37,6 +37,13 @@ Modello di voce:
 | 8 | Rifinitura e versione 1.0 | Da fare | 1.0.0 | - |
 
 ## Registro
+
+### 2026-12-18 · Passo 3 · versione 0.3.0 · fatto da: Gemini
+- Fatto: costruita la Home (`#allena`) con card arancione, regola "prossimo giorno", anello settimanale e cambio giorno alternativo; costruito l'allenamento in corso (`#seduta`) con barra a segmenti, valori precompilati dallo storico, pulsanti `−`/`+`, modalità serie diverse, tipi peso/rip/tempo/cardio, alternativa per la singola seduta, timer recupero su timestamp con 3 bip e lampeggio, swipe tra esercizi, elenco, wake lock e salvataggio continuo dello stato seduta. Aggiornato `sw.js` (`v0.3.1`) con `cache: "no-cache"` per evitare il blocco della cache HTTP di GitHub Pages.
+- File: `index.html`, `sw.js`.
+- Prove iPhone: ok su tutti i 7 punti di controllo (proposta giorno base, precompilazione valori, incremento peso e serie diverse, timer recupero, sostituzione con alternativa, ripresa seduta dopo chiusura forzata, schermo acceso).
+- Decisioni: su richiesta utente, a partire dal passo 4 (da riportare anche in `DESIGN.md`): 1) sostituito il riquadro del collo con i consigli di esecuzione espandibili (posizione, passi, respirazione, errori comuni), mantenendo il solo badge sugli esercizi da segnalare; 2) il timer breve (`recupero_sec`) parte tra una serie e l'altra tramite checkbox di serie, mentre tra un esercizio e il successivo resta opzionale una pausa più lunga (`3:00`); 3) sostituito il badge "FATTO" con una checkbox quadrata nell'intestazione dell'esercizio.
+- Aperto: aggiornare `DESIGN.md` con le tre decisioni di usabilità sopra.
 
 ### 2026-12-18 · Passo 2 · versione 0.2.0 · fatto da: Gemini
 - Fatto: sostituita la pagina di prova con la struttura dell'app (design system completo, barra di navigazione flottante a 4 voci, routing a hash), database IndexedDB con tutti i 7 archivi della sezione 4.2 + fallback in memoria per anteprima, caricamento catalogo unito agli esercizi personali e schermata Impostazioni completa (esporta/importa backup con riepilogo e conferma, opzioni salvate, stato memoria). Schermate Allena, Esercizi, Schede e Corpo impostate come segnaposto "in arrivo".
