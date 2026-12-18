@@ -2735,6 +2735,119 @@
       opacity: 0.4;
     }
 
+    /* Passo 7: corpo e misure */
+    .misure-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .misura-box {
+      appearance: none;
+      min-height: 96px;
+      padding: 14px;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background-color: var(--card);
+      color: var(--text);
+      font: inherit;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      cursor: pointer;
+    }
+
+    .misura-box:active {
+      background-color: var(--card-2);
+    }
+
+    .misura-box.grande {
+      min-height: 120px;
+      padding: 18px;
+    }
+
+    .misura-nome {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .misura-val {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 22px;
+      line-height: 1.1;
+    }
+
+    .misura-box.grande .misura-val {
+      font-size: 34px;
+      color: var(--orange);
+    }
+
+    .misura-unita {
+      font-size: 13px;
+      margin-left: 4px;
+      color: var(--muted);
+    }
+
+    .misura-diff {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .misura-campo {
+      padding-top: 4px;
+    }
+
+    .misura-guida {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    .grafico-linea {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .gl-griglia {
+      stroke: var(--line);
+      stroke-width: 1;
+    }
+
+    .gl-linea {
+      fill: none;
+      stroke: var(--orange);
+      stroke-width: 2.5;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+    }
+
+    .gl-punto {
+      fill: var(--card);
+      stroke: var(--orange);
+      stroke-width: 2;
+    }
+
+    .gl-punto.ultimo {
+      fill: var(--orange);
+    }
+
+    .gl-testo {
+      fill: var(--muted);
+      font-family: var(--font-body);
+      font-size: 11px;
+    }
+
+    .gl-forte {
+      fill: var(--text);
+      font-weight: 600;
+    }
+
     .sr-only {
       position: absolute;
       width: 1px;
@@ -2837,7 +2950,7 @@
     /* =====================================================================
        CONFIG
        ===================================================================== */
-    const APP_VERSION = "0.6.0";
+    const APP_VERSION = "0.7.0";
     const PAUSA_CAMBIO_DEFAULT_SEC = 180;
     const PAUSA_CAMBIO_MAX_SEC = 300;
     const PAUSA_CAMBIO_PASSO_SEC = 30;
@@ -3149,6 +3262,7 @@
       sedute: [],
       registrazioni: [],
       foto: [],
+      misure: [],
       regolazioni: {},
       videoPersonali: {},
       eserciziPersonali: [],
@@ -3231,6 +3345,7 @@
       stato.sedute = Array.isArray(sedute) ? sedute : [];
       stato.registrazioni = Array.isArray(registrazioni) ? registrazioni : [];
       stato.foto = Array.isArray(foto) ? foto : [];
+      stato.misure = Array.isArray(misure) ? misure : [];
       stato.regolazioni = regolazioni && typeof regolazioni === "object" ? regolazioni : {};
       stato.videoPersonali = videoPersonali && typeof videoPersonali === "object" ? videoPersonali : {};
       stato.eserciziPersonali = Array.isArray(eserciziPersonali) ? eserciziPersonali : [];
@@ -8352,6 +8467,346 @@
       }
     }
 
+    /* ---------------------------------------------------------------------
+       CORPO E MISURE (#corpo, #corpo/<campo>) — sezione 5.7
+       Una misurazione al giorno (id "m-AAAA-MM-GG"), tutti i campi facoltativi.
+       --------------------------------------------------------------------- */
+    const CAMPI_MISURA = [
+      { campo: "peso", nome: "Peso", unita: "kg", min: 20, max: 300, guida: "Al mattino, a digiuno, dopo il bagno, sempre con la stessa bilancia." },
+      { campo: "vita", nome: "Vita", unita: "cm", min: 30, max: 250, guida: "All'altezza dell'ombelico, addome rilassato, a fine espirazione." },
+      { campo: "petto", nome: "Petto", unita: "cm", min: 30, max: 250, guida: "Sotto le ascelle, sulla linea dei capezzoli, braccia lungo i fianchi." },
+      { campo: "braccio", nome: "Braccio", unita: "cm", min: 10, max: 100, guida: "Punto più largo del bicipite, braccio rilassato, sempre lo stesso lato." },
+      { campo: "coscia", nome: "Coscia", unita: "cm", min: 20, max: 150, guida: "Punto più largo, a metà tra inguine e ginocchio, in piedi con il peso su entrambe le gambe." },
+      { campo: "fianchi", nome: "Fianchi", unita: "cm", min: 30, max: 250, guida: "Punto più largo dei glutei, piedi uniti." },
+      { campo: "collo", nome: "Collo", unita: "cm", min: 15, max: 80, guida: "Appena sotto il pomo d'Adamo." },
+      { campo: "grasso", nome: "Massa grassa", unita: "%", min: 2, max: 70, guida: "Stesso strumento e stessa ora: le bilance smart cambiano molto con l'idratazione." }
+    ];
+    const REGOLA_MISURE = "Ogni 2-4 settimane, alla stessa ora del giorno, con il metro da sarta aderente senza stringere.";
+
+    function getInfoCampoMisura(campo) {
+      return CAMPI_MISURA.find((c) => c.campo === campo) || null;
+    }
+
+    function getMisureOrdinate() {
+      return stato.misure
+        .filter((m) => m && typeof m.data === "string")
+        .slice()
+        .sort((a, b) => String(a.data).localeCompare(String(b.data)));
+    }
+
+    function valoreMisura(m, campo) {
+      const v = m ? m[campo] : null;
+      return typeof v === "number" && Number.isFinite(v) ? v : null;
+    }
+
+    // Valori di un campo in ordine cronologico: [{ data, valore, id }]
+    function getSerieMisura(campo) {
+      return getMisureOrdinate()
+        .map((m) => ({ data: m.data, valore: valoreMisura(m, campo), id: m.id }))
+        .filter((p) => p.valore !== null);
+    }
+
+    function formatDifferenza(diff, unita, dataPrec) {
+      if (diff === null || diff === undefined) return "";
+      const arrotondata = Math.round(diff * 10) / 10;
+      const dal = " dal " + formatDataBreve(dataPrec);
+      if (arrotondata === 0) return "Invariato" + dal;
+      return (arrotondata > 0 ? "+" : "−") + formatNumero(Math.abs(arrotondata)) + " " + unita + dal;
+    }
+
+    async function salvaMisura(record) {
+      const pulito = { id: record.id, data: record.data };
+      let qualcosa = false;
+      for (const c of CAMPI_MISURA) {
+        const v = valoreMisura(record, c.campo);
+        pulito[c.campo] = v;
+        if (v !== null) qualcosa = true;
+      }
+      const idx = stato.misure.findIndex((m) => m.id === record.id);
+      if (!qualcosa) {
+        await dbDelete("misure", record.id);
+        if (idx >= 0) stato.misure.splice(idx, 1);
+      } else {
+        await dbPut("misure", pulito);
+        if (idx >= 0) {
+          stato.misure[idx] = pulito;
+        } else {
+          stato.misure.push(pulito);
+        }
+      }
+      stato.conteggi.misure = stato.misure.length;
+      return qualcosa;
+    }
+
+    function renderCorpo() {
+      const root = document.getElementById("appRoot");
+      const ordinate = getMisureOrdinate();
+      const ultima = ordinate.length ? ordinate[ordinate.length - 1] : null;
+
+      const riquadro = (info, grande) => {
+        const serie = getSerieMisura(info.campo);
+        const ultimo = serie.length ? serie[serie.length - 1] : null;
+        const prec = serie.length > 1 ? serie[serie.length - 2] : null;
+        const diff = ultimo && prec ? ultimo.valore - prec.valore : null;
+        return `
+          <button type="button" class="misura-box${grande ? " grande" : ""}" data-apri-misura="${info.campo}">
+            <span class="misura-nome">${escapeHtml(info.nome)}</span>
+            <span class="misura-val">${ultimo ? escapeHtml(formatNumero(ultimo.valore)) + `<span class="misura-unita">${escapeHtml(info.unita)}</span>` : "-"}</span>
+            <span class="misura-diff">${ultimo ? escapeHtml(diff !== null ? formatDifferenza(diff, info.unita, prec.data) : formatDataItaliana(ultimo.data)) : "Mai misurato"}</span>
+          </button>
+        `;
+      };
+
+      root.innerHTML = `
+        <section class="screen">
+          <header class="topbar">
+            <h1 class="screen-title">Corpo</h1>
+            <span class="badge-chip">Facoltativo</span>
+          </header>
+          <p class="card-text">${ultima ? "Ultima misurazione: " + escapeHtml(formatDataItaliana(ultima.data)) : "Nessuna misurazione ancora."}</p>
+          <article class="card-soft">
+            <p class="card-text">${escapeHtml(REGOLA_MISURE)}</p>
+          </article>
+          ${riquadro(CAMPI_MISURA[0], true)}
+          <div class="misure-grid">
+            ${CAMPI_MISURA.slice(1).map((c) => riquadro(c, false)).join("")}
+          </div>
+          <button type="button" class="btn btn-primary" id="btnNuovaMisura">Nuova misurazione</button>
+        </section>
+      `;
+
+      document.querySelectorAll("[data-apri-misura]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          window.location.hash = "#corpo/" + encodeURIComponent(btn.dataset.apriMisura);
+        });
+      });
+      document.getElementById("btnNuovaMisura").addEventListener("click", () => apriModaleNuovaMisura());
+    }
+
+    function apriModaleNuovaMisura() {
+      const oggi = dataOggiIso();
+      const campoHtml = (c) => `
+        <div class="form-field misura-campo">
+          <label class="field-label" for="nm_${c.campo}">${escapeHtml(c.nome)}</label>
+          <span class="field-input-box">
+            <input type="text" inputmode="decimal" class="field-input" id="nm_${c.campo}" autocomplete="off">
+            <span class="field-unit">${escapeHtml(c.unita)}</span>
+          </span>
+          <span class="misura-guida">${escapeHtml(c.guida)}</span>
+        </div>
+      `;
+      apriModale("Nuova misurazione", `
+        <p class="card-text">Tutti i campi sono facoltativi: compila solo quello che misuri.</p>
+        <label class="form-field">
+          <span class="field-label">Data</span>
+          <input type="date" class="search-input" id="nmData" value="${oggi}" max="${oggi}">
+        </label>
+        <p class="card-text" id="nmAvvisoGiorno" hidden>Hai già una misurazione in questa data: i valori che scrivi la aggiornano, gli altri restano.</p>
+        ${CAMPI_MISURA.map(campoHtml).join("")}
+        <p class="modal-warning" id="nmErrore" hidden></p>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" id="nmAnnulla">Annulla</button>
+          <button type="button" class="btn btn-primary" id="nmSalva">Salva</button>
+        </div>
+      `);
+      const aggiornaAvviso = () => {
+        const d = document.getElementById("nmData").value;
+        document.getElementById("nmAvvisoGiorno").hidden = !stato.misure.some((m) => m.data === d);
+      };
+      aggiornaAvviso();
+      document.getElementById("nmData").addEventListener("change", aggiornaAvviso);
+      document.getElementById("nmAnnulla").addEventListener("click", chiudiModale);
+      document.getElementById("nmSalva").addEventListener("click", async () => {
+        const errore = (t) => {
+          const el = document.getElementById("nmErrore");
+          el.textContent = t;
+          el.hidden = false;
+          el.scrollIntoView({ block: "nearest" });
+        };
+        const data = document.getElementById("nmData").value;
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(data) || data > oggi) {
+          errore("Scegli una data valida, non nel futuro.");
+          return;
+        }
+        const valori = {};
+        let quanti = 0;
+        for (const c of CAMPI_MISURA) {
+          const testo = document.getElementById("nm_" + c.campo).value.trim();
+          if (!testo) continue;
+          const n = parseNumeroLocale(testo);
+          if (Number.isNaN(n) || n < c.min || n > c.max) {
+            errore(c.nome + ": valore non valido (da " + c.min + " a " + c.max + " " + c.unita + ").");
+            return;
+          }
+          valori[c.campo] = Math.round(n * 10) / 10;
+          quanti++;
+        }
+        if (!quanti) {
+          errore("Scrivi almeno un valore.");
+          return;
+        }
+        const id = "m-" + data;
+        const esistente = stato.misure.find((m) => m.id === id) || { id: id, data: data };
+        await salvaMisura(Object.assign({}, esistente, valori));
+        chiudiModale();
+        renderCorpo();
+        mostraToast("Misurazione salvata");
+      });
+    }
+
+    // Grafico a linea SVG dei valori di un campo (ordine cronologico)
+    function renderGraficoLineaHtml(serie, unita) {
+      if (serie.length < 2) {
+        return `<p class="card-text">Il grafico compare dalla seconda misurazione.</p>`;
+      }
+      const punti = serie.slice(-20);
+      const L = 320;
+      const H = 150;
+      const mx = 12;
+      const myTop = 22;
+      const myBot = 26;
+      const valori = punti.map((p) => p.valore);
+      let vMin = Math.min(...valori);
+      let vMax = Math.max(...valori);
+      if (vMax - vMin < 1) {
+        vMin -= 0.5;
+        vMax += 0.5;
+      }
+      const x = (i) => mx + (i * (L - 2 * mx)) / (punti.length - 1);
+      const y = (v) => myTop + ((vMax - v) * (H - myTop - myBot)) / (vMax - vMin);
+      const coord = punti.map((p, i) => x(i).toFixed(1) + "," + y(p.valore).toFixed(1)).join(" ");
+      const ultimo = punti[punti.length - 1];
+      return `
+        <svg class="grafico-linea" viewBox="0 0 ${L} ${H}" role="img" aria-label="Andamento: da ${escapeHtml(formatNumero(punti[0].valore))} a ${escapeHtml(formatNumero(ultimo.valore))} ${escapeHtml(unita)}">
+          <line class="gl-griglia" x1="${mx}" y1="${myTop}" x2="${L - mx}" y2="${myTop}"></line>
+          <line class="gl-griglia" x1="${mx}" y1="${H - myBot}" x2="${L - mx}" y2="${H - myBot}"></line>
+          <polyline class="gl-linea" points="${coord}"></polyline>
+          ${punti.map((p, i) => `<circle class="gl-punto${i === punti.length - 1 ? " ultimo" : ""}" cx="${x(i).toFixed(1)}" cy="${y(p.valore).toFixed(1)}" r="${i === punti.length - 1 ? 5 : 3.5}"></circle>`).join("")}
+          <text class="gl-testo" x="${mx}" y="${H - myBot + 16}">${escapeHtml(formatDataBreve(punti[0].data))}</text>
+          <text class="gl-testo" x="${L - mx}" y="${H - myBot + 16}" text-anchor="end">${escapeHtml(formatDataBreve(ultimo.data))}</text>
+          <text class="gl-testo gl-forte" x="${L - mx}" y="${myTop - 8}" text-anchor="end">${escapeHtml(formatNumero(ultimo.valore))} ${escapeHtml(unita)}</text>
+        </svg>
+        <p class="chart-note">${punti.length < serie.length ? "Ultime " + punti.length + " misurazioni. " : ""}Minimo ${escapeHtml(formatNumero(Math.min(...valori)))} ${escapeHtml(unita)}, massimo ${escapeHtml(formatNumero(Math.max(...valori)))} ${escapeHtml(unita)}.</p>
+      `;
+    }
+
+    function renderDettaglioMisura(campo) {
+      const info = getInfoCampoMisura(campo);
+      if (!info) {
+        window.location.hash = "#corpo";
+        return;
+      }
+      const root = document.getElementById("appRoot");
+      const serie = getSerieMisura(campo);
+      const elenco = serie.slice().reverse();
+
+      root.innerHTML = `
+        <section class="screen">
+          <header class="topbar">
+            <div class="topbar-left">
+              <button type="button" class="icon-btn" id="btnIndietroMisura" aria-label="Torna a Corpo">${ICONA_INDIETRO}</button>
+              <h1 class="screen-title">${escapeHtml(info.nome)}</h1>
+            </div>
+          </header>
+          <article class="card-soft">
+            <h2 class="card-title">Come misurare</h2>
+            <p class="card-text">${escapeHtml(info.guida)}</p>
+          </article>
+          <article class="card">
+            <div class="card-head-row">
+              <h2 class="card-title">Andamento</h2>
+              <span class="card-count">${serie.length}</span>
+            </div>
+            ${serie.length ? renderGraficoLineaHtml(serie, info.unita) : `<p class="card-text">Ancora nessun valore.</p>`}
+          </article>
+          ${elenco.length ? `
+            <article class="card">
+              <h2 class="card-title">Storico</h2>
+              <div class="reg-lista">
+                ${elenco.map((p, i) => {
+                  const prec = elenco[i + 1];
+                  const diff = prec ? p.valore - prec.valore : null;
+                  return `
+                    <div class="reg-row">
+                      <div class="reg-info">
+                        <span class="reg-date">${escapeHtml(formatDataItaliana(p.data))}</span>
+                        <span class="reg-serie">${escapeHtml(formatNumero(p.valore) + " " + info.unita)}${diff !== null ? " · " + escapeHtml((Math.round(diff * 10) / 10 > 0 ? "+" : (Math.round(diff * 10) / 10 < 0 ? "−" : "")) + formatNumero(Math.abs(Math.round(diff * 10) / 10))) : ""}</span>
+                      </div>
+                      <div class="reg-actions">
+                        <button type="button" class="mini-pill-btn" data-mod-misura="${escapeHtml(p.id)}">Modifica</button>
+                        <button type="button" class="mini-pill-btn" data-canc-misura="${escapeHtml(p.id)}">Cancella</button>
+                      </div>
+                    </div>
+                  `;
+                }).join("")}
+              </div>
+            </article>
+          ` : ""}
+          <button type="button" class="btn btn-primary" id="btnNuovaMisuraDett">Nuova misurazione</button>
+        </section>
+      `;
+
+      document.getElementById("btnIndietroMisura").addEventListener("click", () => {
+        window.location.hash = "#corpo";
+      });
+      document.getElementById("btnNuovaMisuraDett").addEventListener("click", () => apriModaleNuovaMisura());
+      document.querySelectorAll("[data-mod-misura]").forEach((btn) => {
+        btn.addEventListener("click", () => apriModaleModificaMisura(btn.dataset.modMisura, info));
+      });
+      document.querySelectorAll("[data-canc-misura]").forEach((btn) => {
+        btn.addEventListener("click", () => apriModaleCancellaMisura(btn.dataset.cancMisura, info));
+      });
+    }
+
+    function apriModaleModificaMisura(id, info) {
+      const m = stato.misure.find((x) => x.id === id);
+      if (!m) return;
+      apriModale(info.nome + " del " + formatDataItaliana(m.data), `
+        <span class="field-input-box">
+          <input type="text" inputmode="decimal" class="field-input" id="mmValore" value="${escapeHtml(formatNumero(valoreMisura(m, info.campo)))}">
+          <span class="field-unit">${escapeHtml(info.unita)}</span>
+        </span>
+        <p class="modal-warning" id="mmErrore" hidden></p>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" id="mmAnnulla">Annulla</button>
+          <button type="button" class="btn btn-primary" id="mmSalva">Salva</button>
+        </div>
+      `);
+      document.getElementById("mmAnnulla").addEventListener("click", chiudiModale);
+      document.getElementById("mmSalva").addEventListener("click", async () => {
+        const n = parseNumeroLocale(document.getElementById("mmValore").value);
+        if (Number.isNaN(n) || n < info.min || n > info.max) {
+          const el = document.getElementById("mmErrore");
+          el.textContent = "Valore non valido (da " + info.min + " a " + info.max + " " + info.unita + ").";
+          el.hidden = false;
+          return;
+        }
+        await salvaMisura(Object.assign({}, m, { [info.campo]: Math.round(n * 10) / 10 }));
+        chiudiModale();
+        renderDettaglioMisura(info.campo);
+        mostraToast("Valore aggiornato");
+      });
+    }
+
+    function apriModaleCancellaMisura(id, info) {
+      const m = stato.misure.find((x) => x.id === id);
+      if (!m) return;
+      apriModale("Cancellare il valore?", `
+        <p class="card-text">${escapeHtml(info.nome)} del ${escapeHtml(formatDataItaliana(m.data))}: ${escapeHtml(formatNumero(valoreMisura(m, info.campo)) + " " + info.unita)}. Gli altri valori di quel giorno restano.</p>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" id="cmAnnulla">Annulla</button>
+          <button type="button" class="btn btn-primary" id="cmConferma">Cancella</button>
+        </div>
+      `);
+      document.getElementById("cmAnnulla").addEventListener("click", chiudiModale);
+      document.getElementById("cmConferma").addEventListener("click", async () => {
+        await salvaMisura(Object.assign({}, m, { [info.campo]: null }));
+        chiudiModale();
+        renderDettaglioMisura(info.campo);
+        mostraToast("Valore cancellato");
+      });
+    }
+
     async function renderSchermataCorrente() {
       const parsed = parseHashRoute();
       stato.route = parsed.route;
@@ -8379,7 +8834,11 @@
           renderSchede();
           break;
         case "corpo":
-          renderSchermataInArrivo("Corpo", "In arrivo al passo 7.", false, false);
+          if (stato.routeParam) {
+            renderDettaglioMisura(stato.routeParam);
+          } else {
+            renderCorpo();
+          }
           break;
         case "impostazioni":
           await renderImpostazioni();
