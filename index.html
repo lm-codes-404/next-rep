@@ -1,0 +1,1333 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>NEXT/REP</title>
+
+  <!-- Meta tag iOS e PWA (sezione 6) -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="NEXT/REP">
+  <meta name="theme-color" content="#0A0A0B">
+
+  <style>
+    /* Design system NEXT/REP (sezione 3) - solo scuro, senza ombre né gradienti */
+    :root {
+      --bg: #0A0A0B;
+      --card: #151517;
+      --card-2: #1C1C1F;
+      --line: #26262A;
+      --text: #F5F5F4;
+      --muted: #A1A1A6;
+      --orange: #FF6A00;
+      --on-orange: #1A0900;
+      --orange-soft: #2A1607;
+      --orange-text: #FFB27A;
+      --day-a: #FF6A00;
+      --day-b: #FFA31A;
+
+      --font-display: "Unbounded", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+
+      --radius-card: 20px;
+      --radius-btn: 14px;
+      --radius-chip: 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 15px;
+      line-height: 1.45;
+      min-height: 100%;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      padding-top: calc(env(safe-area-inset-top, 0px) + 16px);
+      padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 32px);
+      padding-left: calc(env(safe-area-inset-left, 0px) + 16px);
+      padding-right: calc(env(safe-area-inset-right, 0px) + 16px);
+    }
+
+    .app {
+      width: 100%;
+      max-width: 430px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Intestazione */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 4px 2px;
+    }
+
+    .logo {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 24px;
+      line-height: 1.1;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      margin: 0;
+    }
+
+    .logo-slash {
+      color: var(--orange);
+    }
+
+    .version-chip {
+      display: inline-flex;
+      align-items: center;
+      min-height: 32px;
+      padding: 4px 12px;
+      border-radius: var(--radius-chip);
+      background-color: var(--card-2);
+      border: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    /* Banner avvisi */
+    .banner {
+      display: none;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background-color: var(--orange-soft);
+      color: var(--orange-text);
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .banner.visibile {
+      display: flex;
+    }
+
+    .banner svg {
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* Card hero arancione del passo 1 */
+    .hero-card {
+      background-color: var(--orange);
+      color: var(--on-orange);
+      border-radius: var(--radius-card);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .hero-eyebrow {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 11px;
+      line-height: 1.1;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      opacity: 0.85;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 20px;
+      line-height: 1.1;
+      text-transform: uppercase;
+      margin: 0;
+    }
+
+    .hero-desc {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.4;
+      opacity: 0.9;
+    }
+
+    /* Card timer live */
+    .timer-card {
+      background-color: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-card);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .timer-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .timer-label {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 12px;
+      line-height: 1.1;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .timer-value {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 32px;
+      line-height: 1.1;
+      text-transform: uppercase;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .timer-value.attivo {
+      color: var(--orange);
+    }
+
+    .timer-bar-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background-color: var(--card-2);
+      overflow: hidden;
+    }
+
+    .timer-bar-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--orange);
+      border-radius: 999px;
+      transition: width 100ms linear;
+    }
+
+    .timer-meta {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Griglia pulsanti di prova */
+    .section-title {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 12px;
+      line-height: 1.1;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 4px 2px 0;
+    }
+
+    .test-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-test {
+      appearance: none;
+      border: 1px solid var(--line);
+      background-color: var(--card-2);
+      color: var(--text);
+      border-radius: var(--radius-btn);
+      min-height: 64px;
+      padding: 14px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color 150ms ease, border-color 150ms ease;
+    }
+
+    .btn-test:active {
+      background-color: var(--card);
+    }
+
+    .btn-test.primario {
+      background-color: var(--orange);
+      border-color: var(--orange);
+      color: var(--on-orange);
+    }
+
+    .btn-test.attivo {
+      background-color: var(--orange-soft);
+      border-color: var(--orange);
+      color: var(--orange-text);
+    }
+
+    .btn-test-head {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .btn-test-title {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 12px;
+      line-height: 1.15;
+      text-transform: uppercase;
+    }
+
+    .btn-test-sub {
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--muted);
+      line-height: 1.3;
+    }
+
+    .btn-test.primario .btn-test-sub {
+      color: var(--on-orange);
+      opacity: 0.85;
+    }
+
+    .btn-test.attivo .btn-test-sub {
+      color: var(--orange-text);
+    }
+
+    /* Card risultati */
+    .result-card {
+      background-color: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-card);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .result-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .result-title {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 13px;
+      line-height: 1.1;
+      text-transform: uppercase;
+      margin: 0;
+    }
+
+    .result-badge {
+      font-size: 12px;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: var(--radius-chip);
+      background-color: var(--card-2);
+      color: var(--muted);
+    }
+
+    .result-badge.ok {
+      background-color: var(--orange-soft);
+      color: var(--orange-text);
+    }
+
+    .result-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .result-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 10px 0;
+      border-top: 1px solid var(--line);
+      font-size: 14px;
+    }
+
+    .result-item:first-child {
+      border-top: none;
+      padding-top: 2px;
+    }
+
+    .result-item:last-child {
+      padding-bottom: 2px;
+    }
+
+    .result-key {
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .result-val {
+      color: var(--text);
+      text-align: right;
+      word-break: break-word;
+      font-weight: 500;
+    }
+
+    .log-box {
+      background-color: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px;
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+
+    .log-entry {
+      line-height: 1.35;
+    }
+
+    .log-entry strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    /* Overlay lampeggio fine recupero (1 secondo, sezione 6) */
+    .flash-overlay {
+      position: fixed;
+      inset: 0;
+      background-color: var(--orange);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    .flash-overlay.attivo {
+      animation: nextRepFlash 1000ms steps(1, end);
+    }
+
+    @keyframes nextRepFlash {
+      0% { opacity: 0.92; }
+      18% { opacity: 0; }
+      36% { opacity: 0.92; }
+      54% { opacity: 0; }
+      72% { opacity: 0.92; }
+      90% { opacity: 0; }
+      100% { opacity: 0; }
+    }
+
+    /* Banner aggiornamento service worker (sezione 6) */
+    .update-banner {
+      position: fixed;
+      left: 16px;
+      right: 16px;
+      bottom: calc(env(safe-area-inset-bottom, 0px) + 16px);
+      max-width: 430px;
+      margin: 0 auto;
+      background-color: var(--card-2);
+      border: 1px solid var(--orange);
+      border-radius: 18px;
+      padding: 10px 12px 10px 16px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      z-index: 500;
+    }
+
+    .update-banner.visibile {
+      display: flex;
+    }
+
+    .update-text {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .btn-update {
+      appearance: none;
+      border: none;
+      background-color: var(--orange);
+      color: var(--on-orange);
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 12px;
+      line-height: 1.1;
+      text-transform: uppercase;
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: var(--radius-btn);
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <h1 class="logo">NEXT<span class="logo-slash">/</span>REP</h1>
+      <span class="version-chip" id="versionChip">v0.1.0</span>
+    </header>
+
+    <!-- Avviso se non aperta dall'icona Home (sezione 6) -->
+    <div class="banner" id="bannerStandalone" role="status">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="10"></circle>
+        <line x1="12" y1="8" x2="12" y2="12"></line>
+        <line x1="12" y1="16" x2="12.01" y2="16"></line>
+      </svg>
+      <span>Apri NEXT/REP dall'icona sulla schermata Home</span>
+    </div>
+
+    <!-- Avviso se IndexedDB non disponibile in anteprima (sezione 2) -->
+    <div class="banner" id="bannerAnteprima" role="status">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+        <line x1="12" y1="9" x2="12" y2="13"></line>
+        <line x1="12" y1="17" x2="12.01" y2="17"></line>
+      </svg>
+      <span>Anteprima: i dati non vengono salvati</span>
+    </div>
+
+    <!-- Intestazione passo 1 -->
+    <section class="hero-card">
+      <div class="hero-eyebrow">Passo 1 · verifica iPhone</div>
+      <h2 class="hero-title">Mini-app di prova</h2>
+      <p class="hero-desc">Verifica installazione, offline, audio con silenzioso, timer a schermo bloccato, schermo acceso, export in File e catalogo.</p>
+    </section>
+
+    <!-- Riquadro timer basato sull'ora di fine -->
+    <section class="timer-card" aria-live="polite">
+      <div class="timer-row">
+        <span class="timer-label">Timer recupero</span>
+        <span class="timer-value" id="timerDisplay">10.0 s</span>
+      </div>
+      <div class="timer-bar-track">
+        <div class="timer-bar-fill" id="timerBar"></div>
+      </div>
+      <div class="timer-meta" id="timerMeta">Pronto. Basato sull'ora di fine (nessun contatore a secondi).</div>
+    </section>
+
+    <!-- 6 pulsanti di prova -->
+    <div class="section-title">Prove tecniche</div>
+    <section class="test-grid">
+      <button type="button" class="btn-test" id="btnStato">
+        <div class="btn-test-head">
+          <span class="btn-test-title">Stato</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+            <line x1="12" y1="18" x2="12.01" y2="18"></line>
+          </svg>
+        </div>
+        <span class="btn-test-sub" id="subStato">Verifica sistema</span>
+      </button>
+
+      <button type="button" class="btn-test" id="btnSuono">
+        <div class="btn-test-head">
+          <span class="btn-test-title">Suono</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+        </div>
+        <span class="btn-test-sub" id="subSuono">3 bip playback</span>
+      </button>
+
+      <button type="button" class="btn-test primario" id="btnTimer">
+        <div class="btn-test-head">
+          <span class="btn-test-title">Timer 10 s</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="13" r="8"></circle>
+            <polyline points="12 9 12 13 15 15"></polyline>
+            <line x1="9" y1="2" x2="15" y2="2"></line>
+          </svg>
+        </div>
+        <span class="btn-test-sub" id="subTimer">Avvia 10 secondi</span>
+      </button>
+
+      <button type="button" class="btn-test" id="btnWakeLock">
+        <div class="btn-test-head">
+          <span class="btn-test-title">Schermo acceso</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </div>
+        <span class="btn-test-sub" id="subWakeLock">Disattivo</span>
+      </button>
+
+      <button type="button" class="btn-test" id="btnEsporta">
+        <div class="btn-test-head">
+          <span class="btn-test-title">Esporta prova</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
+            <polyline points="16 6 12 2 8 6"></polyline>
+            <line x1="12" y1="2" x2="12" y2="15"></line>
+          </svg>
+        </div>
+        <span class="btn-test-sub" id="subEsporta">Salva, rileggi, JSON</span>
+      </button>
+
+      <button type="button" class="btn-test" id="btnCatalogo">
+        <div class="btn-test-head">
+          <span class="btn-test-title">Catalogo</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+          </svg>
+        </div>
+        <span class="btn-test-sub" id="subCatalogo">Carica esercizi</span>
+      </button>
+    </section>
+
+    <!-- Riepilogo stato sistema -->
+    <section class="result-card">
+      <div class="result-header">
+        <h3 class="result-title">Riepilogo prove</h3>
+        <span class="result-badge" id="badgeStato">In attesa</span>
+      </div>
+      <div class="result-list">
+        <div class="result-item">
+          <span class="result-key">Modalità standalone</span>
+          <span class="result-val" id="valStandalone">-</span>
+        </div>
+        <div class="result-item">
+          <span class="result-key">Service worker</span>
+          <span class="result-val" id="valSW">-</span>
+        </div>
+        <div class="result-item">
+          <span class="result-key">Memoria persistente</span>
+          <span class="result-val" id="valPersist">-</span>
+        </div>
+        <div class="result-item">
+          <span class="result-key">Spazio memoria</span>
+          <span class="result-val" id="valStorage">-</span>
+        </div>
+        <div class="result-item">
+          <span class="result-key">Schermo acceso</span>
+          <span class="result-val" id="valWakeLock">Disattivo</span>
+        </div>
+        <div class="result-item">
+          <span class="result-key">Catalogo</span>
+          <span class="result-val" id="valCatalogo">-</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Registro attività -->
+    <section class="result-card">
+      <div class="result-header">
+        <h3 class="result-title">Esito prove</h3>
+        <span class="result-badge" id="badgeLog">Pronto</span>
+      </div>
+      <div class="log-box" id="logBox">
+        <div class="log-entry">Tocca uno dei 6 pulsanti sopra per eseguire le verifiche del Passo 1.</div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Overlay lampeggio fine timer -->
+  <div class="flash-overlay" id="flashOverlay" aria-hidden="true"></div>
+
+  <!-- Banner aggiornamento nuova versione SW -->
+  <div class="update-banner" id="updateBanner" role="status">
+    <span class="update-text">Nuova versione disponibile</span>
+    <button type="button" class="btn-update" id="btnAggiorna">Aggiorna</button>
+  </div>
+
+  <script>
+    /* =====================================================================
+       CONFIG
+       ===================================================================== */
+    const APP_VERSION = "0.1.0";
+    const IS_GITHUB_PAGES = window.location.hostname === "lm-codes-404.github.io";
+    const ASSET_BASE = IS_GITHUB_PAGES
+      ? "./"
+      : "https://lm-codes-404.github.io/next-rep/";
+    const CATALOG_URL = ASSET_BASE + "esercizi.json";
+
+    const DB_NAME = "next-rep";
+    const DB_VERSION = 1;
+    const DB_STORES = [
+      { name: "schede", keyPath: "id" },
+      { name: "sedute", keyPath: "id" },
+      { name: "registrazioni", keyPath: "id" },
+      { name: "misure", keyPath: "id" },
+      { name: "foto", keyPath: "id" },
+      { name: "esercizi_personali", keyPath: "id" },
+      { name: "meta", keyPath: "chiave" }
+    ];
+
+    // Carica i font locali da ASSET_BASE (sezione 2)
+    function caricaFontLocali() {
+      const style = document.createElement("style");
+      style.textContent = `
+        @font-face {
+          font-family: "Inter";
+          src: url("${ASSET_BASE}fonts/inter-latin.woff2") format("woff2");
+          font-weight: 400 600;
+          font-style: normal;
+          font-display: swap;
+        }
+        @font-face {
+          font-family: "Unbounded";
+          src: url("${ASSET_BASE}fonts/unbounded-latin.woff2") format("woff2");
+          font-weight: 500 600;
+          font-style: normal;
+          font-display: swap;
+        }
+      `;
+      document.head.appendChild(style);
+    }
+
+    /* =====================================================================
+       DB
+       ===================================================================== */
+    const memoriaTemporanea = {};
+    let usaMemoriaTemporanea = false;
+    let dbPromise = null;
+
+    function apriDatabase() {
+      if (dbPromise) return dbPromise;
+      dbPromise = new Promise((resolve) => {
+        if (!("indexedDB" in window)) {
+          usaMemoriaTemporanea = true;
+          resolve(null);
+          return;
+        }
+        try {
+          const req = window.indexedDB.open(DB_NAME, DB_VERSION);
+          req.onupgradeneeded = (event) => {
+            const db = event.target.result;
+            for (const store of DB_STORES) {
+              if (!db.objectStoreNames.contains(store.name)) {
+                db.createObjectStore(store.name, { keyPath: store.keyPath });
+              }
+            }
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => {
+            usaMemoriaTemporanea = true;
+            resolve(null);
+          };
+        } catch (err) {
+          usaMemoriaTemporanea = true;
+          resolve(null);
+        }
+      });
+      return dbPromise;
+    }
+
+    async function salvaMeta(chiave, valore) {
+      const record = { chiave, ...valore };
+      const db = await apriDatabase();
+      if (!db || usaMemoriaTemporanea) {
+        memoriaTemporanea[chiave] = record;
+        return record;
+      }
+      return new Promise((resolve, reject) => {
+        try {
+          const tx = db.transaction("meta", "readwrite");
+          tx.objectStore("meta").put(record);
+          tx.oncomplete = () => resolve(record);
+          tx.onerror = () => reject(tx.error || new Error("Errore scrittura IndexedDB"));
+        } catch (err) {
+          reject(err);
+        }
+      });
+    }
+
+    async function leggiMeta(chiave) {
+      const db = await apriDatabase();
+      if (!db || usaMemoriaTemporanea) {
+        return memoriaTemporanea[chiave] || null;
+      }
+      return new Promise((resolve, reject) => {
+        try {
+          const tx = db.transaction("meta", "readonly");
+          const req = tx.objectStore("meta").get(chiave);
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => reject(req.error || new Error("Errore lettura IndexedDB"));
+        } catch (err) {
+          reject(err);
+        }
+      });
+    }
+
+    /* =====================================================================
+       CATALOGO
+       ===================================================================== */
+    async function provaCatalogo() {
+      const subCatalogo = document.getElementById("subCatalogo");
+      const valCatalogo = document.getElementById("valCatalogo");
+      subCatalogo.textContent = "Caricamento...";
+      try {
+        const res = await fetch(CATALOG_URL, { cache: "no-cache" });
+        if (!res.ok) {
+          throw new Error("HTTP " + res.status);
+        }
+        const data = await res.json();
+        const lista = Array.isArray(data)
+          ? data
+          : (Array.isArray(data.esercizi) ? data.esercizi : []);
+        const versione = !Array.isArray(data) && data.versione ? " (v " + data.versione + ")" : "";
+        valCatalogo.textContent = lista.length + " esercizi" + versione;
+        subCatalogo.textContent = lista.length + " esercizi";
+        aggiungiLog("Catalogo", "Caricati " + lista.length + " esercizi da " + CATALOG_URL + versione + ".");
+      } catch (err) {
+        valCatalogo.textContent = "Errore";
+        subCatalogo.textContent = "Errore rete";
+        aggiungiLog("Catalogo", "Errore nel caricamento: " + (err && err.message ? err.message : String(err)));
+      }
+    }
+
+    /* =====================================================================
+       STATO
+       ===================================================================== */
+    const stato = {
+      audioCtx: null,
+      timerFineMs: null,
+      timerDurataMs: 10000,
+      timerInterval: null,
+      wakeLockSentinel: null,
+      wakeLockVoluto: false,
+      swWaiting: null
+    };
+
+    function isStandalone() {
+      const mq = window.matchMedia && window.matchMedia("(display-mode: standalone)").matches;
+      const iosStandalone = window.navigator.standalone === true;
+      return Boolean(mq || iosStandalone);
+    }
+
+    function formatMB(bytes) {
+      if (typeof bytes !== "number" || Number.isNaN(bytes)) return "-";
+      return (bytes / (1024 * 1024)).toFixed(1) + " MB";
+    }
+
+    async function verificaStatoSistema(registraLog) {
+      const standalone = isStandalone();
+      document.getElementById("valStandalone").textContent = standalone ? "Sì (app da Home)" : "No (browser)";
+      document.getElementById("bannerStandalone").classList.toggle("visibile", !standalone);
+
+      // Service worker
+      let swTesto = "Non supportato";
+      if ("serviceWorker" in navigator) {
+        try {
+          const reg = await navigator.serviceWorker.getRegistration();
+          if (navigator.serviceWorker.controller) {
+            swTesto = "Attivo e in controllo";
+          } else if (reg && reg.active) {
+            swTesto = "Attivo (ricarica per controllo)";
+          } else if (reg && reg.installing) {
+            swTesto = "In installazione";
+          } else {
+            swTesto = "Non registrato";
+          }
+        } catch (err) {
+          swTesto = "Non disponibile";
+        }
+      }
+      document.getElementById("valSW").textContent = swTesto;
+
+      // Memoria persistente
+      let persistTesto = "Non supportata";
+      if (navigator.storage && typeof navigator.storage.persisted === "function") {
+        try {
+          let persist = await navigator.storage.persisted();
+          if (!persist && typeof navigator.storage.persist === "function") {
+            persist = await navigator.storage.persist();
+          }
+          persistTesto = persist ? "Sì" : "No";
+        } catch (err) {
+          persistTesto = "Non disponibile";
+        }
+      }
+      document.getElementById("valPersist").textContent = persistTesto;
+
+      // Spazio disponibile
+      let spazioTesto = "Non supportato";
+      if (navigator.storage && typeof navigator.storage.estimate === "function") {
+        try {
+          const est = await navigator.storage.estimate();
+          const usato = est.usage || 0;
+          const quota = est.quota || 0;
+          const disponibile = Math.max(0, quota - usato);
+          spazioTesto = formatMB(disponibile) + " liberi (" + formatMB(usato) + " usati)";
+        } catch (err) {
+          spazioTesto = "Non disponibile";
+        }
+      }
+      document.getElementById("valStorage").textContent = spazioTesto;
+
+      const badge = document.getElementById("badgeStato");
+      badge.textContent = "Aggiornato";
+      badge.classList.add("ok");
+      document.getElementById("subStato").textContent = standalone ? "Standalone ok" : "Modalità browser";
+
+      if (registraLog) {
+        aggiungiLog(
+          "Stato",
+          "Standalone: " + (standalone ? "sì" : "no") +
+          " · SW: " + swTesto +
+          " · Persistente: " + persistTesto +
+          " · Spazio: " + spazioTesto
+        );
+      }
+    }
+
+    /* =====================================================================
+       UI COMUNE
+       ===================================================================== */
+    function aggiungiLog(titolo, messaggio) {
+      const box = document.getElementById("logBox");
+      const badge = document.getElementById("badgeLog");
+      const ora = new Date().toLocaleTimeString("it-IT", {
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit"
+      });
+      const riga = document.createElement("div");
+      riga.className = "log-entry";
+      riga.innerHTML = "<strong>[" + ora + "] " + escapeHtml(titolo) + ":</strong> " + escapeHtml(messaggio);
+      box.prepend(riga);
+      badge.textContent = titolo;
+      badge.classList.add("ok");
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function aggiornaUiWakeLock() {
+      const btn = document.getElementById("btnWakeLock");
+      const sub = document.getElementById("subWakeLock");
+      const val = document.getElementById("valWakeLock");
+      const attivo = Boolean(stato.wakeLockSentinel && !stato.wakeLockSentinel.released);
+
+      btn.classList.toggle("attivo", attivo);
+      if (attivo) {
+        sub.textContent = "Attivo (tocca per off)";
+        val.textContent = "Attivo";
+      } else if (stato.wakeLockVoluto) {
+        sub.textContent = "In riattivazione...";
+        val.textContent = "In attesa";
+      } else {
+        sub.textContent = "Disattivo";
+        val.textContent = "Disattivo";
+      }
+    }
+
+    async function richiediWakeLock() {
+      if (!("wakeLock" in navigator) || !navigator.wakeLock || typeof navigator.wakeLock.request !== "function") {
+        stato.wakeLockVoluto = false;
+        document.getElementById("valWakeLock").textContent = "Non supportato";
+        document.getElementById("subWakeLock").textContent = "Non supportato";
+        aggiungiLog("Schermo acceso", "Wake Lock API non supportata in questo browser.");
+        return false;
+      }
+      try {
+        stato.wakeLockSentinel = await navigator.wakeLock.request("screen");
+        stato.wakeLockSentinel.addEventListener("release", () => {
+          aggiornaUiWakeLock();
+        });
+        aggiornaUiWakeLock();
+        return true;
+      } catch (err) {
+        stato.wakeLockSentinel = null;
+        aggiornaUiWakeLock();
+        aggiungiLog("Schermo acceso", "Impossibile attivare: " + (err && err.message ? err.message : String(err)));
+        return false;
+      }
+    }
+
+    async function toggleWakeLock() {
+      if (stato.wakeLockVoluto || (stato.wakeLockSentinel && !stato.wakeLockSentinel.released)) {
+        stato.wakeLockVoluto = false;
+        try {
+          if (stato.wakeLockSentinel) {
+            await stato.wakeLockSentinel.release();
+          }
+        } catch (err) {
+          // Ignora errori di rilascio
+        }
+        stato.wakeLockSentinel = null;
+        aggiornaUiWakeLock();
+        aggiungiLog("Schermo acceso", "Disattivato.");
+      } else {
+        stato.wakeLockVoluto = true;
+        const ok = await richiediWakeLock();
+        if (ok) {
+          aggiungiLog("Schermo acceso", "Attivato: lo schermo resterà acceso.");
+        }
+      }
+    }
+
+    /* =====================================================================
+       SCHERMATE
+       ===================================================================== */
+    function lampeggiaSchermo() {
+      const overlay = document.getElementById("flashOverlay");
+      overlay.classList.remove("attivo");
+      void overlay.offsetWidth;
+      overlay.classList.add("attivo");
+      window.setTimeout(() => {
+        overlay.classList.remove("attivo");
+      }, 1050);
+    }
+
+    /* =====================================================================
+       TIMER (audio playback + fine basata su timestamp)
+       ===================================================================== */
+    async function sbloccaAudio() {
+      let infoSession = "audioSession non disponibile";
+      try {
+        if ("audioSession" in navigator && navigator.audioSession) {
+          navigator.audioSession.type = "playback";
+          infoSession = "audioSession = " + navigator.audioSession.type;
+        }
+      } catch (err) {
+        infoSession = "audioSession errore: " + (err && err.message ? err.message : String(err));
+      }
+
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) {
+        return { ok: false, info: "Web Audio non supportato (" + infoSession + ")" };
+      }
+
+      try {
+        if (!stato.audioCtx) {
+          stato.audioCtx = new AudioCtx();
+        }
+        if (stato.audioCtx.state === "suspended") {
+          await stato.audioCtx.resume();
+        }
+        // Sblocco reale su iOS con un buffer silenzioso di 1 campione
+        const buffer = stato.audioCtx.createBuffer(1, 1, 22050);
+        const source = stato.audioCtx.createBufferSource();
+        source.buffer = buffer;
+        source.connect(stato.audioCtx.destination);
+        source.start(0);
+
+        return { ok: true, info: infoSession + ", AudioContext = " + stato.audioCtx.state };
+      } catch (err) {
+        return { ok: false, info: "Errore AudioContext: " + (err && err.message ? err.message : String(err)) };
+      }
+    }
+
+    async function suonaTreBip() {
+      const sblocco = await sbloccaAudio();
+      if (!sblocco.ok || !stato.audioCtx) {
+        return sblocco;
+      }
+
+      const ctx = stato.audioCtx;
+      const ora = ctx.currentTime + 0.02;
+      const note = [
+        { freq: 880, offset: 0.00, durata: 0.12 },
+        { freq: 880, offset: 0.22, durata: 0.12 },
+        { freq: 1175, offset: 0.44, durata: 0.18 }
+      ];
+
+      for (const n of note) {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(n.freq, ora + n.offset);
+
+        gain.gain.setValueAtTime(0.0001, ora + n.offset);
+        gain.gain.exponentialRampToValueAtTime(0.5, ora + n.offset + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, ora + n.offset + n.durata);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(ora + n.offset);
+        osc.stop(ora + n.offset + n.durata + 0.02);
+      }
+
+      return sblocco;
+    }
+
+    async function provaSuono() {
+      const esito = await suonaTreBip();
+      document.getElementById("subSuono").textContent = esito.ok ? "3 bip riprodotti" : "Errore audio";
+      aggiungiLog("Suono", esito.ok ? "Tre bip avviati (" + esito.info + ")." : esito.info);
+    }
+
+    function aggiornaTimer() {
+      if (!stato.timerFineMs) return;
+
+      const adesso = Date.now();
+      const rimanentiMs = stato.timerFineMs - adesso;
+      const display = document.getElementById("timerDisplay");
+      const bar = document.getElementById("timerBar");
+      const meta = document.getElementById("timerMeta");
+      const subTimer = document.getElementById("subTimer");
+
+      if (rimanentiMs <= 0) {
+        fermaTimerInterno();
+        display.textContent = "0.0 s";
+        display.classList.remove("attivo");
+        bar.style.width = "100%";
+        meta.textContent = "Completato alle " + new Date().toLocaleTimeString("it-IT") + ".";
+        subTimer.textContent = "Avvia di nuovo";
+
+        lampeggiaSchermo();
+        suonaTreBip().then((esito) => {
+          aggiungiLog("Timer 10 s", "Terminato: lampeggio + 3 bip (" + esito.info + ").");
+        });
+        return;
+      }
+
+      const secondi = (rimanentiMs / 1000).toFixed(1);
+      const progresso = Math.min(100, Math.max(0, ((stato.timerDurataMs - rimanentiMs) / stato.timerDurataMs) * 100));
+      display.textContent = secondi + " s";
+      display.classList.add("attivo");
+      bar.style.width = progresso.toFixed(1) + "%";
+      subTimer.textContent = "In corso (" + Math.ceil(rimanentiMs / 1000) + " s)";
+    }
+
+    function fermaTimerInterno() {
+      if (stato.timerInterval) {
+        window.clearInterval(stato.timerInterval);
+        stato.timerInterval = null;
+      }
+      stato.timerFineMs = null;
+    }
+
+    async function avviaTimer10s() {
+      // Sblocca subito l'audio sul tocco dell'utente (sezione 6)
+      const sblocco = await sbloccaAudio();
+      fermaTimerInterno();
+
+      stato.timerDurataMs = 10000;
+      stato.timerFineMs = Date.now() + stato.timerDurataMs;
+
+      const oraFine = new Date(stato.timerFineMs).toLocaleTimeString("it-IT", {
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit"
+      });
+      document.getElementById("timerMeta").textContent = "Fine prevista alle " + oraFine + " (ora di sistema).";
+      aggiungiLog("Timer 10 s", "Avviato fino alle " + oraFine + " (" + sblocco.info + ").");
+
+      aggiornaTimer();
+      stato.timerInterval = window.setInterval(aggiornaTimer, 100);
+    }
+
+    /* =====================================================================
+       BACKUP (esporta prova: salva in IDB, rilegge da IDB, crea file, condivide)
+       ===================================================================== */
+    function dataOggiIso() {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const g = String(d.getDate()).padStart(2, "0");
+      return y + "-" + m + "-" + g;
+    }
+
+    function scaricaFileRiserva(file) {
+      const url = URL.createObjectURL(file);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = file.name;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      window.setTimeout(() => URL.revokeObjectURL(url), 5000);
+    }
+
+    async function provaEsporta() {
+      const subEsporta = document.getElementById("subEsporta");
+      subEsporta.textContent = "Salvataggio...";
+
+      try {
+        // 1) Salva il record di prova in IndexedDB
+        const payload = {
+          formato: "next-rep-prova",
+          versione_formato: 1,
+          versione_app: APP_VERSION,
+          creato_il: new Date().toISOString(),
+          origine: usaMemoriaTemporanea ? "memoria-temporanea" : "indexeddb",
+          messaggio: "Record di prova salvato e riletto correttamente."
+        };
+        await salvaMeta("prova_passo_1", payload);
+
+        // 2) Rilegge il record da IndexedDB (come nell'export vero)
+        const riletto = await leggiMeta("prova_passo_1");
+        if (!riletto) {
+          throw new Error("Impossibile rileggere il record salvato");
+        }
+
+        // 3) Crea il file JSON
+        const nomeFile = "next-rep-prova-" + dataOggiIso() + ".json";
+        const testoJson = JSON.stringify(riletto, null, 2);
+        const file = new File([testoJson], nomeFile, { type: "application/json" });
+
+        // 4) Condivide con navigator.share({ files }), download come riserva se rifiutata
+        const puoCondividere = typeof navigator.share === "function" &&
+          typeof navigator.canShare === "function" &&
+          navigator.canShare({ files: [file] });
+
+        if (puoCondividere) {
+          try {
+            await navigator.share({
+              files: [file],
+              title: "NEXT/REP Prova"
+            });
+            subEsporta.textContent = "Condiviso ok";
+            aggiungiLog("Esporta prova", "Record salvato, riletto da " + riletto.origine + " e condiviso via navigator.share (" + nomeFile + ").");
+            return;
+          } catch (err) {
+            if (err && err.name === "AbortError") {
+              subEsporta.textContent = "Annullato";
+              aggiungiLog("Esporta prova", "Condivisione annullata dall'utente.");
+              return;
+            }
+            // Condivisione rifiutata o fallita: usa il download di riserva
+            scaricaFileRiserva(file);
+            subEsporta.textContent = "Download riserva";
+            aggiungiLog("Esporta prova", "navigator.share rifiutato (" + (err && err.name ? err.name : "errore") + "): avviato download di riserva (" + nomeFile + ").");
+            return;
+          }
+        }
+
+        // navigator.share con file non disponibile: download di riserva
+        scaricaFileRiserva(file);
+        subEsporta.textContent = "Download riserva";
+        aggiungiLog("Esporta prova", "Record salvato e riletto da " + riletto.origine + ". Condivisione file non supportata: avviato download di riserva (" + nomeFile + ").");
+      } catch (err) {
+        subEsporta.textContent = "Errore export";
+        aggiungiLog("Esporta prova", "Errore: " + (err && err.message ? err.message : String(err)));
+      }
+    }
+
+    /* =====================================================================
+       AVVIO
+       ===================================================================== */
+    function mostraBannerAggiornamento(workerInAttesa) {
+      stato.swWaiting = workerInAttesa;
+      document.getElementById("updateBanner").classList.add("visibile");
+    }
+
+    async function registraServiceWorker() {
+      if (!("serviceWorker" in navigator)) return;
+      if (window.location.protocol !== "https:" && window.location.hostname !== "localhost") return;
+
+      try {
+        const reg = await navigator.serviceWorker.register("./sw.js");
+
+        if (reg.waiting) {
+          mostraBannerAggiornamento(reg.waiting);
+        }
+
+        reg.addEventListener("updatefound", () => {
+          const nuovo = reg.installing;
+          if (!nuovo) return;
+          nuovo.addEventListener("statechange", () => {
+            if (nuovo.state === "installed" && navigator.serviceWorker.controller) {
+              mostraBannerAggiornamento(nuovo);
+            }
+          });
+        });
+
+        let ricaricando = false;
+        navigator.serviceWorker.addEventListener("controllerchange", () => {
+          if (ricaricando) return;
+          ricaricando = true;
+          window.location.reload();
+        });
+      } catch (err) {
+        aggiungiLog("Service worker", "Registrazione non riuscita (normale in anteprima): " + (err && err.message ? err.message : String(err)));
+      }
+    }
+
+    async function avviaApp() {
+      caricaFontLocali();
+      document.getElementById("versionChip").textContent = "v" + APP_VERSION;
+
+      // Apri DB (o attiva memoria temporanea se in anteprima)
+      await apriDatabase();
+      if (usaMemoriaTemporanea) {
+        document.getElementById("bannerAnteprima").classList.add("visibile");
+      }
+
+      // Richiedi memoria persistente all'avvio (sezione 6)
+      if (navigator.storage && typeof navigator.storage.persist === "function") {
+        try {
+          await navigator.storage.persist();
+        } catch (err) {
+          // Ignora in anteprima
+        }
+      }
+
+      // Registra service worker
+      await registraServiceWorker();
+
+      // Verifica stato iniziale
+      await verificaStatoSistema(false);
+
+      // Collega i 6 pulsanti di prova
+      document.getElementById("btnStato").addEventListener("click", () => verificaStatoSistema(true));
+      document.getElementById("btnSuono").addEventListener("click", provaSuono);
+      document.getElementById("btnTimer").addEventListener("click", avviaTimer10s);
+      document.getElementById("btnWakeLock").addEventListener("click", toggleWakeLock);
+      document.getElementById("btnEsporta").addEventListener("click", provaEsporta);
+      document.getElementById("btnCatalogo").addEventListener("click", provaCatalogo);
+
+      // Pulsante aggiornamento SW
+      document.getElementById("btnAggiorna").addEventListener("click", () => {
+        if (stato.swWaiting) {
+          stato.swWaiting.postMessage({ type: "SKIP_WAITING" });
+        }
+      });
+
+      // Ricalcola timer e riattiva wake lock al ritorno in primo piano (sezione 6)
+      document.addEventListener("visibilitychange", async () => {
+        if (document.visibilityState === "visible") {
+          aggiornaTimer();
+          if (stato.wakeLockVoluto && (!stato.wakeLockSentinel || stato.wakeLockSentinel.released)) {
+            await richiediWakeLock();
+          }
+        }
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", avviaApp);
+  </script>
+</body>
+</html>
