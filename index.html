@@ -633,7 +633,7 @@
       text-transform: uppercase;
     }
 
-    /* Modale conferma importazione (sezione 4.3, senza confirm()) */
+    /* Modale (sezione 4.3, 5.2, senza confirm()) */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -786,7 +786,7 @@
       cursor: pointer;
     }
 
-    /* Overlay lampeggio fine recupero (pronto per il passo 3) */
+    /* Overlay lampeggio fine recupero */
     .flash-overlay {
       position: fixed;
       inset: 0;
@@ -808,6 +808,948 @@
       72% { opacity: 0.92; }
       90% { opacity: 0; }
       100% { opacity: 0; }
+    }
+
+    /* =====================================================================
+       HOME (#allena) — sezione 5.1
+       ===================================================================== */
+    .hero-card {
+      background-color: var(--orange);
+      color: var(--on-orange);
+      border-radius: 22px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .hero-kicker-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .hero-kicker {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 11px;
+      line-height: 1.1;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      opacity: 0.78;
+    }
+
+    .hero-role-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .role-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 10px;
+      border-radius: var(--radius-chip);
+      background-color: rgba(26, 9, 0, 0.16);
+      color: var(--on-orange);
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 10px;
+      line-height: 1.1;
+      text-transform: uppercase;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 26px;
+      line-height: 1.08;
+      text-transform: uppercase;
+      margin: 0;
+      color: var(--on-orange);
+    }
+
+    .hero-focus {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--on-orange);
+      opacity: 0.88;
+    }
+
+    .hero-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--on-orange);
+      opacity: 0.85;
+    }
+
+    .hero-meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hero-note {
+      margin: 0;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background-color: rgba(26, 9, 0, 0.12);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--on-orange);
+    }
+
+    .week-ring {
+      width: 56px;
+      height: 56px;
+      flex-shrink: 0;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .week-ring svg {
+      width: 56px;
+      height: 56px;
+      transform: rotate(-90deg);
+    }
+
+    .week-ring-bg {
+      fill: none;
+      stroke: rgba(26, 9, 0, 0.18);
+      stroke-width: 5;
+    }
+
+    .week-ring-fg {
+      fill: none;
+      stroke: var(--on-orange);
+      stroke-width: 5;
+      stroke-linecap: round;
+    }
+
+    .week-ring-val {
+      position: absolute;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 12px;
+      line-height: 1;
+      color: var(--on-orange);
+    }
+
+    .btn-dark {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 14px;
+      line-height: 1.1;
+      text-transform: uppercase;
+      min-height: 52px;
+    }
+
+    .alt-day-links {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .link-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 500;
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: var(--radius-btn);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .link-btn:active {
+      color: var(--text);
+      background-color: var(--card);
+    }
+
+    .link-btn-accent {
+      color: var(--orange-text);
+    }
+
+    /* =====================================================================
+       ALLENAMENTO IN CORSO (#seduta) — sezione 5.2
+       ===================================================================== */
+    .seduta-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 44px;
+    }
+
+    .seduta-top-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      min-width: 0;
+      text-align: center;
+    }
+
+    .seduta-day-label {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 12px;
+      line-height: 1.1;
+      text-transform: uppercase;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 210px;
+    }
+
+    .seduta-elapsed {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .segment-bar {
+      display: flex;
+      gap: 5px;
+      width: 100%;
+    }
+
+    .segment-item {
+      flex: 1;
+      height: 6px;
+      border-radius: 999px;
+      background-color: var(--card-2);
+      border: 1px solid var(--line);
+      transition: background-color 180ms ease, border-color 180ms ease;
+    }
+
+    .segment-item.fatto {
+      background-color: var(--orange);
+      border-color: var(--orange);
+    }
+
+    .segment-item.corrente {
+      border-color: var(--text);
+      background-color: var(--line);
+    }
+
+    .segment-item.fatto.corrente {
+      background-color: var(--orange);
+      border-color: var(--text);
+    }
+
+    .seduta-swipe {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      touch-action: pan-y;
+    }
+
+    .ex-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .ex-meta-text {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .ex-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .badge-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: var(--radius-chip);
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 10px;
+      line-height: 1.1;
+      text-transform: uppercase;
+      background-color: var(--card-2);
+      color: var(--muted);
+      border: 1px solid var(--line);
+    }
+
+    .badge-chip.arancione {
+      background-color: var(--orange-soft);
+      color: var(--orange-text);
+      border-color: var(--orange);
+    }
+
+    .badge-chip.fatto {
+      background-color: var(--orange);
+      color: var(--on-orange);
+      border-color: var(--orange);
+    }
+
+    .ex-name-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      padding: 2px 0;
+      margin: 0;
+      text-align: left;
+      color: var(--text);
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 22px;
+      line-height: 1.12;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .ex-name-btn svg {
+      flex-shrink: 0;
+      margin-top: 3px;
+      color: var(--muted);
+    }
+
+    /* Riquadro immagine 2:1 (sezione 4.1 e 5.2) */
+    .ex-media-box {
+      width: 100%;
+      aspect-ratio: 2 / 1;
+      border-radius: 18px;
+      background-color: var(--card);
+      border: 1px solid var(--line);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .ex-media-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .ex-media-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: var(--muted);
+      padding: 12px;
+      text-align: center;
+    }
+
+    .ex-media-placeholder span {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 11px;
+      line-height: 1.1;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* Obiettivo + ultima volta + regolazioni */
+    .target-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .target-pill {
+      background-color: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .target-label {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 10px;
+      line-height: 1.1;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .target-val {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .regolazione-box {
+      background-color: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .regolazione-box strong {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 10px;
+      text-transform: uppercase;
+      color: var(--text);
+      flex-shrink: 0;
+    }
+
+    /* Riga COLLO sempre visibile (sezione 4.1 e 5.2) */
+    .collo-box {
+      background-color: var(--orange-soft);
+      border: 1px solid rgba(255, 106, 0, 0.35);
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .collo-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .collo-label {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 11px;
+      line-height: 1.1;
+      text-transform: uppercase;
+      color: var(--orange);
+    }
+
+    .collo-text {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.4;
+      color: var(--orange-text);
+    }
+
+    /* Riquadro inserimento dati esercizio */
+    .input-card {
+      background-color: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-card);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .weight-row {
+      display: grid;
+      grid-template-columns: 52px 1fr 52px;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .step-big-btn {
+      appearance: none;
+      border: 1px solid var(--line);
+      background-color: var(--card-2);
+      color: var(--text);
+      height: 54px;
+      border-radius: var(--radius-btn);
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 20px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .step-big-btn:active {
+      background-color: var(--bg);
+      border-color: var(--orange);
+    }
+
+    .field-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .field-label {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 10px;
+      line-height: 1.1;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .field-input-box {
+      display: flex;
+      align-items: center;
+      background-color: var(--card-2);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-btn);
+      min-height: 54px;
+      padding: 0 12px;
+      gap: 6px;
+    }
+
+    .field-input-box:focus-within {
+      border-color: var(--orange);
+    }
+
+    .field-input {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 20px;
+      line-height: 1.1;
+      width: 100%;
+      min-width: 0;
+      text-align: center;
+      outline: none;
+    }
+
+    .field-input::placeholder {
+      color: var(--muted);
+      opacity: 0.45;
+    }
+
+    .field-unit {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .two-col-fields {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .field-input-compact {
+      min-height: 46px;
+    }
+
+    .field-input-compact .field-input {
+      font-size: 17px;
+    }
+
+    .serie-diverse-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .serie-row {
+      display: grid;
+      grid-template-columns: 28px 1fr 1fr;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .serie-row.una-col {
+      grid-template-columns: 28px 1fr;
+    }
+
+    .serie-num {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .serie-actions-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .mini-pill-btn {
+      appearance: none;
+      border: 1px solid var(--line);
+      background-color: var(--card-2);
+      color: var(--text);
+      min-height: 44px;
+      padding: 0 12px;
+      border-radius: var(--radius-btn);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .mini-pill-btn:active {
+      background-color: var(--bg);
+    }
+
+    /* Riga timer ad anello + alternativa */
+    .rest-alt-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    .timer-card {
+      background-color: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 64px;
+      cursor: pointer;
+    }
+
+    .timer-card.attivo {
+      border-color: var(--orange);
+      background-color: var(--orange-soft);
+    }
+
+    .timer-ring-wrap {
+      width: 44px;
+      height: 44px;
+      position: relative;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .timer-ring-wrap svg {
+      width: 44px;
+      height: 44px;
+      transform: rotate(-90deg);
+    }
+
+    .timer-ring-bg {
+      fill: none;
+      stroke: var(--line);
+      stroke-width: 4;
+    }
+
+    .timer-ring-fg {
+      fill: none;
+      stroke: var(--orange);
+      stroke-width: 4;
+      stroke-linecap: round;
+    }
+
+    .timer-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .timer-label {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 10px;
+      line-height: 1.1;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .timer-card.attivo .timer-label {
+      color: var(--orange-text);
+    }
+
+    .timer-digits {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 17px;
+      line-height: 1.1;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .timer-stop-btn {
+      appearance: none;
+      border: 1px solid var(--line);
+      background-color: var(--card-2);
+      color: var(--text);
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .timer-card.attivo .timer-stop-btn {
+      display: inline-flex;
+    }
+
+    .alt-action-btn {
+      appearance: none;
+      border: 1px solid var(--line);
+      background-color: var(--card-2);
+      color: var(--text);
+      border-radius: 16px;
+      padding: 10px 12px;
+      min-height: 64px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 3px;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .alt-action-btn:active {
+      background-color: var(--card);
+    }
+
+    .alt-action-kicker {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 10px;
+      line-height: 1.1;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .alt-action-main {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 12px;
+      line-height: 1.15;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+
+    /* Barra prossimo esercizio in fondo */
+    .next-ex-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .next-ex-btn {
+      appearance: none;
+      border: 1px solid var(--line);
+      background-color: var(--card);
+      color: var(--text);
+      flex: 1;
+      min-height: 50px;
+      padding: 10px 14px;
+      border-radius: var(--radius-btn);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      min-width: 0;
+      text-align: left;
+    }
+
+    .next-ex-btn:active {
+      background-color: var(--card-2);
+    }
+
+    .next-ex-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .next-ex-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .next-ex-name {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 12px;
+      line-height: 1.15;
+      text-transform: uppercase;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Liste in modale (Elenco esercizi e Alternative) */
+    .sheet-scroll {
+      max-height: 60vh;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .elenco-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background-color: var(--card-2);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 8px 10px;
+    }
+
+    .elenco-row.corrente {
+      border-color: var(--orange);
+    }
+
+    .check-square {
+      appearance: none;
+      width: 44px;
+      height: 44px;
+      min-width: 44px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background-color: var(--card);
+      color: var(--on-orange);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .check-square.fatto {
+      background-color: var(--orange);
+      border-color: var(--orange);
+    }
+
+    .elenco-main {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      flex: 1;
+      min-width: 0;
+      min-height: 44px;
+      text-align: left;
+      padding: 4px 2px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 3px;
+    }
+
+    .elenco-name {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 12px;
+      line-height: 1.15;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+
+    .elenco-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .alt-option-btn {
+      appearance: none;
+      border: 1px solid var(--line);
+      background-color: var(--card-2);
+      color: var(--text);
+      border-radius: 14px;
+      padding: 12px 14px;
+      min-height: 54px;
+      width: 100%;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .alt-option-btn.attiva {
+      border-color: var(--orange);
+      background-color: var(--orange-soft);
+    }
+
+    .alt-option-name {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 13px;
+      line-height: 1.15;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+
+    .alt-option-sub {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .modal-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
 
     .sr-only {
@@ -888,10 +1830,10 @@
     </div>
   </nav>
 
-  <!-- Modale conferma importazione backup -->
+  <!-- Modale riutilizzabile (importazione, elenco, alternative, chiusura seduta) -->
   <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-sheet" id="modalSheet">
-      <h2 class="modal-title" id="modalTitle">Conferma importazione</h2>
+      <h2 class="modal-title" id="modalTitle">Conferma</h2>
       <div id="modalBody"></div>
     </div>
   </div>
@@ -912,7 +1854,7 @@
     /* =====================================================================
        CONFIG
        ===================================================================== */
-    const APP_VERSION = "0.2.0";
+    const APP_VERSION = "0.3.0";
     const IS_GITHUB_PAGES = window.location.hostname === "lm-codes-404.github.io";
     const ASSET_BASE = IS_GITHUB_PAGES
       ? "./"
@@ -1094,7 +2036,6 @@
       if (Object.prototype.hasOwnProperty.call(rec, "valore")) {
         return rec.valore;
       }
-      // Retrocompatibilità per record meta salvati senza campo valore
       const copia = Object.assign({}, rec);
       delete copia.chiave;
       return copia;
@@ -1216,6 +2157,12 @@
       sedutaInCorso: false,
       catalogoBase: [],
       catalogoMeta: { versione: "-", errore: null },
+      schede: [],
+      sedute: [],
+      registrazioni: [],
+      foto: [],
+      regolazioni: {},
+      videoPersonali: {},
       eserciziPersonali: [],
       esercizi: [],
       eserciziById: new Map(),
@@ -1233,6 +2180,14 @@
         disponibile: "-",
         persistente: "-"
       },
+      giornoHomeScelto: null,
+      sedutaAttiva: null,
+      riepilogoUltimo: null,
+      bozzaChiave: null,
+      bozzaInput: null,
+      fotoUrlsCache: new Map(),
+      timerInterval: null,
+      elapsedInterval: null,
       audioCtx: null,
       wakeLockSentinel: null,
       wakeLockVoluto: false,
@@ -1247,6 +2202,17 @@
       return Boolean(mq || iosStandalone);
     }
 
+    function pulisciFotoUrlsCache() {
+      for (const url of stato.fotoUrlsCache.values()) {
+        try {
+          URL.revokeObjectURL(url);
+        } catch (err) {
+          // Ignora
+        }
+      }
+      stato.fotoUrlsCache.clear();
+    }
+
     async function caricaStatoPersonale() {
       const [
         schede,
@@ -1255,7 +2221,10 @@
         misure,
         foto,
         eserciziPersonali,
-        impostazioniSalvate
+        regolazioni,
+        videoPersonali,
+        impostazioniSalvate,
+        sedutaSalvata
       ] = await Promise.all([
         dbGetAll("schede"),
         dbGetAll("sedute"),
@@ -1263,17 +2232,29 @@
         dbGetAll("misure"),
         dbGetAll("foto"),
         dbGetAll("esercizi_personali"),
-        dbGetMeta("impostazioni", null)
+        dbGetMeta("regolazioni", {}),
+        dbGetMeta("video_personali", {}),
+        dbGetMeta("impostazioni", null),
+        dbGetMeta("seduta_attiva", null)
       ]);
 
+      pulisciFotoUrlsCache();
+      stato.schede = Array.isArray(schede) ? schede : [];
+      stato.sedute = Array.isArray(sedute) ? sedute : [];
+      stato.registrazioni = Array.isArray(registrazioni) ? registrazioni : [];
+      stato.foto = Array.isArray(foto) ? foto : [];
+      stato.regolazioni = regolazioni && typeof regolazioni === "object" ? regolazioni : {};
+      stato.videoPersonali = videoPersonali && typeof videoPersonali === "object" ? videoPersonali : {};
       stato.eserciziPersonali = Array.isArray(eserciziPersonali) ? eserciziPersonali : [];
       stato.impostazioni = Object.assign({}, IMPOSTAZIONI_DEFAULT, impostazioniSalvate || {});
+      stato.sedutaAttiva = sedutaSalvata && sedutaSalvata.id ? sedutaSalvata : null;
+      stato.sedutaInCorso = Boolean(stato.sedutaAttiva);
       stato.conteggi = {
-        schede: schede.length,
-        sedute: sedute.length,
-        registrazioni: registrazioni.length,
+        schede: stato.schede.length,
+        sedute: stato.sedute.length,
+        registrazioni: stato.registrazioni.length,
         misure: misure.length,
-        foto: foto.length,
+        foto: stato.foto.length,
         esercizi_personali: stato.eserciziPersonali.length
       };
 
@@ -1347,8 +2328,252 @@
       return parti[2] + "/" + parti[1] + "/" + parti[0];
     }
 
+    function formatDataBreve(iso) {
+      if (!iso || typeof iso !== "string") return "";
+      const parti = iso.split("-");
+      if (parti.length !== 3) return iso;
+      return parti[2] + "/" + parti[1];
+    }
+
+    function parseNumeroLocale(val) {
+      if (val === null || val === undefined) return NaN;
+      const str = String(val).trim().replace(",", ".");
+      if (str === "") return NaN;
+      const num = Number(str);
+      return Number.isFinite(num) ? num : NaN;
+    }
+
+    function formatNumero(num) {
+      if (num === null || num === undefined || num === "" || Number.isNaN(Number(num))) return "";
+      const arrotondato = Math.round(Number(num) * 100) / 100;
+      return String(arrotondato).replace(".", ",");
+    }
+
+    function formatDurataMinSec(secondiTotali) {
+      const sec = Math.max(0, Math.floor(secondiTotali || 0));
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return m + ":" + String(s).padStart(2, "0");
+    }
+
+    function formatRecuperoBreve(sec) {
+      if (!sec || sec <= 0) return "nessun recupero";
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      if (m === 0) return s + '"';
+      return m + "'" + String(s).padStart(2, "0") + '"';
+    }
+
+    function getSchedaAttiva() {
+      if (!stato.schede.length) return null;
+      return stato.schede.find((s) => s.stato === "attiva") || stato.schede[stato.schede.length - 1];
+    }
+
+    function getInizioSettimanaIso() {
+      const d = new Date();
+      const giorno = d.getDay();
+      const diff = giorno === 0 ? -6 : 1 - giorno;
+      d.setDate(d.getDate() + diff);
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const g = String(d.getDate()).padStart(2, "0");
+      return y + "-" + m + "-" + g;
+    }
+
+    function getSeduteSettimanaCorrente() {
+      const lunediIso = getInizioSettimanaIso();
+      return stato.sedute.filter((s) => s && typeof s.data === "string" && s.data >= lunediIso);
+    }
+
+    // Regola "Prossimo giorno" (sezione 4.4)
+    function calcolaProssimoGiorno(scheda) {
+      if (!scheda || !Array.isArray(scheda.giorni) || !scheda.giorni.length) {
+        return { giorno: null, nota: null, seduteSettimana: 0 };
+      }
+
+      const giorni = scheda.giorni;
+      const seduteSett = getSeduteSettimanaCorrente();
+      const haRuoli = giorni.some((g) => g.ruolo === "base" || g.ruolo === "complementare");
+      const giornoBase = giorni.find((g) => g.ruolo === "base") || giorni[0];
+
+      if (!haRuoli) {
+        const ultimo = stato.impostazioni.ultimo_giorno;
+        const idx = giorni.findIndex((g) => g.id === ultimo);
+        const prossimo = idx >= 0 ? giorni[(idx + 1) % giorni.length] : giorni[0];
+        return { giorno: prossimo, nota: null, seduteSettimana: seduteSett.length };
+      }
+
+      if (seduteSett.length === 0) {
+        return { giorno: giornoBase, nota: null, seduteSettimana: 0 };
+      }
+
+      if (seduteSett.length === 1) {
+        const fattiId = new Set(seduteSett.map((s) => s.giorno));
+        const compNonFatto = giorni.find((g) => g.ruolo === "complementare" && !fattiId.has(g.id));
+        const qualsiasiNonFatto = giorni.find((g) => !fattiId.has(g.id));
+        return {
+          giorno: compNonFatto || qualsiasiNonFatto || giornoBase,
+          nota: null,
+          seduteSettimana: 1
+        };
+      }
+
+      const nota = seduteSett.length === 2
+        ? "Hai già fatto 2 sedute questa settimana"
+        : "Hai già fatto " + seduteSett.length + " sedute questa settimana";
+      return {
+        giorno: giornoBase,
+        nota: nota,
+        seduteSettimana: seduteSett.length
+      };
+    }
+
+    function stimaDurataMinuti(giorno) {
+      if (!giorno || !Array.isArray(giorno.voci)) return 45;
+      let sec = 5 * 60;
+      for (const v of giorno.voci) {
+        if (v.opzionale) continue;
+        if (v.tempo && v.tempo.min_minuti) {
+          sec += ((v.tempo.min_minuti + (v.tempo.max_minuti || v.tempo.min_minuti)) / 2) * 60;
+        } else {
+          const nSerie = Number(v.serie) || 3;
+          const rec = Number(v.recupero_sec) || 60;
+          sec += nSerie * (45 + rec);
+        }
+      }
+      return Math.max(15, Math.round(sec / 300) * 5);
+    }
+
+    function getUltimaRegistrazione(esercizioId, escludiRegId) {
+      const filtrate = stato.registrazioni.filter((r) =>
+        r && r.esercizio === esercizioId && (!escludiRegId || r.id !== escludiRegId)
+      );
+      if (!filtrate.length) return null;
+      filtrate.sort((a, b) => {
+        const cmp = String(b.data || "").localeCompare(String(a.data || ""));
+        if (cmp !== 0) return cmp;
+        return String(b.id || "").localeCompare(String(a.id || ""));
+      });
+      return filtrate[0];
+    }
+
+    function calcolaCaricoMaxRegistrazione(reg, assistito) {
+      if (!reg || !Array.isArray(reg.serie) || !reg.serie.length) return null;
+      const pesi = reg.serie
+        .map((s) => Number(s.kg))
+        .filter((k) => Number.isFinite(k) && k > 0);
+      if (!pesi.length) return null;
+      return assistito ? Math.min(...pesi) : Math.max(...pesi);
+    }
+
+    function calcolaRecordPrecedente(esercizioId, assistito, escludiRegId) {
+      let best = null;
+      for (const r of stato.registrazioni) {
+        if (!r || r.esercizio !== esercizioId) continue;
+        if (escludiRegId && r.id === escludiRegId) continue;
+        const val = calcolaCaricoMaxRegistrazione(r, assistito);
+        if (val === null) continue;
+        if (best === null) {
+          best = val;
+        } else if (assistito ? val < best : val > best) {
+          best = val;
+        }
+      }
+      return best;
+    }
+
+    function getTipoEsercizio(ex) {
+      return (ex && ex.tipo) ? ex.tipo : "peso";
+    }
+
+    function formatObiettivoVoce(voce, ex) {
+      const tipo = getTipoEsercizio(ex);
+      const nSerie = Number(voce.serie) || 3;
+      if (tipo === "cardio") {
+        if (voce.tempo && voce.tempo.min_minuti) {
+          const maxM = voce.tempo.max_minuti && voce.tempo.max_minuti !== voce.tempo.min_minuti
+            ? "-" + voce.tempo.max_minuti
+            : "";
+          return voce.tempo.min_minuti + maxM + " min";
+        }
+        return nSerie + " × cardio";
+      }
+      if (tipo === "tempo") {
+        if (voce.tempo && voce.tempo.massimo) {
+          return nSerie + " × tempo max";
+        }
+        return nSerie + " × tempo";
+      }
+      if (voce.rip_min && voce.rip_max && voce.rip_min !== voce.rip_max) {
+        return nSerie + " × " + voce.rip_min + "-" + voce.rip_max;
+      }
+      if (voce.rip_max) {
+        return nSerie + " × " + voce.rip_max;
+      }
+      return nSerie + " serie";
+    }
+
+    function formatUltimaVolta(reg, ex) {
+      if (!reg || !Array.isArray(reg.serie) || !reg.serie.length) {
+        return "Nessuno storico";
+      }
+      const prima = reg.serie[0];
+      const tipo = getTipoEsercizio(ex);
+      const dataStr = formatDataBreve(reg.data);
+      if (tipo === "peso") {
+        const kgStr = prima.kg !== undefined ? formatNumero(prima.kg) + " kg" : "-";
+        return kgStr + (dataStr ? " · " + dataStr : "");
+      }
+      if (tipo === "tempo") {
+        const secStr = prima.sec !== undefined ? prima.sec + " s" : "-";
+        return secStr + (dataStr ? " · " + dataStr : "");
+      }
+      if (tipo === "cardio") {
+        const minStr = prima.min !== undefined ? prima.min + " min" : "-";
+        const livStr = prima.livello !== undefined ? " · liv. " + prima.livello : "";
+        return minStr + livStr + (dataStr ? " · " + dataStr : "");
+      }
+      const ripStr = prima.rip !== undefined ? prima.rip + " rip" : "-";
+      return ripStr + (dataStr ? " · " + dataStr : "");
+    }
+
+    function getFotoUrlUtente(esercizioId) {
+      if (stato.fotoUrlsCache.has(esercizioId)) {
+        return stato.fotoUrlsCache.get(esercizioId);
+      }
+      const fotoEx = stato.foto.find((f) => f && f.esercizio === esercizioId && f.blob instanceof Blob);
+      if (!fotoEx) return null;
+      const url = URL.createObjectURL(fotoEx.blob);
+      stato.fotoUrlsCache.set(esercizioId, url);
+      return url;
+    }
+
+    function iconaGruppoSvg(gruppo) {
+      const g = String(gruppo || "").toLowerCase();
+      if (g === "petto") {
+        return `<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9c2-2 5-3 8-3s6 1 8 3"></path><path d="M4 9v6c0 2 3 3 8 3s8-1 8-3V9"></path><line x1="12" y1="6" x2="12" y2="18"></line></svg>`;
+      }
+      if (g === "dorso") {
+        return `<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4l6 4 6-4"></path><path d="M6 12l6 4 6-4"></path><line x1="12" y1="8" x2="12" y2="20"></line></svg>`;
+      }
+      if (g === "spalle") {
+        return `<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7" r="3"></circle><path d="M4 17c1-4 4-6 8-6s7 2 8 6"></path></svg>`;
+      }
+      if (g === "bicipiti" || g === "tricipiti") {
+        return `<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15a4 4 0 0 1 4-4h2l3-4 3 2-3 5a4 4 0 0 1-3.5 2H6z"></path><path d="M6 15v3h12"></path></svg>`;
+      }
+      if (g === "addome") {
+        return `<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="4" width="10" height="16" rx="3"></rect><line x1="12" y1="4" x2="12" y2="20"></line><line x1="7" y1="10" x2="17" y2="10"></line><line x1="7" y1="15" x2="17" y2="15"></line></svg>`;
+      }
+      if (g === "cardio") {
+        return `<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>`;
+      }
+      return `<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 6.5h11"></path><path d="M6.5 17.5h11"></path><rect x="3" y="8" width="3" height="8" rx="1"></rect><rect x="18" y="8" width="3" height="8" rx="1"></rect><line x1="6" y1="12" x2="18" y2="12"></line></svg>`;
+    }
+
     function mostraToast(messaggio) {
       const box = document.getElementById("toastBox");
+      if (!box) return;
       box.textContent = messaggio;
       box.classList.add("visibile");
       if (stato.toastTimer) {
@@ -1378,7 +2603,7 @@
       const parti = grezzo.split("/");
       const base = parti[0];
       const param = parti.length > 1 ? decodeURIComponent(parti.slice(1).join("/")) : null;
-      const rotteValide = ["allena", "esercizi", "schede", "corpo", "impostazioni", "esercizio"];
+      const rotteValide = ["allena", "esercizi", "schede", "corpo", "impostazioni", "esercizio", "seduta", "riepilogo"];
       if (!rotteValide.includes(base)) {
         return { route: "allena", param: null };
       }
@@ -1406,25 +2631,41 @@
     /* =====================================================================
        SCHERMATE
        ===================================================================== */
-    function renderSchermataInArrivo(titolo, descrizione, conIngranaggio) {
+    function renderSchermataInArrivo(titolo, descrizione, conIngranaggio, conIndietro) {
       const root = document.getElementById("appRoot");
-      const headerHtml = conIngranaggio
-        ? `
+      let headerHtml = "";
+      if (conIngranaggio) {
+        headerHtml = `
           <header class="topbar">
             <h1 class="logo">NEXT<span class="logo-slash">/</span>REP</h1>
             <button type="button" class="icon-btn" id="btnVaiImpostazioni" aria-label="Apri impostazioni">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <circle cx="12" cy="12" r="3"></circle>
-                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
               </svg>
             </button>
           </header>
-        `
-        : `
+        `;
+      } else if (conIndietro) {
+        headerHtml = `
+          <header class="topbar">
+            <div class="topbar-left">
+              <button type="button" class="icon-btn" id="btnIndietroGeneric" aria-label="Torna indietro">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+              </button>
+              <h1 class="screen-title">${escapeHtml(titolo)}</h1>
+            </div>
+          </header>
+        `;
+      } else {
+        headerHtml = `
           <header class="topbar">
             <h1 class="screen-title">${escapeHtml(titolo)}</h1>
           </header>
         `;
+      }
 
       root.innerHTML = `
         <section class="screen">
@@ -1443,27 +2684,1418 @@
           window.location.hash = "#impostazioni";
         });
       }
+      const btnBack = document.getElementById("btnIndietroGeneric");
+      if (btnBack) {
+        btnBack.addEventListener("click", () => {
+          if (window.history.length > 1) {
+            window.history.back();
+          } else {
+            window.location.hash = stato.sedutaAttiva ? "#seduta" : "#allena";
+          }
+        });
+      }
     }
 
+    /* ---------------------------------------------------------------------
+       HOME (#allena) — sezione 5.1
+       --------------------------------------------------------------------- */
+    function renderHome() {
+      const root = document.getElementById("appRoot");
+      const scheda = getSchedaAttiva();
+
+      const topbarHtml = `
+        <header class="topbar">
+          <h1 class="logo">NEXT<span class="logo-slash">/</span>REP</h1>
+          <button type="button" class="icon-btn" id="btnVaiImpostazioni" aria-label="Apri impostazioni">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+          </button>
+        </header>
+      `;
+
+      if (!scheda || !Array.isArray(scheda.giorni) || !scheda.giorni.length) {
+        root.innerHTML = `
+          <section class="screen">
+            ${topbarHtml}
+            <article class="coming-card">
+              <span class="coming-badge">Nessuna scheda</span>
+              <h2 class="coming-title">Importa i tuoi dati</h2>
+              <p class="coming-text">Non c'è ancora una scheda attiva su questo iPhone. Vai nelle Impostazioni e importa il tuo file di backup.</p>
+              <button type="button" class="btn btn-primary" id="btnHomeVaiImp">Apri impostazioni</button>
+            </article>
+          </section>
+        `;
+        document.getElementById("btnVaiImpostazioni").addEventListener("click", () => {
+          window.location.hash = "#impostazioni";
+        });
+        document.getElementById("btnHomeVaiImp").addEventListener("click", () => {
+          window.location.hash = "#impostazioni";
+        });
+        return;
+      }
+
+      const proposta = calcolaProssimoGiorno(scheda);
+      let giornoMostrato = proposta.giorno;
+      if (stato.giornoHomeScelto) {
+        const trovato = scheda.giorni.find((g) => g.id === stato.giornoHomeScelto);
+        if (trovato) giornoMostrato = trovato;
+      }
+
+      const ruoloTesto = giornoMostrato.ruolo === "base"
+        ? "Base"
+        : (giornoMostrato.ruolo === "complementare" ? "Complementare" : "");
+      const totaleVoci = Array.isArray(giornoMostrato.voci) ? giornoMostrato.voci.length : 0;
+      const opzionali = Array.isArray(giornoMostrato.voci)
+        ? giornoMostrato.voci.filter((v) => v.opzionale).length
+        : 0;
+      const eserciziLabel = opzionali > 0
+        ? (totaleVoci - opzionali) + " + " + opzionali + " opz."
+        : totaleVoci + " esercizi";
+      const durataMin = stimaDurataMinuti(giornoMostrato);
+
+      const obSett = 2;
+      const fatteSett = proposta.seduteSettimana;
+      const percSett = Math.min(1, fatteSett / obSett);
+      const raggio = 22;
+      const circ = 2 * Math.PI * raggio;
+      const offset = circ * (1 - percSett);
+
+      const altriGiorni = scheda.giorni.filter((g) => g.id !== giornoMostrato.id);
+      const altriHtml = altriGiorni.map((g) => `
+        <button type="button" class="link-btn" data-scegli-giorno="${escapeHtml(g.id)}">
+          Fai invece ${escapeHtml(g.nome.toLowerCase())}
+        </button>
+      `).join("");
+
+      const riprendiBanner = stato.sedutaAttiva
+        ? `
+          <article class="card-soft">
+            <h2 class="card-title">Allenamento in sospeso</h2>
+            <p class="card-text">Hai una seduta non ancora terminata. Puoi riprenderla esattamente da dove l'avevi lasciata.</p>
+            <button type="button" class="btn btn-primary" id="btnRiprendiSeduta">Riprendi allenamento</button>
+          </article>
+        `
+        : "";
+
+      root.innerHTML = `
+        <section class="screen">
+          ${topbarHtml}
+          ${riprendiBanner}
+
+          <article class="hero-card">
+            <div class="hero-top">
+              <div class="hero-kicker-wrap">
+                <span class="hero-kicker">Oggi tocca a</span>
+                ${ruoloTesto ? `<div class="hero-role-row"><span class="role-pill">${escapeHtml(ruoloTesto)}</span></div>` : ""}
+              </div>
+              <div class="week-ring" aria-label="Sedute questa settimana: ${fatteSett} su ${obSett}">
+                <svg viewBox="0 0 56 56">
+                  <circle class="week-ring-bg" cx="28" cy="28" r="${raggio}"></circle>
+                  <circle class="week-ring-fg" cx="28" cy="28" r="${raggio}" stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${offset.toFixed(1)}"></circle>
+                </svg>
+                <span class="week-ring-val">${fatteSett}/${obSett}</span>
+              </div>
+            </div>
+
+            <h2 class="hero-title">${escapeHtml(giornoMostrato.nome)}</h2>
+            ${giornoMostrato.focus ? `<p class="hero-focus">${escapeHtml(giornoMostrato.focus)}</p>` : ""}
+
+            <div class="hero-meta">
+              <span class="hero-meta-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="8" y1="6" x2="21" y2="6"></line>
+                  <line x1="8" y1="12" x2="21" y2="12"></line>
+                  <line x1="8" y1="18" x2="21" y2="18"></line>
+                  <line x1="3" y1="6" x2="3.01" y2="6"></line>
+                  <line x1="3" y1="12" x2="3.01" y2="12"></line>
+                  <line x1="3" y1="18" x2="3.01" y2="18"></line>
+                </svg>
+                <span>${escapeHtml(eserciziLabel)}</span>
+              </span>
+              <span class="hero-meta-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+                <span>~${durataMin} min</span>
+              </span>
+            </div>
+
+            ${proposta.nota ? `<p class="hero-note">${escapeHtml(proposta.nota)}</p>` : ""}
+
+            <button type="button" class="btn btn-dark" id="btnIniziaSeduta">Inizia</button>
+          </article>
+
+          ${altriHtml ? `<div class="alt-day-links">${altriHtml}</div>` : ""}
+        </section>
+      `;
+
+      document.getElementById("btnVaiImpostazioni").addEventListener("click", () => {
+        window.location.hash = "#impostazioni";
+      });
+
+      const btnRiprendi = document.getElementById("btnRiprendiSeduta");
+      if (btnRiprendi) {
+        btnRiprendi.addEventListener("click", async () => {
+          await sbloccaAudio();
+          attivaSchermoPerSeduta();
+          window.location.hash = "#seduta";
+        });
+      }
+
+      document.getElementById("btnIniziaSeduta").addEventListener("click", async () => {
+        await avviaNuovaSeduta(scheda, giornoMostrato);
+      });
+
+      document.querySelectorAll("[data-scegli-giorno]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          stato.giornoHomeScelto = btn.dataset.scegliGiorno;
+          renderHome();
+        });
+      });
+    }
+
+    /* ---------------------------------------------------------------------
+       ALLENAMENTO IN CORSO (#seduta) — sezioni 4.4, 5.2, 6
+       --------------------------------------------------------------------- */
+    function getContestoSeduta() {
+      const sa = stato.sedutaAttiva;
+      if (!sa) return null;
+      const scheda = stato.schede.find((s) => s.id === sa.scheda) || getSchedaAttiva();
+      if (!scheda) return null;
+      const giorno = (scheda.giorni || []).find((g) => g.id === sa.giorno);
+      if (!giorno || !Array.isArray(giorno.voci) || !giorno.voci.length) return null;
+      const indice = Math.max(0, Math.min(sa.indice || 0, giorno.voci.length - 1));
+      const voce = giorno.voci[indice];
+      const exOriginaleId = voce.esercizio;
+      const exEffettivoId = (sa.sostituzioni && sa.sostituzioni[exOriginaleId]) || exOriginaleId;
+      const exOriginale = stato.eserciziById.get(exOriginaleId) || {
+        id: exOriginaleId,
+        nome: exOriginaleId,
+        gruppo: "",
+        attrezzo: "",
+        tipo: "peso",
+        consigli: { collo: "Collo neutro, spalle basse." },
+        alternative: []
+      };
+      const exEffettivo = stato.eserciziById.get(exEffettivoId) || exOriginale;
+      return {
+        sa,
+        scheda,
+        giorno,
+        indice,
+        voce,
+        exOriginaleId,
+        exEffettivoId,
+        exOriginale,
+        exEffettivo,
+        isAlternativa: exEffettivoId !== exOriginaleId
+      };
+    }
+
+    async function salvaStatoSedutaAttiva() {
+      if (!stato.sedutaAttiva) return;
+      await dbSetMeta("seduta_attiva", stato.sedutaAttiva);
+    }
+
+    function attivaSchermoPerSeduta() {
+      stato.wakeLockVoluto = Boolean(stato.impostazioni.schermo_acceso);
+      if (stato.wakeLockVoluto) {
+        richiediWakeLock();
+      }
+    }
+
+    async function avviaNuovaSeduta(scheda, giorno) {
+      await sbloccaAudio();
+      const oraIso = new Date().toISOString();
+      const oggi = dataOggiIso();
+      stato.sedutaAttiva = {
+        id: "s-" + oggi + "-" + Date.now(),
+        data: oggi,
+        scheda: scheda.id,
+        giorno: giorno.id,
+        inizio: oraIso,
+        indice: 0,
+        fattiIndici: [],
+        registrazioniPerIndice: {},
+        sostituzioni: {},
+        timerFine: null,
+        timerDurata: 0,
+        timerScadutoSegnalato: true,
+        recordSeduta: []
+      };
+      stato.sedutaInCorso = true;
+      stato.bozzaChiave = null;
+      stato.bozzaInput = null;
+      stato.giornoHomeScelto = null;
+      document.getElementById("updateBanner").classList.remove("visibile");
+
+      await salvaStatoSedutaAttiva();
+      attivaSchermoPerSeduta();
+      window.location.hash = "#seduta";
+    }
+
+    function creaBozzaPerVoce(ctx) {
+      const { sa, indice, voce, exEffettivoId, exEffettivo } = ctx;
+      const chiave = sa.id + "|" + indice + "|" + exEffettivoId;
+      if (stato.bozzaChiave === chiave && stato.bozzaInput) {
+        return stato.bozzaInput;
+      }
+
+      const tipo = getTipoEsercizio(exEffettivo);
+      const regIdEsistente = sa.registrazioniPerIndice && sa.registrazioniPerIndice[indice];
+      const regGiaSalvata = regIdEsistente
+        ? stato.registrazioni.find((r) => r.id === regIdEsistente && r.esercizio === exEffettivoId)
+        : null;
+      const ultima = getUltimaRegistrazione(exEffettivoId, regIdEsistente);
+
+      const nSerieDefault = Number(voce.serie) || 3;
+      const ripMaxDefault = voce.rip_max || voce.rip_min || 10;
+
+      const bozza = {
+        tipo: tipo,
+        diverse: false,
+        kg: "",
+        serie: nSerieDefault,
+        rip: ripMaxDefault,
+        sec: "",
+        min: voce.tempo && voce.tempo.min_minuti ? voce.tempo.min_minuti : "",
+        livello: "",
+        righe: []
+      };
+
+      if (regGiaSalvata && Array.isArray(regGiaSalvata.serie) && regGiaSalvata.serie.length) {
+        const sArr = regGiaSalvata.serie;
+        bozza.serie = sArr.length;
+        const prima = sArr[0];
+        if (tipo === "peso") {
+          bozza.kg = prima.kg !== undefined ? formatNumero(prima.kg) : "";
+          bozza.rip = prima.rip !== undefined ? prima.rip : ripMaxDefault;
+          const tutteUguali = sArr.every((s) => Number(s.kg) === Number(prima.kg) && Number(s.rip) === Number(prima.rip));
+          bozza.diverse = !tutteUguali && sArr.length > 1;
+          bozza.righe = sArr.map((s) => ({ kg: formatNumero(s.kg), rip: s.rip }));
+        } else if (tipo === "tempo") {
+          bozza.sec = prima.sec !== undefined ? prima.sec : "";
+          const tutteUguali = sArr.every((s) => Number(s.sec) === Number(prima.sec));
+          bozza.diverse = !tutteUguali && sArr.length > 1;
+          bozza.righe = sArr.map((s) => ({ sec: s.sec }));
+        } else if (tipo === "cardio") {
+          bozza.min = prima.min !== undefined ? prima.min : "";
+          bozza.livello = prima.livello !== undefined ? prima.livello : "";
+          bozza.diverse = sArr.length > 1;
+          bozza.righe = sArr.map((s) => ({ min: s.min, livello: s.livello }));
+        } else {
+          bozza.rip = prima.rip !== undefined ? prima.rip : ripMaxDefault;
+          const tutteUguali = sArr.every((s) => Number(s.rip) === Number(prima.rip));
+          bozza.diverse = !tutteUguali && sArr.length > 1;
+          bozza.righe = sArr.map((s) => ({ rip: s.rip }));
+        }
+      } else {
+        if (ultima && Array.isArray(ultima.serie) && ultima.serie.length) {
+          const prima = ultima.serie[0];
+          if (tipo === "peso" && prima.kg !== undefined) {
+            bozza.kg = formatNumero(prima.kg);
+          } else if (tipo === "tempo" && prima.sec !== undefined) {
+            bozza.sec = prima.sec;
+          } else if (tipo === "cardio") {
+            if (prima.min !== undefined) bozza.min = prima.min;
+            if (prima.livello !== undefined) bozza.livello = prima.livello;
+          } else if (tipo === "rip" && prima.rip !== undefined) {
+            bozza.rip = prima.rip;
+          }
+        }
+        bozza.righe = generaRigheDaBozza(bozza);
+      }
+
+      stato.bozzaChiave = chiave;
+      stato.bozzaInput = bozza;
+      return bozza;
+    }
+
+    function generaRigheDaBozza(bozza) {
+      const n = Math.max(1, Math.min(12, Number(bozza.serie) || 3));
+      const righe = [];
+      for (let i = 0; i < n; i++) {
+        if (bozza.tipo === "peso") {
+          righe.push({ kg: bozza.kg, rip: bozza.rip });
+        } else if (bozza.tipo === "tempo") {
+          righe.push({ sec: bozza.sec });
+        } else if (bozza.tipo === "cardio") {
+          righe.push({ min: bozza.min, livello: bozza.livello });
+        } else {
+          righe.push({ rip: bozza.rip });
+        }
+      }
+      return righe;
+    }
+
+    function renderCampiInserimentoHtml(bozza, voce) {
+      const ripMax = voce.rip_max || voce.rip_min || 10;
+
+      if (!bozza.diverse) {
+        if (bozza.tipo === "peso") {
+          return `
+            <div class="field-wrap">
+              <span class="field-label">Carico</span>
+              <div class="weight-row">
+                <button type="button" class="step-big-btn" id="btnPesoMeno" aria-label="Riduci peso">−</button>
+                <div class="field-input-box">
+                  <input type="text" inputmode="decimal" class="field-input" id="inpPeso" value="${escapeHtml(bozza.kg)}" placeholder="0" aria-label="Peso in kg">
+                  <span class="field-unit">kg</span>
+                </div>
+                <button type="button" class="step-big-btn" id="btnPesoPiu" aria-label="Aumenta peso">+</button>
+              </div>
+            </div>
+            <div class="two-col-fields">
+              <div class="field-wrap">
+                <span class="field-label">Serie</span>
+                <div class="field-input-box field-input-compact">
+                  <input type="text" inputmode="numeric" class="field-input" id="inpSerie" value="${escapeHtml(bozza.serie)}" placeholder="${Number(voce.serie) || 3}" aria-label="Numero di serie">
+                </div>
+              </div>
+              <div class="field-wrap">
+                <span class="field-label">Ripetizioni</span>
+                <div class="field-input-box field-input-compact">
+                  <input type="text" inputmode="numeric" class="field-input" id="inpRip" value="${escapeHtml(bozza.rip)}" placeholder="${ripMax}" aria-label="Ripetizioni per serie">
+                </div>
+              </div>
+            </div>
+            <div class="serie-actions-row">
+              <button type="button" class="link-btn link-btn-accent" id="btnToggleDiverse">Serie diverse</button>
+            </div>
+          `;
+        }
+
+        if (bozza.tipo === "tempo") {
+          return `
+            <div class="field-wrap">
+              <span class="field-label">Durata per serie</span>
+              <div class="weight-row">
+                <button type="button" class="step-big-btn" id="btnTempoMeno" aria-label="Riduci 5 secondi">−</button>
+                <div class="field-input-box">
+                  <input type="text" inputmode="numeric" class="field-input" id="inpSec" value="${escapeHtml(bozza.sec)}" placeholder="45" aria-label="Secondi">
+                  <span class="field-unit">sec</span>
+                </div>
+                <button type="button" class="step-big-btn" id="btnTempoPiu" aria-label="Aumenta 5 secondi">+</button>
+              </div>
+            </div>
+            <div class="field-wrap">
+              <span class="field-label">Serie</span>
+              <div class="field-input-box field-input-compact">
+                <input type="text" inputmode="numeric" class="field-input" id="inpSerie" value="${escapeHtml(bozza.serie)}" placeholder="${Number(voce.serie) || 3}" aria-label="Numero di serie">
+              </div>
+            </div>
+            <div class="serie-actions-row">
+              <button type="button" class="link-btn link-btn-accent" id="btnToggleDiverse">Serie diverse</button>
+            </div>
+          `;
+        }
+
+        if (bozza.tipo === "cardio") {
+          return `
+            <div class="two-col-fields">
+              <div class="field-wrap">
+                <span class="field-label">Minuti</span>
+                <div class="field-input-box field-input-compact">
+                  <input type="text" inputmode="numeric" class="field-input" id="inpMin" value="${escapeHtml(bozza.min)}" placeholder="10" aria-label="Minuti">
+                  <span class="field-unit">min</span>
+                </div>
+              </div>
+              <div class="field-wrap">
+                <span class="field-label">Livello</span>
+                <div class="field-input-box field-input-compact">
+                  <input type="text" inputmode="numeric" class="field-input" id="inpLivello" value="${escapeHtml(bozza.livello)}" placeholder="1" aria-label="Livello resistenza">
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        return `
+          <div class="field-wrap">
+            <span class="field-label">Ripetizioni</span>
+            <div class="weight-row">
+              <button type="button" class="step-big-btn" id="btnRipMeno" aria-label="Riduci ripetizioni">−</button>
+              <div class="field-input-box">
+                <input type="text" inputmode="numeric" class="field-input" id="inpRip" value="${escapeHtml(bozza.rip)}" placeholder="${ripMax}" aria-label="Ripetizioni">
+                <span class="field-unit">rip</span>
+              </div>
+              <button type="button" class="step-big-btn" id="btnRipPiu" aria-label="Aumenta ripetizioni">+</button>
+            </div>
+          </div>
+          <div class="field-wrap">
+            <span class="field-label">Serie</span>
+            <div class="field-input-box field-input-compact">
+              <input type="text" inputmode="numeric" class="field-input" id="inpSerie" value="${escapeHtml(bozza.serie)}" placeholder="${Number(voce.serie) || 3}" aria-label="Numero di serie">
+            </div>
+          </div>
+          <div class="serie-actions-row">
+            <button type="button" class="link-btn link-btn-accent" id="btnToggleDiverse">Serie diverse</button>
+          </div>
+        `;
+      }
+
+      const righeHtml = bozza.righe.map((r, i) => {
+        if (bozza.tipo === "peso") {
+          return `
+            <div class="serie-row">
+              <span class="serie-num">${i + 1}</span>
+              <div class="field-input-box field-input-compact">
+                <input type="text" inputmode="decimal" class="field-input" data-riga-idx="${i}" data-riga-campo="kg" value="${escapeHtml(r.kg)}" placeholder="0" aria-label="Serie ${i + 1} peso kg">
+                <span class="field-unit">kg</span>
+              </div>
+              <div class="field-input-box field-input-compact">
+                <input type="text" inputmode="numeric" class="field-input" data-riga-idx="${i}" data-riga-campo="rip" value="${escapeHtml(r.rip)}" placeholder="${ripMax}" aria-label="Serie ${i + 1} ripetizioni">
+                <span class="field-unit">rip</span>
+              </div>
+            </div>
+          `;
+        }
+        if (bozza.tipo === "tempo") {
+          return `
+            <div class="serie-row una-col">
+              <span class="serie-num">${i + 1}</span>
+              <div class="field-input-box field-input-compact">
+                <input type="text" inputmode="numeric" class="field-input" data-riga-idx="${i}" data-riga-campo="sec" value="${escapeHtml(r.sec)}" placeholder="45" aria-label="Serie ${i + 1} secondi">
+                <span class="field-unit">sec</span>
+              </div>
+            </div>
+          `;
+        }
+        return `
+          <div class="serie-row una-col">
+            <span class="serie-num">${i + 1}</span>
+            <div class="field-input-box field-input-compact">
+              <input type="text" inputmode="numeric" class="field-input" data-riga-idx="${i}" data-riga-campo="rip" value="${escapeHtml(r.rip)}" placeholder="${ripMax}" aria-label="Serie ${i + 1} ripetizioni">
+              <span class="field-unit">rip</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      return `
+        <div class="serie-diverse-list">${righeHtml}</div>
+        <div class="serie-actions-row">
+          <div style="display:flex; gap:8px;">
+            <button type="button" class="mini-pill-btn" id="btnRimuoviRiga">− Serie</button>
+            <button type="button" class="mini-pill-btn" id="btnAggiungiRiga">+ Serie</button>
+          </div>
+          <button type="button" class="link-btn link-btn-accent" id="btnToggleDiverse">Serie uguali</button>
+        </div>
+      `;
+    }
+
+    function renderSeduta() {
+      const ctx = getContestoSeduta();
+      if (!ctx) {
+        stato.sedutaInCorso = false;
+        window.location.hash = "#allena";
+        return;
+      }
+
+      stato.sedutaInCorso = true;
+      document.getElementById("updateBanner").classList.remove("visibile");
+
+      const { sa, giorno, indice, voce, exOriginale, exEffettivo, exEffettivoId, isAlternativa } = ctx;
+      const totale = giorno.voci.length;
+      const fattiSet = new Set(sa.fattiIndici || []);
+      const isFatto = fattiSet.has(indice);
+      const bozza = creaBozzaPerVoce(ctx);
+
+      const regIdCorrente = sa.registrazioniPerIndice && sa.registrazioniPerIndice[indice];
+      const ultimaReg = getUltimaRegistrazione(exEffettivoId, regIdCorrente);
+      const obiettivoTesto = formatObiettivoVoce(voce, exEffettivo) + (voce.recupero_sec ? " · " + formatRecuperoBreve(voce.recupero_sec) : "");
+      const ultimaTesto = formatUltimaVolta(ultimaReg, exEffettivo);
+      const regolazioneTesto = stato.regolazioni[exEffettivoId] || "";
+      const colloTesto = (exEffettivo.consigli && exEffettivo.consigli.collo)
+        ? exEffettivo.consigli.collo
+        : "Collo neutro, mento leggermente rientrato, spalle basse.";
+
+      const segmentiHtml = giorno.voci.map((_, idx) => {
+        const cls = ["segment-item"];
+        if (fattiSet.has(idx)) cls.push("fatto");
+        if (idx === indice) cls.push("corrente");
+        return `<div class="${cls.join(" ")}"></div>`;
+      }).join("");
+
+      const fotoUtenteUrl = getFotoUrlUtente(exEffettivoId);
+      const imgUrl = fotoUtenteUrl || (ASSET_BASE + "img/" + encodeURIComponent(exEffettivoId) + ".jpg");
+
+      const haSuccessivo = indice < totale - 1;
+      let nextSub = "Fine allenamento";
+      let nextName = "Termina seduta";
+      if (haSuccessivo) {
+        const proxVoce = giorno.voci[indice + 1];
+        const proxId = (sa.sostituzioni && sa.sostituzioni[proxVoce.esercizio]) || proxVoce.esercizio;
+        const proxEx = stato.eserciziById.get(proxId);
+        nextSub = "Prossimo";
+        nextName = proxEx ? proxEx.nome : proxId;
+      }
+
+      const alternativeDisp = Array.isArray(exOriginale.alternative) ? exOriginale.alternative : [];
+      const altSubLabel = isAlternativa ? "Attiva · cambia" : (alternativeDisp.length ? alternativeDisp.length + " disponibili" : "Nessuna");
+
+      const badgesHtml = `
+        <div class="ex-badges">
+          ${isFatto ? `<span class="badge-chip fatto">Fatto</span>` : ""}
+          ${voce.opzionale ? `<span class="badge-chip">Opzionale</span>` : ""}
+          ${isAlternativa ? `<span class="badge-chip arancione">Alternativa</span>` : ""}
+        </div>
+      `;
+
+      const root = document.getElementById("appRoot");
+      root.innerHTML = `
+        <section class="screen">
+          <header class="seduta-topbar">
+            <button type="button" class="icon-btn" id="btnChiudiSeduta" aria-label="Chiudi seduta">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+            <div class="seduta-top-center">
+              <span class="seduta-day-label">${escapeHtml(giorno.nome)}</span>
+              <span class="seduta-elapsed" id="lblSedutaElapsed">0:00</span>
+            </div>
+            <button type="button" class="icon-btn" id="btnElencoSeduta" aria-label="Apri elenco esercizi">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="8" y1="6" x2="21" y2="6"></line>
+                <line x1="8" y1="12" x2="21" y2="12"></line>
+                <line x1="8" y1="18" x2="21" y2="18"></line>
+                <line x1="3" y1="6" x2="3.01" y2="6"></line>
+                <line x1="3" y1="12" x2="3.01" y2="12"></line>
+                <line x1="3" y1="18" x2="3.01" y2="18"></line>
+              </svg>
+            </button>
+          </header>
+
+          <div class="segment-bar" aria-label="Avanzamento ${fattiSet.size} di ${totale}">
+            ${segmentiHtml}
+          </div>
+
+          <div class="seduta-swipe" id="sedutaSwipeArea">
+            <div class="ex-meta-row">
+              <span class="ex-meta-text">${indice + 1} di ${totale}${exEffettivo.gruppo ? " · " + escapeHtml(exEffettivo.gruppo) : ""}${exEffettivo.attrezzo ? " · " + escapeHtml(exEffettivo.attrezzo) : ""}</span>
+              ${badgesHtml}
+            </div>
+
+            <button type="button" class="ex-name-btn" id="btnDettaglioEx" aria-label="Apri dettaglio esercizio">
+              <span>${escapeHtml(exEffettivo.nome)}</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="16" x2="12" y2="12"></line>
+                <line x1="12" y1="8" x2="12.01" y2="8"></line>
+              </svg>
+            </button>
+
+            <div class="ex-media-box" id="exMediaBox">
+              <img id="exMediaImg" src="${escapeHtml(imgUrl)}" alt="${escapeHtml(exEffettivo.nome)}">
+            </div>
+
+            <div class="target-bar">
+              <div class="target-pill">
+                <span class="target-label">Obiettivo</span>
+                <span class="target-val">${escapeHtml(obiettivoTesto)}</span>
+              </div>
+              <div class="target-pill">
+                <span class="target-label">Ultima volta</span>
+                <span class="target-val">${escapeHtml(ultimaTesto)}</span>
+              </div>
+            </div>
+
+            ${regolazioneTesto ? `
+              <div class="regolazione-box">
+                <strong>Regolazione</strong>
+                <span>${escapeHtml(regolazioneTesto)}</span>
+              </div>
+            ` : ""}
+
+            <div class="collo-box">
+              <div class="collo-head">
+                <span class="collo-label">Collo</span>
+                ${exEffettivo.attenzione_cervicale ? `<span class="badge-chip arancione">Attenzione cervicale</span>` : ""}
+              </div>
+              <p class="collo-text">${escapeHtml(colloTesto)}</p>
+            </div>
+
+            <div class="input-card">
+              ${renderCampiInserimentoHtml(bozza, voce)}
+              <button type="button" class="btn btn-primary" id="btnSalvaSerie">
+                ${isFatto ? "Aggiorna serie" : "Salva"}
+              </button>
+            </div>
+
+            <div class="rest-alt-row">
+              <div class="timer-card" id="timerCard" role="button" tabindex="0" aria-label="Timer recupero">
+                <div class="timer-ring-wrap">
+                  <svg viewBox="0 0 44 44">
+                    <circle class="timer-ring-bg" cx="22" cy="22" r="18"></circle>
+                    <circle class="timer-ring-fg" id="timerRingFg" cx="22" cy="22" r="18" stroke-dasharray="113.1" stroke-dashoffset="0"></circle>
+                  </svg>
+                </div>
+                <div class="timer-info">
+                  <span class="timer-label" id="timerLabel">Recupero</span>
+                  <span class="timer-digits" id="timerDigits">${formatDurataMinSec(voce.recupero_sec || 0)}</span>
+                </div>
+                <button type="button" class="timer-stop-btn" id="btnStopTimer" aria-label="Ferma timer">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                  </svg>
+                </button>
+              </div>
+
+              <button type="button" class="alt-action-btn" id="btnAlternativa">
+                <span class="alt-action-kicker">${escapeHtml(altSubLabel)}</span>
+                <span class="alt-action-main">Alternativa</span>
+              </button>
+            </div>
+
+            <div class="next-ex-bar">
+              ${indice > 0 ? `
+                <button type="button" class="icon-btn" id="btnPrevEx" aria-label="Esercizio precedente" style="height:50px; width:50px;">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="15 18 9 12 15 6"></polyline>
+                  </svg>
+                </button>
+              ` : ""}
+              <button type="button" class="next-ex-btn" id="btnNextEx">
+                <div class="next-ex-copy">
+                  <span class="next-ex-sub">${escapeHtml(nextSub)}</span>
+                  <span class="next-ex-name">${escapeHtml(nextName)}</span>
+                </div>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </section>
+      `;
+
+      const imgEl = document.getElementById("exMediaImg");
+      if (imgEl) {
+        imgEl.addEventListener("error", () => {
+          const box = document.getElementById("exMediaBox");
+          if (box) {
+            box.innerHTML = `
+              <div class="ex-media-placeholder">
+                ${iconaGruppoSvg(exEffettivo.gruppo)}
+                <span>${escapeHtml(exEffettivo.gruppo || "Esercizio")}</span>
+              </div>
+            `;
+          }
+        });
+      }
+
+      collegaEventiSeduta(ctx, bozza);
+      avviaOrologioSeduta();
+      aggiornaUiTimerRecupero();
+      if (sa.timerFine) {
+        avviaLoopTimerRecupero();
+      }
+    }
+
+    function collegaEventiSeduta(ctx, bozza) {
+      const { sa, giorno, indice, voce, exEffettivoId } = ctx;
+      const inc = Number(stato.impostazioni.incremento_kg) || 2.5;
+
+      document.getElementById("btnChiudiSeduta").addEventListener("click", apriModaleChiudiSeduta);
+      document.getElementById("btnElencoSeduta").addEventListener("click", apriModaleElencoSeduta);
+      document.getElementById("btnDettaglioEx").addEventListener("click", () => {
+        window.location.hash = "#esercizio/" + encodeURIComponent(exEffettivoId);
+      });
+
+      const inpPeso = document.getElementById("inpPeso");
+      if (inpPeso) {
+        inpPeso.addEventListener("input", () => {
+          bozza.kg = inpPeso.value;
+        });
+      }
+
+      const btnPesoMeno = document.getElementById("btnPesoMeno");
+      if (btnPesoMeno && inpPeso) {
+        btnPesoMeno.addEventListener("click", () => {
+          const val = parseNumeroLocale(inpPeso.value);
+          const nuovo = Number.isNaN(val) ? 0 : Math.max(0, Math.round((val - inc) * 100) / 100);
+          bozza.kg = formatNumero(nuovo);
+          inpPeso.value = bozza.kg;
+        });
+      }
+
+      const btnPesoPiu = document.getElementById("btnPesoPiu");
+      if (btnPesoPiu && inpPeso) {
+        btnPesoPiu.addEventListener("click", () => {
+          const val = parseNumeroLocale(inpPeso.value);
+          const nuovo = Number.isNaN(val) ? inc : Math.round((val + inc) * 100) / 100;
+          bozza.kg = formatNumero(nuovo);
+          inpPeso.value = bozza.kg;
+        });
+      }
+
+      const inpSerie = document.getElementById("inpSerie");
+      if (inpSerie) {
+        inpSerie.addEventListener("input", () => {
+          bozza.serie = inpSerie.value;
+        });
+      }
+
+      const inpRip = document.getElementById("inpRip");
+      if (inpRip) {
+        inpRip.addEventListener("input", () => {
+          bozza.rip = inpRip.value;
+        });
+      }
+
+      const btnRipMeno = document.getElementById("btnRipMeno");
+      if (btnRipMeno && inpRip) {
+        btnRipMeno.addEventListener("click", () => {
+          const val = parseNumeroLocale(inpRip.value);
+          const nuovo = Number.isNaN(val) ? 1 : Math.max(1, Math.round(val - 1));
+          bozza.rip = String(nuovo);
+          inpRip.value = bozza.rip;
+        });
+      }
+
+      const btnRipPiu = document.getElementById("btnRipPiu");
+      if (btnRipPiu && inpRip) {
+        btnRipPiu.addEventListener("click", () => {
+          const val = parseNumeroLocale(inpRip.value);
+          const nuovo = Number.isNaN(val) ? 1 : Math.round(val + 1);
+          bozza.rip = String(nuovo);
+          inpRip.value = bozza.rip;
+        });
+      }
+
+      const inpSec = document.getElementById("inpSec");
+      if (inpSec) {
+        inpSec.addEventListener("input", () => {
+          bozza.sec = inpSec.value;
+        });
+      }
+
+      const btnTempoMeno = document.getElementById("btnTempoMeno");
+      if (btnTempoMeno && inpSec) {
+        btnTempoMeno.addEventListener("click", () => {
+          const val = parseNumeroLocale(inpSec.value);
+          const nuovo = Number.isNaN(val) ? 0 : Math.max(0, Math.round(val - 5));
+          bozza.sec = String(nuovo);
+          inpSec.value = bozza.sec;
+        });
+      }
+
+      const btnTempoPiu = document.getElementById("btnTempoPiu");
+      if (btnTempoPiu && inpSec) {
+        btnTempoPiu.addEventListener("click", () => {
+          const val = parseNumeroLocale(inpSec.value);
+          const nuovo = Number.isNaN(val) ? 30 : Math.round(val + 5);
+          bozza.sec = String(nuovo);
+          inpSec.value = bozza.sec;
+        });
+      }
+
+      const inpMin = document.getElementById("inpMin");
+      if (inpMin) {
+        inpMin.addEventListener("input", () => {
+          bozza.min = inpMin.value;
+        });
+      }
+
+      const inpLivello = document.getElementById("inpLivello");
+      if (inpLivello) {
+        inpLivello.addEventListener("input", () => {
+          bozza.livello = inpLivello.value;
+        });
+      }
+
+      document.querySelectorAll("[data-riga-idx]").forEach((el) => {
+        el.addEventListener("input", () => {
+          const idx = Number(el.dataset.rigaIdx);
+          const campo = el.dataset.rigaCampo;
+          if (bozza.righe[idx]) {
+            bozza.righe[idx][campo] = el.value;
+          }
+        });
+      });
+
+      const btnToggleDiverse = document.getElementById("btnToggleDiverse");
+      if (btnToggleDiverse) {
+        btnToggleDiverse.addEventListener("click", () => {
+          if (!bozza.diverse) {
+            bozza.righe = generaRigheDaBozza(bozza);
+            bozza.diverse = true;
+          } else {
+            if (bozza.righe.length) {
+              const prima = bozza.righe[0];
+              if (bozza.tipo === "peso") {
+                bozza.kg = prima.kg;
+                bozza.rip = prima.rip;
+              } else if (bozza.tipo === "tempo") {
+                bozza.sec = prima.sec;
+              } else if (bozza.tipo === "rip") {
+                bozza.rip = prima.rip;
+              }
+              bozza.serie = bozza.righe.length;
+            }
+            bozza.diverse = false;
+          }
+          renderSeduta();
+        });
+      }
+
+      const btnAggiungiRiga = document.getElementById("btnAggiungiRiga");
+      if (btnAggiungiRiga) {
+        btnAggiungiRiga.addEventListener("click", () => {
+          if (bozza.righe.length >= 12) return;
+          const ultima = bozza.righe[bozza.righe.length - 1] || { kg: bozza.kg, rip: bozza.rip, sec: bozza.sec };
+          bozza.righe.push(Object.assign({}, ultima));
+          bozza.serie = bozza.righe.length;
+          renderSeduta();
+        });
+      }
+
+      const btnRimuoviRiga = document.getElementById("btnRimuoviRiga");
+      if (btnRimuoviRiga) {
+        btnRimuoviRiga.addEventListener("click", () => {
+          if (bozza.righe.length <= 1) return;
+          bozza.righe.pop();
+          bozza.serie = bozza.righe.length;
+          renderSeduta();
+        });
+      }
+
+      document.getElementById("btnSalvaSerie").addEventListener("click", () => {
+        salvaRegistrazioneCorrente(ctx, bozza);
+      });
+
+      document.getElementById("timerCard").addEventListener("click", async (event) => {
+        if (event.target.closest("#btnStopTimer")) return;
+        await sbloccaAudio();
+        if (!sa.timerFine) {
+          const rec = Number(voce.recupero_sec) || 90;
+          await avviaTimerRecupero(rec);
+        }
+      });
+
+      document.getElementById("btnStopTimer").addEventListener("click", async (event) => {
+        event.stopPropagation();
+        await fermaTimerRecupero(true);
+      });
+
+      document.getElementById("btnAlternativa").addEventListener("click", () => {
+        apriModaleAlternative(ctx);
+      });
+
+      const btnPrev = document.getElementById("btnPrevEx");
+      if (btnPrev) {
+        btnPrev.addEventListener("click", () => vaiAdEsercizio(indice - 1));
+      }
+
+      document.getElementById("btnNextEx").addEventListener("click", () => {
+        if (indice < giorno.voci.length - 1) {
+          vaiAdEsercizio(indice + 1);
+        } else {
+          terminaESalvaSeduta();
+        }
+      });
+
+      const swipeArea = document.getElementById("sedutaSwipeArea");
+      let startX = 0;
+      let startY = 0;
+      let tracking = false;
+
+      swipeArea.addEventListener("touchstart", (e) => {
+        if (!e.touches || e.touches.length !== 1) return;
+        if (e.target.closest("input, button")) return;
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+        tracking = true;
+      }, { passive: true });
+
+      swipeArea.addEventListener("touchend", (e) => {
+        if (!tracking || !e.changedTouches || !e.changedTouches.length) return;
+        tracking = false;
+        const dx = e.changedTouches[0].clientX - startX;
+        const dy = e.changedTouches[0].clientY - startY;
+        if (Math.abs(dx) > 56 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+          if (dx < 0 && indice < giorno.voci.length - 1) {
+            vaiAdEsercizio(indice + 1);
+          } else if (dx > 0 && indice > 0) {
+            vaiAdEsercizio(indice - 1);
+          }
+        }
+      }, { passive: true });
+    }
+
+    async function vaiAdEsercizio(nuovoIndice) {
+      const ctx = getContestoSeduta();
+      if (!ctx) return;
+      const maxIdx = ctx.giorno.voci.length - 1;
+      const clamped = Math.max(0, Math.min(nuovoIndice, maxIdx));
+      if (clamped === ctx.sa.indice) return;
+      ctx.sa.indice = clamped;
+      stato.bozzaChiave = null;
+      stato.bozzaInput = null;
+      await salvaStatoSedutaAttiva();
+      renderSeduta();
+      window.scrollTo(0, 0);
+    }
+
+    async function salvaRegistrazioneCorrente(ctx, bozza) {
+      await sbloccaAudio();
+      const { sa, indice, voce, exEffettivoId, exEffettivo } = ctx;
+      const ripDefault = voce.rip_max || voce.rip_min || 10;
+      const serieDaSalvare = [];
+
+      if (bozza.tipo === "peso") {
+        if (!bozza.diverse) {
+          const kg = parseNumeroLocale(bozza.kg);
+          if (Number.isNaN(kg) || kg < 0) {
+            mostraToast("Inserisci un peso valido");
+            return;
+          }
+          const nSerie = Math.max(1, Math.min(12, Math.round(parseNumeroLocale(bozza.serie) || Number(voce.serie) || 3)));
+          const ripVal = parseNumeroLocale(bozza.rip);
+          const rip = (!Number.isNaN(ripVal) && ripVal > 0) ? Math.round(ripVal) : ripDefault;
+          for (let i = 0; i < nSerie; i++) {
+            serieDaSalvare.push({ kg: Math.round(kg * 100) / 100, rip: rip });
+          }
+        } else {
+          for (let i = 0; i < bozza.righe.length; i++) {
+            const r = bozza.righe[i];
+            const kg = parseNumeroLocale(r.kg);
+            if (Number.isNaN(kg) || kg < 0) {
+              mostraToast("Inserisci un peso valido alla serie " + (i + 1));
+              return;
+            }
+            const ripVal = parseNumeroLocale(r.rip);
+            const rip = (!Number.isNaN(ripVal) && ripVal > 0) ? Math.round(ripVal) : ripDefault;
+            serieDaSalvare.push({ kg: Math.round(kg * 100) / 100, rip: rip });
+          }
+        }
+      } else if (bozza.tipo === "tempo") {
+        if (!bozza.diverse) {
+          const sec = parseNumeroLocale(bozza.sec);
+          if (Number.isNaN(sec) || sec <= 0) {
+            mostraToast("Inserisci i secondi svolti");
+            return;
+          }
+          const nSerie = Math.max(1, Math.min(12, Math.round(parseNumeroLocale(bozza.serie) || Number(voce.serie) || 3)));
+          for (let i = 0; i < nSerie; i++) {
+            serieDaSalvare.push({ sec: Math.round(sec) });
+          }
+        } else {
+          for (let i = 0; i < bozza.righe.length; i++) {
+            const sec = parseNumeroLocale(bozza.righe[i].sec);
+            if (Number.isNaN(sec) || sec <= 0) {
+              mostraToast("Inserisci i secondi alla serie " + (i + 1));
+              return;
+            }
+            serieDaSalvare.push({ sec: Math.round(sec) });
+          }
+        }
+      } else if (bozza.tipo === "cardio") {
+        const min = parseNumeroLocale(bozza.min);
+        if (Number.isNaN(min) || min <= 0) {
+          mostraToast("Inserisci i minuti svolti");
+          return;
+        }
+        const liv = parseNumeroLocale(bozza.livello);
+        const item = { min: Math.round(min) };
+        if (!Number.isNaN(liv) && liv > 0) item.livello = Math.round(liv);
+        serieDaSalvare.push(item);
+      } else {
+        if (!bozza.diverse) {
+          const nSerie = Math.max(1, Math.min(12, Math.round(parseNumeroLocale(bozza.serie) || Number(voce.serie) || 3)));
+          const ripVal = parseNumeroLocale(bozza.rip);
+          const rip = (!Number.isNaN(ripVal) && ripVal > 0) ? Math.round(ripVal) : ripDefault;
+          for (let i = 0; i < nSerie; i++) {
+            serieDaSalvare.push({ rip: rip });
+          }
+        } else {
+          for (let i = 0; i < bozza.righe.length; i++) {
+            const ripVal = parseNumeroLocale(bozza.righe[i].rip);
+            const rip = (!Number.isNaN(ripVal) && ripVal > 0) ? Math.round(ripVal) : ripDefault;
+            serieDaSalvare.push({ rip: rip });
+          }
+        }
+      }
+
+      const vecchioRegId = sa.registrazioniPerIndice && sa.registrazioniPerIndice[indice];
+      let regId = vecchioRegId;
+      if (vecchioRegId) {
+        const vecchiaReg = stato.registrazioni.find((r) => r.id === vecchioRegId);
+        if (vecchiaReg && vecchiaReg.esercizio !== exEffettivoId) {
+          await dbDelete("registrazioni", vecchioRegId);
+          stato.registrazioni = stato.registrazioni.filter((r) => r.id !== vecchioRegId);
+          regId = null;
+        }
+      }
+
+      if (!regId) {
+        regId = "r-" + sa.data + "-" + exEffettivoId + "-" + Date.now();
+      }
+
+      const registrazione = {
+        id: regId,
+        data: sa.data,
+        esercizio: exEffettivoId,
+        seduta: sa.id,
+        serie: serieDaSalvare,
+        fonte: "app",
+        nota: ""
+      };
+
+      let nuovoRecordMsg = null;
+      if (bozza.tipo === "peso") {
+        const assistito = Boolean(exEffettivo.assistito);
+        const caricoNuovo = calcolaCaricoMaxRegistrazione(registrazione, assistito);
+        const caricoPrec = calcolaRecordPrecedente(exEffettivoId, assistito, regId);
+        if (caricoNuovo !== null && caricoPrec !== null) {
+          const superato = assistito ? caricoNuovo < caricoPrec : caricoNuovo > caricoPrec;
+          if (superato) {
+            nuovoRecordMsg = "Nuovo record su " + exEffettivo.nome + ": " + formatNumero(caricoNuovo) + " kg!";
+            sa.recordSeduta = (sa.recordSeduta || []).filter((rec) => rec.esercizio !== exEffettivoId);
+            sa.recordSeduta.push({
+              esercizio: exEffettivoId,
+              nome: exEffettivo.nome,
+              nuovo: caricoNuovo,
+              precedente: caricoPrec,
+              assistito: assistito
+            });
+          }
+        }
+      }
+
+      await dbPut("registrazioni", registrazione);
+      const idxEsistente = stato.registrazioni.findIndex((r) => r.id === regId);
+      if (idxEsistente >= 0) {
+        stato.registrazioni[idxEsistente] = registrazione;
+      } else {
+        stato.registrazioni.push(registrazione);
+      }
+      stato.conteggi.registrazioni = stato.registrazioni.length;
+
+      if (!Array.isArray(sa.fattiIndici)) sa.fattiIndici = [];
+      if (!sa.fattiIndici.includes(indice)) {
+        sa.fattiIndici.push(indice);
+      }
+      if (!sa.registrazioniPerIndice) sa.registrazioniPerIndice = {};
+      sa.registrazioniPerIndice[indice] = regId;
+
+      const recuperoSec = Number(voce.recupero_sec) || 0;
+      if (recuperoSec > 0) {
+        await avviaTimerRecupero(recuperoSec);
+      } else {
+        await salvaStatoSedutaAttiva();
+      }
+
+      stato.bozzaChiave = null;
+      stato.bozzaInput = null;
+      renderSeduta();
+
+      if (nuovoRecordMsg) {
+        mostraToast("🏆 " + nuovoRecordMsg);
+      } else {
+        mostraToast(recuperoSec > 0 ? "Salvato · recupero avviato" : "Serie salvata");
+      }
+    }
+
+    function apriModaleAlternative(ctx) {
+      const { sa, exOriginaleId, exOriginale, exEffettivoId } = ctx;
+      const altIds = Array.isArray(exOriginale.alternative) ? exOriginale.alternative : [];
+
+      if (!altIds.length) {
+        apriModale("Alternative", `
+          <p class="card-text">Nessuna alternativa predefinita per questo esercizio nel catalogo.</p>
+          <button type="button" class="btn btn-secondary" id="btnChiudiAlt">Chiudi</button>
+        `);
+        document.getElementById("btnChiudiAlt").addEventListener("click", chiudiModale);
+        return;
+      }
+
+      const opzioni = [exOriginaleId, ...altIds];
+      const bottoniHtml = opzioni.map((id) => {
+        const ex = stato.eserciziById.get(id);
+        const nome = ex ? ex.nome : id;
+        const attrezzo = ex && ex.attrezzo ? ex.attrezzo : "";
+        const isOrig = id === exOriginaleId;
+        const attiva = id === exEffettivoId;
+        return `
+          <button type="button" class="alt-option-btn${attiva ? " attiva" : ""}" data-scelta-alt="${escapeHtml(id)}">
+            <span class="alt-option-name">${escapeHtml(nome)}</span>
+            <span class="alt-option-sub">${isOrig ? "Esercizio in scheda" : "Alternativa solo per oggi"}${attrezzo ? " · " + escapeHtml(attrezzo) : ""}</span>
+          </button>
+        `;
+      }).join("");
+
+      apriModale("Scegli alternativa", `
+        <p class="card-text">La sostituzione vale solo per questa seduta e la registrazione verrà salvata sull'esercizio svolto davvero.</p>
+        <div class="sheet-scroll">${bottoniHtml}</div>
+        <button type="button" class="btn btn-ghost" id="btnChiudiAlt">Annulla</button>
+      `);
+
+      document.getElementById("btnChiudiAlt").addEventListener("click", chiudiModale);
+      document.querySelectorAll("[data-scelta-alt]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const sceltaId = btn.dataset.sceltaAlt;
+          if (!sa.sostituzioni) sa.sostituzioni = {};
+          if (sceltaId === exOriginaleId) {
+            delete sa.sostituzioni[exOriginaleId];
+          } else {
+            sa.sostituzioni[exOriginaleId] = sceltaId;
+          }
+          stato.bozzaChiave = null;
+          stato.bozzaInput = null;
+          await salvaStatoSedutaAttiva();
+          chiudiModale();
+          renderSeduta();
+          const exScelto = stato.eserciziById.get(sceltaId);
+          mostraToast("Impostato: " + (exScelto ? exScelto.nome : sceltaId));
+        });
+      });
+    }
+
+    function apriModaleElencoSeduta() {
+      const ctx = getContestoSeduta();
+      if (!ctx) return;
+      const { sa, giorno, indice } = ctx;
+      const fattiSet = new Set(sa.fattiIndici || []);
+
+      const righeHtml = giorno.voci.map((v, idx) => {
+        const effId = (sa.sostituzioni && sa.sostituzioni[v.esercizio]) || v.esercizio;
+        const ex = stato.eserciziById.get(effId);
+        const nome = ex ? ex.nome : effId;
+        const fatto = fattiSet.has(idx);
+        const tags = [];
+        if (fatto) tags.push("Fatto");
+        else if (idx === indice) tags.push("In corso");
+        else tags.push("Da fare");
+        if (v.opzionale) tags.push("Opzionale");
+        if (effId !== v.esercizio) tags.push("Alternativa");
+
+        return `
+          <div class="elenco-row${idx === indice ? " corrente" : ""}">
+            <button type="button" class="check-square${fatto ? " fatto" : ""}" data-toggle-fatto="${idx}" aria-label="Segna ${escapeHtml(nome)} come fatto">
+              ${fatto ? `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>` : ""}
+            </button>
+            <button type="button" class="elenco-main" data-salta-idx="${idx}">
+              <span class="elenco-name">${idx + 1}. ${escapeHtml(nome)}</span>
+              <span class="elenco-sub">${escapeHtml(tags.join(" · "))}</span>
+            </button>
+          </div>
+        `;
+      }).join("");
+
+      apriModale("Elenco esercizi", `
+        <div class="sheet-scroll">${righeHtml}</div>
+        <div class="modal-stack">
+          <button type="button" class="btn btn-primary" id="btnTerminaDaElenco">Termina allenamento</button>
+          <button type="button" class="btn btn-ghost" id="btnChiudiElenco">Chiudi</button>
+        </div>
+      `);
+
+      document.getElementById("btnChiudiElenco").addEventListener("click", chiudiModale);
+      document.getElementById("btnTerminaDaElenco").addEventListener("click", () => {
+        chiudiModale();
+        terminaESalvaSeduta();
+      });
+
+      document.querySelectorAll("[data-toggle-fatto]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const idx = Number(btn.dataset.toggleFatto);
+          if (!Array.isArray(sa.fattiIndici)) sa.fattiIndici = [];
+          const pos = sa.fattiIndici.indexOf(idx);
+          if (pos >= 0) {
+            sa.fattiIndici.splice(pos, 1);
+          } else {
+            sa.fattiIndici.push(idx);
+          }
+          await salvaStatoSedutaAttiva();
+          apriModaleElencoSeduta();
+          renderSeduta();
+        });
+      });
+
+      document.querySelectorAll("[data-salta-idx]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const idx = Number(btn.dataset.saltaIdx);
+          chiudiModale();
+          await vaiAdEsercizio(idx);
+        });
+      });
+    }
+
+    function apriModaleChiudiSeduta() {
+      apriModale("Interrompi seduta?", `
+        <p class="card-text">Puoi terminare e salvare gli esercizi fatti finora, oppure annullare la seduta.</p>
+        <div class="modal-stack">
+          <button type="button" class="btn btn-primary" id="btnContinuaSeduta">Continua allenamento</button>
+          <button type="button" class="btn btn-secondary" id="btnTerminaSalva">Termina e salva</button>
+          <button type="button" class="btn btn-ghost" id="btnEliminaSeduta">Annulla seduta</button>
+        </div>
+      `);
+
+      document.getElementById("btnContinuaSeduta").addEventListener("click", chiudiModale);
+      document.getElementById("btnTerminaSalva").addEventListener("click", () => {
+        chiudiModale();
+        terminaESalvaSeduta();
+      });
+      document.getElementById("btnEliminaSeduta").addEventListener("click", async () => {
+        chiudiModale();
+        await annullaSedutaAttiva();
+      });
+    }
+
+    async function annullaSedutaAttiva() {
+      await fermaTimerRecupero(false);
+      fermaOrologioSeduta();
+      await rilasciaWakeLock();
+      stato.sedutaAttiva = null;
+      stato.sedutaInCorso = false;
+      stato.bozzaChiave = null;
+      stato.bozzaInput = null;
+      await dbDelete("meta", "seduta_attiva");
+      if (stato.swWaiting) {
+        document.getElementById("updateBanner").classList.add("visibile");
+      }
+      mostraToast("Seduta annullata");
+      window.location.hash = "#allena";
+    }
+
+    async function terminaESalvaSeduta() {
+      const ctx = getContestoSeduta();
+      if (!ctx) {
+        window.location.hash = "#allena";
+        return;
+      }
+
+      const { sa, giorno } = ctx;
+      const fattiSet = new Set(sa.fattiIndici || []);
+      const fattiIds = [];
+      const saltatiIds = [];
+
+      giorno.voci.forEach((v, idx) => {
+        const effId = (sa.sostituzioni && sa.sostituzioni[v.esercizio]) || v.esercizio;
+        if (fattiSet.has(idx)) {
+          fattiIds.push(effId);
+        } else if (!v.opzionale) {
+          saltatiIds.push(effId);
+        }
+      });
+
+      const fineIso = new Date().toISOString();
+      const sedutaRecord = {
+        id: sa.id,
+        data: sa.data,
+        scheda: sa.scheda,
+        giorno: sa.giorno,
+        inizio: sa.inizio,
+        fine: fineIso,
+        fatti: fattiIds,
+        saltati: saltatiIds,
+        sostituzioni: Object.assign({}, sa.sostituzioni || {}),
+        nota: ""
+      };
+
+      await dbPut("sedute", sedutaRecord);
+      stato.sedute.push(sedutaRecord);
+      stato.conteggi.sedute = stato.sedute.length;
+
+      stato.impostazioni.ultimo_giorno = sa.giorno;
+      stato.impostazioni.ultima_seduta = sa.data;
+      await dbSetMeta("impostazioni", stato.impostazioni);
+
+      const durataSec = Math.max(0, Math.round((new Date(fineIso).getTime() - new Date(sa.inizio).getTime()) / 1000));
+      stato.riepilogoUltimo = {
+        giornoNome: giorno.nome,
+        fatti: fattiIds.length,
+        totale: giorno.voci.length,
+        durataMin: Math.max(1, Math.round(durataSec / 60)),
+        record: Array.isArray(sa.recordSeduta) ? sa.recordSeduta : []
+      };
+
+      await fermaTimerRecupero(false);
+      fermaOrologioSeduta();
+      await rilasciaWakeLock();
+      stato.sedutaAttiva = null;
+      stato.sedutaInCorso = false;
+      stato.bozzaChiave = null;
+      stato.bozzaInput = null;
+      await dbDelete("meta", "seduta_attiva");
+
+      if (stato.swWaiting) {
+        document.getElementById("updateBanner").classList.add("visibile");
+      }
+
+      window.location.hash = "#riepilogo";
+    }
+
+    /* ---------------------------------------------------------------------
+       RIEPILOGO SEMPLICE (Passo 3)
+       --------------------------------------------------------------------- */
+    function renderRiepilogo() {
+      const root = document.getElementById("appRoot");
+      const r = stato.riepilogoUltimo;
+
+      if (!r) {
+        window.location.hash = "#allena";
+        return;
+      }
+
+      const recHtml = r.record && r.record.length
+        ? `
+          <article class="card-soft">
+            <h2 class="card-title">Nuovi record</h2>
+            ${r.record.map((rec) => `<p class="card-text">🏆 ${escapeHtml(rec.nome)}: ${formatNumero(rec.nuovo)} kg</p>`).join("")}
+          </article>
+        `
+        : "";
+
+      root.innerHTML = `
+        <section class="screen">
+          <header class="topbar">
+            <h1 class="screen-title">Riepilogo</h1>
+          </header>
+
+          <article class="coming-card">
+            <span class="coming-badge">Seduta salvata</span>
+            <h2 class="coming-title">${escapeHtml(r.giornoNome)} completato</h2>
+            <p class="coming-text">${r.fatti} di ${r.totale} esercizi registrati · durata ${r.durataMin} min.</p>
+          </article>
+
+          ${recHtml}
+
+          <button type="button" class="btn btn-primary" id="btnTornaHome">Torna alla Home</button>
+        </section>
+      `;
+
+      document.getElementById("btnTornaHome").addEventListener("click", () => {
+        stato.riepilogoUltimo = null;
+        window.location.hash = "#allena";
+      });
+    }
+
+    /* ---------------------------------------------------------------------
+       IMPOSTAZIONI (#impostazioni) — sezione 5.8
+       --------------------------------------------------------------------- */
     async function renderImpostazioni() {
       await aggiornaInfoArchiviazione();
+      const root = document.getElementById("appRoot");
       const imp = stato.impostazioni;
       const c = stato.conteggi;
-      const root = document.getElementById("appRoot");
 
-      const dataBackupTesto = imp.ultimo_backup
-        ? "Ultimo backup: " + formatDataItaliana(imp.ultimo_backup)
-        : "Ultimo backup: mai eseguito";
-
-      const catalogoTesto = stato.catalogoMeta.errore
-        ? "Catalogo non caricato (" + stato.catalogoMeta.errore + ")"
-        : "Catalogo " + stato.catalogoMeta.versione + " · " + stato.esercizi.length + " esercizi (" + stato.catalogoBase.length + " base + " + stato.eserciziPersonali.length + " personali)";
-
-      const chipsIncremento = INCREMENTI_KG.map((val) => {
+      const chipIncrementiHtml = INCREMENTI_KG.map((val) => {
         const attivo = Number(imp.incremento_kg) === val;
-        const etichetta = String(val).replace(".", ",") + " kg";
-        return `<button type="button" class="chip-choice${attivo ? " attivo" : ""}" data-incremento="${val}">${etichetta}</button>`;
+        const label = formatNumero(val) + " kg";
+        return `<button type="button" class="chip-choice${attivo ? " attivo" : ""}" data-inc-kg="${val}">${label}</button>`;
       }).join("");
+
+      const statoCatalogoTesto = stato.catalogoMeta.errore
+        ? "non disponibile (" + stato.catalogoMeta.errore + ")"
+        : stato.catalogoMeta.versione + " · " + stato.esercizi.length + " esercizi";
 
       root.innerHTML = `
         <section class="screen">
@@ -1478,52 +4110,64 @@
             </div>
           </header>
 
-          <!-- Blocco backup (sezione 5.8) -->
           <article class="card-soft">
-            <h2 class="card-title">Backup locale</h2>
-            <p class="backup-date" id="lblUltimoBackup">${escapeHtml(dataBackupTesto)}</p>
-            <p class="card-text">I dati stanno solo su questo iPhone. Salva periodicamente un backup in iCloud Drive.</p>
-            <button type="button" class="btn btn-primary" id="btnEsportaTutto">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
-                <polyline points="16 6 12 2 8 6"></polyline>
-                <line x1="12" y1="2" x2="12" y2="15"></line>
-              </svg>
-              <span>Esporta tutto</span>
-            </button>
+            <h2 class="card-title">Backup dati</h2>
+            <p class="backup-date" id="lblUltimoBackup">Ultimo backup: ${escapeHtml(formatDataItaliana(imp.ultimo_backup))}</p>
+            <p class="card-text">I dati stanno solo su questo iPhone. Esporta un backup periodico in iCloud Drive per non perderli.</p>
+            <button type="button" class="btn btn-primary" id="btnEsportaTutto">Esporta tutto</button>
           </article>
 
-          <button type="button" class="btn btn-secondary" id="btnImportaFile">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-              <polyline points="7 10 12 15 17 10"></polyline>
-              <line x1="12" y1="15" x2="12" y2="3"></line>
-            </svg>
-            <span>Importa da file</span>
-          </button>
+          <button type="button" class="btn btn-secondary" id="btnImportaFile">Importa da file</button>
 
-          <!-- Opzioni salvate -->
-          <div class="section-label">Opzioni</div>
+          <p class="section-label">Dati sul dispositivo</p>
+          <div class="stats-grid">
+            <div class="stat-box">
+              <span class="stat-num">${c.schede}</span>
+              <span class="stat-label">Schede</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-num">${c.registrazioni}</span>
+              <span class="stat-label">Registrazioni</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-num">${c.sedute}</span>
+              <span class="stat-label">Sedute</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-num">${c.misure}</span>
+              <span class="stat-label">Misure</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-num">${c.foto}</span>
+              <span class="stat-label">Foto</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-num">${c.esercizi_personali}</span>
+              <span class="stat-label">Personali</span>
+            </div>
+          </div>
+
+          <p class="section-label">Opzioni</p>
           <article class="card">
             <div class="setting-list">
               <div class="setting-row">
                 <div class="setting-info">
                   <span class="setting-name">Promemoria backup</span>
-                  <span class="setting-desc">Avviso in Home dopo questi giorni</span>
+                  <span class="setting-desc">Mostra avviso dopo questi giorni</span>
                 </div>
                 <div class="stepper">
-                  <button type="button" class="stepper-btn" id="btnBackupMeno" aria-label="Diminuisci giorni">−</button>
-                  <span class="stepper-value" id="valPromemoriaGiorni">${escapeHtml(imp.promemoria_backup_giorni)} g</span>
-                  <button type="button" class="stepper-btn" id="btnBackupPiu" aria-label="Aumenta giorni">+</button>
+                  <button type="button" class="stepper-btn" id="btnPromMeno" aria-label="Riduci giorni promemoria">−</button>
+                  <span class="stepper-value" id="valPromGiorni">${Number(imp.promemoria_backup_giorni) || 7} gg</span>
+                  <button type="button" class="stepper-btn" id="btnPromPiu" aria-label="Aumenta giorni promemoria">+</button>
                 </div>
               </div>
 
               <div class="setting-row">
                 <div class="setting-info">
                   <span class="setting-name">Suono di fine recupero</span>
-                  <span class="setting-desc">Tre bip al termine del timer</span>
+                  <span class="setting-desc">Tre bip brevi allo scadere del timer</span>
                 </div>
-                <button type="button" class="toggle-btn" role="switch" id="toggleSuono" aria-checked="${imp.suono_recupero ? "true" : "false"}" aria-label="Suono di fine recupero">
+                <button type="button" class="toggle-btn" id="toggleSuono" role="switch" aria-checked="${imp.suono_recupero ? "true" : "false"}" aria-label="Suono di fine recupero">
                   <span class="toggle-track"><span class="toggle-thumb"></span></span>
                 </button>
               </div>
@@ -1531,9 +4175,9 @@
               <div class="setting-row">
                 <div class="setting-info">
                   <span class="setting-name">Schermo sempre acceso</span>
-                  <span class="setting-desc">Resta attivo durante l'allenamento</span>
+                  <span class="setting-desc">Evita il blocco schermo durante la seduta</span>
                 </div>
-                <button type="button" class="toggle-btn" role="switch" id="toggleSchermo" aria-checked="${imp.schermo_acceso ? "true" : "false"}" aria-label="Schermo sempre acceso">
+                <button type="button" class="toggle-btn" id="toggleSchermo" role="switch" aria-checked="${imp.schermo_acceso ? "true" : "false"}" aria-label="Schermo sempre acceso">
                   <span class="toggle-track"><span class="toggle-thumb"></span></span>
                 </button>
               </div>
@@ -1541,10 +4185,10 @@
               <div class="setting-row vertical">
                 <div class="setting-info">
                   <span class="setting-name">Incremento peso</span>
-                  <span class="setting-desc">Valore dei pulsanti − e + in seduta</span>
+                  <span class="setting-desc">Passo dei pulsanti − e + in allenamento</span>
                 </div>
-                <div class="segmented-grid" id="gridIncremento">
-                  ${chipsIncremento}
+                <div class="segmented-grid">
+                  ${chipIncrementiHtml}
                 </div>
               </div>
 
@@ -1553,15 +4197,14 @@
                   <span class="setting-name">Foto nel backup</span>
                   <span class="setting-desc">Includi le foto degli esercizi nel file JSON</span>
                 </div>
-                <button type="button" class="toggle-btn" role="switch" id="toggleFotoBackup" aria-checked="${imp.foto_nel_backup ? "true" : "false"}" aria-label="Foto nel backup">
+                <button type="button" class="toggle-btn" id="toggleFotoBackup" role="switch" aria-checked="${imp.foto_nel_backup ? "true" : "false"}" aria-label="Foto nel backup">
                   <span class="toggle-track"><span class="toggle-thumb"></span></span>
                 </button>
               </div>
             </div>
           </article>
 
-          <!-- Stato memoria e dati salvati -->
-          <div class="section-label">Archiviazione sul dispositivo</div>
+          <p class="section-label">Archiviazione</p>
           <article class="card">
             <div class="setting-list">
               <div class="setting-row">
@@ -1569,46 +4212,23 @@
                 <span class="setting-val">${escapeHtml(stato.storageInfo.usato)}</span>
               </div>
               <div class="setting-row">
+                <span class="setting-name">Spazio disponibile</span>
+                <span class="setting-val">${escapeHtml(stato.storageInfo.disponibile)}</span>
+              </div>
+              <div class="setting-row">
                 <span class="setting-name">Memoria persistente</span>
                 <span class="setting-val">${escapeHtml(stato.storageInfo.persistente)}</span>
-              </div>
-            </div>
-            <div class="stats-grid" aria-label="Dati salvati sul telefono">
-              <div class="stat-box">
-                <span class="stat-num">${c.schede}</span>
-                <span class="stat-label">Schede</span>
-              </div>
-              <div class="stat-box">
-                <span class="stat-num">${c.registrazioni}</span>
-                <span class="stat-label">Registrazioni</span>
-              </div>
-              <div class="stat-box">
-                <span class="stat-num">${c.sedute}</span>
-                <span class="stat-label">Sedute</span>
-              </div>
-              <div class="stat-box">
-                <span class="stat-num">${c.misure}</span>
-                <span class="stat-label">Misure</span>
-              </div>
-              <div class="stat-box">
-                <span class="stat-num">${c.foto}</span>
-                <span class="stat-label">Foto</span>
-              </div>
-              <div class="stat-box">
-                <span class="stat-num">${c.esercizi_personali}</span>
-                <span class="stat-label">Personali</span>
               </div>
             </div>
           </article>
 
           <footer class="footer-meta">
-            <span>NEXT/REP v${escapeHtml(APP_VERSION)}</span>
-            <span>${escapeHtml(catalogoTesto)}</span>
+            <span>NEXT/REP · versione ${escapeHtml(APP_VERSION)}</span>
+            <span>Catalogo: ${escapeHtml(statoCatalogoTesto)}</span>
           </footer>
         </section>
       `;
 
-      // Collegamenti eventi schermata Impostazioni
       document.getElementById("btnIndietroImp").addEventListener("click", () => {
         if (window.history.length > 1) {
           window.history.back();
@@ -1618,36 +4238,38 @@
       });
 
       document.getElementById("btnEsportaTutto").addEventListener("click", esportaBackupCompleto);
+
       document.getElementById("btnImportaFile").addEventListener("click", () => {
         const input = document.getElementById("inputImportBackup");
         input.value = "";
         input.click();
       });
 
-      document.getElementById("btnBackupMeno").addEventListener("click", async () => {
-        const nuovo = Math.max(1, Number(stato.impostazioni.promemoria_backup_giorni || 7) - 1);
+      document.getElementById("btnPromMeno").addEventListener("click", async () => {
+        const attuale = Number(stato.impostazioni.promemoria_backup_giorni) || 7;
+        const nuovo = Math.max(1, attuale - 1);
         await salvaOpzione("promemoria_backup_giorni", nuovo);
-        document.getElementById("valPromemoriaGiorni").textContent = nuovo + " g";
+        document.getElementById("valPromGiorni").textContent = nuovo + " gg";
       });
 
-      document.getElementById("btnBackupPiu").addEventListener("click", async () => {
-        const nuovo = Math.min(90, Number(stato.impostazioni.promemoria_backup_giorni || 7) + 1);
+      document.getElementById("btnPromPiu").addEventListener("click", async () => {
+        const attuale = Number(stato.impostazioni.promemoria_backup_giorni) || 7;
+        const nuovo = Math.min(90, attuale + 1);
         await salvaOpzione("promemoria_backup_giorni", nuovo);
-        document.getElementById("valPromemoriaGiorni").textContent = nuovo + " g";
+        document.getElementById("valPromGiorni").textContent = nuovo + " gg";
       });
 
       collegaToggle("toggleSuono", "suono_recupero");
       collegaToggle("toggleSchermo", "schermo_acceso");
       collegaToggle("toggleFotoBackup", "foto_nel_backup");
 
-      document.querySelectorAll("#gridIncremento .chip-choice").forEach((btn) => {
+      document.querySelectorAll("[data-inc-kg]").forEach((btn) => {
         btn.addEventListener("click", async () => {
-          const val = Number(btn.dataset.incremento);
+          const val = Number(btn.dataset.incKg);
           await salvaOpzione("incremento_kg", val);
-          document.querySelectorAll("#gridIncremento .chip-choice").forEach((b) => {
-            b.classList.toggle("attivo", Number(b.dataset.incremento) === val);
+          document.querySelectorAll("[data-inc-kg]").forEach((el) => {
+            el.classList.toggle("attivo", Number(el.dataset.incKg) === val);
           });
-          mostraToast("Incremento peso: " + String(val).replace(".", ",") + " kg");
         });
       });
     }
@@ -1669,27 +4291,39 @@
       stato.routeParam = parsed.param;
       aggiornaBarraNavigazione();
 
+      if (stato.route !== "seduta") {
+        fermaOrologioSeduta();
+      }
+
       switch (stato.route) {
         case "allena":
-          renderSchermataInArrivo("Allena", "In arrivo. Usa l'ingranaggio in alto per aprire le Impostazioni e importare i tuoi dati.", true);
+          renderHome();
+          break;
+        case "seduta":
+          renderSeduta();
+          break;
+        case "riepilogo":
+          renderRiepilogo();
           break;
         case "esercizi":
-          renderSchermataInArrivo("Esercizi", "In arrivo. Catalogo pronto con " + stato.esercizi.length + " esercizi.", false);
+          renderSchermataInArrivo("Esercizi", "In arrivo. Catalogo pronto con " + stato.esercizi.length + " esercizi.", false, false);
           break;
         case "schede":
-          renderSchermataInArrivo("Schede", "In arrivo.", false);
+          renderSchermataInArrivo("Schede", "In arrivo.", false, false);
           break;
         case "corpo":
-          renderSchermataInArrivo("Corpo", "In arrivo.", false);
+          renderSchermataInArrivo("Corpo", "In arrivo.", false, false);
           break;
         case "impostazioni":
           await renderImpostazioni();
           break;
-        case "esercizio":
-          renderSchermataInArrivo("Dettaglio esercizio", "In arrivo.", false);
+        case "esercizio": {
+          const ex = stato.routeParam ? stato.eserciziById.get(stato.routeParam) : null;
+          renderSchermataInArrivo(ex ? ex.nome : "Dettaglio esercizio", "Dettaglio completo in arrivo al passo 5.", false, true);
           break;
+        }
         default:
-          renderSchermataInArrivo("Allena", "In arrivo.", true);
+          renderHome();
           break;
       }
 
@@ -1697,8 +4331,115 @@
     }
 
     /* =====================================================================
-       TIMER (audio playback + lampeggio + wake lock, verificati al passo 1)
+       TIMER (audio playback + lampeggio + wake lock + timer recupero su timestamp)
        ===================================================================== */
+    function aggiornaUiOrologio() {
+      const el = document.getElementById("lblSedutaElapsed");
+      if (!el || !stato.sedutaAttiva || !stato.sedutaAttiva.inizio) return;
+      const diffSec = Math.max(0, Math.floor((Date.now() - new Date(stato.sedutaAttiva.inizio).getTime()) / 1000));
+      el.textContent = formatDurataMinSec(diffSec);
+    }
+
+    function avviaOrologioSeduta() {
+      fermaOrologioSeduta();
+      aggiornaUiOrologio();
+      stato.elapsedInterval = window.setInterval(aggiornaUiOrologio, 1000);
+    }
+
+    function fermaOrologioSeduta() {
+      if (stato.elapsedInterval) {
+        window.clearInterval(stato.elapsedInterval);
+        stato.elapsedInterval = null;
+      }
+    }
+
+    async function avviaTimerRecupero(secondi) {
+      const sa = stato.sedutaAttiva;
+      if (!sa) return;
+      const dur = Math.max(1, Math.round(secondi));
+      sa.timerDurata = dur;
+      sa.timerFine = Date.now() + dur * 1000;
+      sa.timerScadutoSegnalato = false;
+      await salvaStatoSedutaAttiva();
+      avviaLoopTimerRecupero();
+      aggiornaUiTimerRecupero();
+    }
+
+    async function fermaTimerRecupero(persisti) {
+      if (stato.timerInterval) {
+        window.clearInterval(stato.timerInterval);
+        stato.timerInterval = null;
+      }
+      if (stato.sedutaAttiva) {
+        stato.sedutaAttiva.timerFine = null;
+        stato.sedutaAttiva.timerScadutoSegnalato = true;
+        if (persisti) {
+          await salvaStatoSedutaAttiva();
+        }
+      }
+      aggiornaUiTimerRecupero();
+    }
+
+    function avviaLoopTimerRecupero() {
+      if (stato.timerInterval) {
+        window.clearInterval(stato.timerInterval);
+      }
+      stato.timerInterval = window.setInterval(aggiornaUiTimerRecupero, 250);
+    }
+
+    function aggiornaUiTimerRecupero() {
+      const sa = stato.sedutaAttiva;
+      const card = document.getElementById("timerCard");
+      const digits = document.getElementById("timerDigits");
+      const label = document.getElementById("timerLabel");
+      const ring = document.getElementById("timerRingFg");
+      const circ = 2 * Math.PI * 18;
+
+      if (!sa || !sa.timerFine) {
+        if (card) card.classList.remove("attivo");
+        if (label) label.textContent = "Recupero";
+        const ctx = getContestoSeduta();
+        const recDefault = ctx && ctx.voce ? (Number(ctx.voce.recupero_sec) || 0) : 0;
+        if (digits) digits.textContent = formatDurataMinSec(recDefault);
+        if (ring) ring.setAttribute("stroke-dashoffset", "0");
+        return;
+      }
+
+      const msRimasti = sa.timerFine - Date.now();
+      if (msRimasti <= 0) {
+        if (stato.timerInterval) {
+          window.clearInterval(stato.timerInterval);
+          stato.timerInterval = null;
+        }
+        const dovevaSegnalare = !sa.timerScadutoSegnalato;
+        sa.timerFine = null;
+        sa.timerScadutoSegnalato = true;
+        salvaStatoSedutaAttiva();
+
+        if (card) card.classList.remove("attivo");
+        if (label) label.textContent = "Fine recupero";
+        if (digits) digits.textContent = "0:00";
+        if (ring) ring.setAttribute("stroke-dashoffset", circ.toFixed(1));
+
+        if (dovevaSegnalare) {
+          suonaTreBip();
+          lampeggiaSchermo();
+          mostraToast("Recupero terminato!");
+        }
+        return;
+      }
+
+      const secRimasti = Math.ceil(msRimasti / 1000);
+      const totMs = Math.max(1000, (sa.timerDurata || secRimasti) * 1000);
+      const perc = Math.max(0, Math.min(1, msRimasti / totMs));
+      const offset = circ * (1 - perc);
+
+      if (card) card.classList.add("attivo");
+      if (label) label.textContent = "In corso";
+      if (digits) digits.textContent = formatDurataMinSec(secRimasti);
+      if (ring) ring.setAttribute("stroke-dashoffset", offset.toFixed(1));
+    }
+
     async function sbloccaAudio() {
       try {
         if ("audioSession" in navigator && navigator.audioSession) {
@@ -1862,7 +4603,7 @@
           ultimo_backup: oggi
         });
 
-        let fotoEsportate = [];
+        const fotoEsportate = [];
         if (impostazioniAggiornate.foto_nel_backup) {
           for (const f of fotoRaw) {
             let jpegBase64 = "";
@@ -2053,7 +4794,6 @@
       }
 
       try {
-        // Converte le foto base64 in Blob JPEG per lo store IndexedDB
         const fotoPerDb = [];
         for (const f of dati.foto) {
           if (!f || !f.id) continue;
@@ -2137,16 +4877,13 @@
     async function avviaApp() {
       caricaFontLocali();
 
-      // Avviso standalone (sezione 6)
       document.getElementById("bannerStandalone").classList.toggle("visibile", !isStandalone());
 
-      // Apri database (o memoria temporanea in anteprima)
       await apriDatabase();
       if (usaMemoriaTemporanea) {
         document.getElementById("bannerAnteprima").classList.add("visibile");
       }
 
-      // Richiedi memoria persistente all'avvio (sezione 6)
       if (navigator.storage && typeof navigator.storage.persist === "function") {
         try {
           await navigator.storage.persist();
@@ -2155,16 +4892,13 @@
         }
       }
 
-      // Registra service worker
       registraServiceWorker();
 
-      // Carica dati personali e catalogo
       await Promise.all([
         caricaStatoPersonale(),
         caricaCatalogoBase()
       ]);
 
-      // Eventi globali
       window.addEventListener("hashchange", renderSchermataCorrente);
 
       document.getElementById("inputImportBackup").addEventListener("change", gestisciFileImportato);
@@ -2186,11 +4920,17 @@
           if (stato.wakeLockVoluto && (!stato.wakeLockSentinel || stato.wakeLockSentinel.released)) {
             await richiediWakeLock();
           }
+          if (stato.sedutaAttiva) {
+            aggiornaUiOrologio();
+            aggiornaUiTimerRecupero();
+          }
         }
       });
 
-      // Hash iniziale
-      if (!window.location.hash) {
+      if (stato.sedutaAttiva && getContestoSeduta()) {
+        attivaSchermoPerSeduta();
+        window.history.replaceState(null, "", "#seduta");
+      } else if (!window.location.hash) {
         window.history.replaceState(null, "", "#allena");
       }
       await renderSchermataCorrente();
