@@ -4,7 +4,7 @@
    Strategia: prima la cache, poi aggiorna dalla rete in background.
    ===================================================================== */
 
-const CACHE_VERSION = "v0.3.0";
+const CACHE_VERSION = "v0.3.1";
 const CACHE_NAME = "next-rep-" + CACHE_VERSION;
 
 const PRECACHE_URLS = [
@@ -22,7 +22,18 @@ const PRECACHE_URLS = [
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(PRECACHE_URLS))
+    caches.open(CACHE_NAME).then((cache) =>
+      Promise.all(
+        PRECACHE_URLS.map((url) =>
+          fetch(url, { cache: "no-cache" }).then((response) => {
+            if (!response || !response.ok) {
+              throw new Error("Errore pre-cache: " + url);
+            }
+            return cache.put(url, response);
+          })
+        )
+      )
+    )
   );
 });
 
@@ -54,7 +65,7 @@ self.addEventListener("fetch", (event) => {
   event.respondWith(
     caches.open(CACHE_NAME).then((cache) =>
       cache.match(req).then((cachedResponse) => {
-        const networkFetch = fetch(req)
+        const networkFetch = fetch(req.url, { cache: "no-cache" })
           .then((networkResponse) => {
             if (networkResponse && networkResponse.ok && networkResponse.type === "basic") {
               cache.put(req, networkResponse.clone());
@@ -70,7 +81,6 @@ self.addEventListener("fetch", (event) => {
 
         return networkFetch.then((networkResponse) => {
           if (networkResponse) return networkResponse;
-          // Fallback alla home per navigazioni offline
           if (req.mode === "navigate") {
             return cache.match("./index.html");
           }
