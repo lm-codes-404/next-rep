@@ -1,6 +1,6 @@
 # NEXT/REP: documento di progetto
 
-Versione 1.2 del 18/12/2026. App personale per la palestra, progettata per iPhone 17 Pro e utilizzabile in autonomia da chiunque sul proprio dispositivo (dati solo locali).
+Versione 1.3 del 18/12/2026. App personale per la palestra, progettata per iPhone 17 Pro e utilizzabile in autonomia da chiunque sul proprio dispositivo (dati solo locali).
 Questo documento è la fonte unica: ogni passo di costruzione si basa solo su quello che è scritto qui.
 
 ---
@@ -274,7 +274,7 @@ Barra di navigazione: **Allena** (Home), **Esercizi**, **Schede**, **Corpo**. Im
 - **Blocco principale arancione pieno:** "OGGI TOCCA A", nome del giorno (es. ALLENAMENTO B) con etichetta BASE o COMPLEMENTARE, focus, numero di esercizi, durata stimata, anello piccolo con le sedute della settimana, pulsante scuro **INIZIA**. Il giorno proposto segue la regola "Prossimo giorno" (4.4).
 - Sotto, link "fai invece allenamento A" (o gli altri giorni).
 - Due riquadri: sedute di questa settimana, record del mese.
-- Avviso backup se `ultimo_backup` è più vecchio di `promemoria_backup_giorni` (o è null), con pulsante SALVA che esporta.
+- Avviso backup se `ultimo_backup` è più vecchio di `promemoria_backup_giorni` (o è null), con pulsante SALVA che esporta. Non compare se sul dispositivo non ci sono ancora dati (nessuna scheda, registrazione, misura o esercizio personale).
 - **Stato vuoto (nessuna scheda attiva, es. nuovo dispositivo):** pulsanti per **Crea la tua prima scheda** (va a Schede) e **Importa backup** (va a Impostazioni).
 
 ### 5.2 Allenamento in corso (`#seduta`)
