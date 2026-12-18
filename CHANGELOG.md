@@ -27,7 +27,7 @@ Modello di voce:
 | Progetto | Analisi, design, catalogo, DESIGN.md | Fatto | - | 2026-12-18 |
 | 0 | File di partenza su GitHub | Fatto | - | 2026-12-18 |
 | 1 | Prova tecnica | Fatto | 0.1.0 | 2026-12-18 |
-| 2 | Struttura, dati e backup | Da fare | 0.2.0 | - |
+| 2 | Struttura, dati e backup | Fatto | 0.2.0 | 2026-12-18 |
 | 3 | Home e allenamento in corso | Da fare | 0.3.0 | - |
 | 4 | Riepilogo, record, giorno giusto | Da fare | 0.4.0 | - |
 | 5 | Libreria e dettaglio esercizio | Da fare | 0.5.0 | - |
@@ -37,6 +37,13 @@ Modello di voce:
 | 8 | Rifinitura e versione 1.0 | Da fare | 1.0.0 | - |
 
 ## Registro
+
+### 2026-12-18 · Passo 2 · versione 0.2.0 · fatto da: Gemini
+- Fatto: sostituita la pagina di prova con la struttura dell'app (design system completo, barra di navigazione flottante a 4 voci, routing a hash), database IndexedDB con tutti i 7 archivi della sezione 4.2 + fallback in memoria per anteprima, caricamento catalogo unito agli esercizi personali e schermata Impostazioni completa (esporta/importa backup con riepilogo e conferma, opzioni salvate, stato memoria). Schermate Allena, Esercizi, Schede e Corpo impostate come segnaposto "in arrivo".
+- File: `index.html`, `sw.js`.
+- Prove iPhone: tutto ok. Aggiornamento a v0.2.0, navigazione tra le 4 sezioni, importazione del file iniziale ed esportazione del backup JSON verificate dal file prodotto (2 schede, storico completo e data ultimo backup aggiornata); dati presenti in Impostazioni.
+- Decisioni: record in `meta` salvati come `{ chiave, valore }`; barra di navigazione nascosta dentro `#impostazioni` con pulsante indietro in alto a sinistra; aggiunto in Impostazioni un riepilogo numerico dei dati sul dispositivo per verificare la persistenza.
+- Aperto: nessuno.
 
 ### 2026-12-18 · Passo 1 · versione 0.1.0 · fatto da: Gemini
 - Fatto: creata la mini-app di prova con design system scuro/arancione, font locali da `ASSET_BASE`, service worker offline (pre-cache + aggiornamento in background), manifest PWA e i 6 pulsanti di verifica (Stato, Suono, Timer 10 s, Schermo acceso, Esporta prova, Catalogo).
