@@ -2303,6 +2303,353 @@
       flex-shrink: 0;
     }
 
+    /* Passo 5 parte 2: libreria, dettaglio esercizio, storico */
+    .day-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 22px;
+      height: 22px;
+      padding: 0 6px;
+      border-radius: 6px;
+      background-color: var(--card-2);
+      border: 1px solid var(--line);
+      color: var(--text);
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 11px;
+      line-height: 1;
+    }
+
+    .day-badge.giorno-a {
+      background-color: var(--day-a);
+      border-color: var(--day-a);
+      color: var(--on-orange);
+    }
+
+    .day-badge.giorno-b {
+      background-color: var(--day-b);
+      border-color: var(--day-b);
+      color: var(--on-orange);
+    }
+
+    .lib-lista {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .lib-card {
+      appearance: none;
+      width: 100%;
+      min-height: 64px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      background-color: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      color: var(--text);
+      text-align: left;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .lib-card:active {
+      background-color: var(--card-2);
+    }
+
+    .lib-card.archiviato {
+      opacity: 0.6;
+    }
+
+    .lib-icon {
+      flex-shrink: 0;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background-color: var(--card-2);
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lib-icon svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .lib-info {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .lib-name {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 13px;
+      line-height: 1.2;
+      text-transform: uppercase;
+    }
+
+    .lib-sub {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .lib-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 3px;
+    }
+
+    .lib-chevron {
+      flex-shrink: 0;
+      color: var(--muted);
+      display: flex;
+    }
+
+    .detail-meta {
+      font-size: 13px;
+      color: var(--muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .detail-title {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 24px;
+      line-height: 1.15;
+      text-transform: uppercase;
+      margin: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .detail-advice {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card-head-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .card-count {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .foto-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .foto-thumb {
+      appearance: none;
+      padding: 0;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+      aspect-ratio: 1 / 1;
+      background-color: var(--card-2);
+      cursor: pointer;
+    }
+
+    .foto-thumb img,
+    .foto-grande {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .foto-grande {
+      height: auto;
+      max-height: 60dvh;
+      object-fit: contain;
+      border-radius: 14px;
+      background-color: var(--card-2);
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-select {
+      appearance: none;
+      width: 100%;
+      min-height: 48px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background-color: var(--card-2);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23A1A1A6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      padding-right: 36px;
+      color: var(--text);
+      font: inherit;
+      font-size: 16px;
+    }
+
+    a.btn {
+      text-decoration: none;
+    }
+
+    .form-textarea {
+      min-height: 72px;
+      font-size: 16px;
+    }
+
+    .alt-scelta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 6px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .alt-scelta-nome {
+      font-size: 15px;
+    }
+
+    .storico-chart {
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+      height: 150px;
+      padding-top: 4px;
+    }
+
+    .chart-col {
+      flex: 1;
+      min-width: 0;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .chart-val {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 10px;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .chart-bar-wrap {
+      flex: 1;
+      width: 100%;
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .chart-bar {
+      width: 100%;
+      border-radius: 6px 6px 2px 2px;
+      background-color: var(--orange);
+    }
+
+    .chart-col:not(:last-child) .chart-bar {
+      background-color: var(--orange-soft);
+      border: 1px solid var(--orange);
+    }
+
+    .chart-date {
+      font-size: 10px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .chart-note {
+      margin: 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .reg-lista {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .reg-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .reg-info {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .reg-date {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 12px;
+    }
+
+    .reg-serie {
+      font-size: 14px;
+      color: var(--muted);
+      overflow-wrap: anywhere;
+    }
+
+    .reg-actions {
+      flex-shrink: 0;
+      display: flex;
+      gap: 6px;
+    }
+
+    .mr-righe {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .mr-riga {
+      display: grid;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mr-num {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .icon-btn:disabled {
+      opacity: 0.35;
+    }
+
     .sr-only {
       position: absolute;
       width: 1px;
@@ -2405,7 +2752,7 @@
     /* =====================================================================
        CONFIG
        ===================================================================== */
-    const APP_VERSION = "0.5.0";
+    const APP_VERSION = "0.5.1";
     const PAUSA_CAMBIO_DEFAULT_SEC = 180;
     const PAUSA_CAMBIO_MAX_SEC = 300;
     const PAUSA_CAMBIO_PASSO_SEC = 30;
@@ -3185,15 +3532,44 @@
       return ripStr + (dataStr ? " · " + dataStr : "");
     }
 
-    function getFotoUrlUtente(esercizioId) {
-      if (stato.fotoUrlsCache.has(esercizioId)) {
-        return stato.fotoUrlsCache.get(esercizioId);
+    // Foto dell'utente per un esercizio, dalla più recente alla più vecchia
+    function getFotoEsercizio(esercizioId) {
+      return stato.foto
+        .filter((f) => f && f.esercizio === esercizioId && f.blob instanceof Blob)
+        .sort((a, b) => {
+          const cmp = String(b.data || "").localeCompare(String(a.data || ""));
+          if (cmp !== 0) return cmp;
+          return String(b.id || "").localeCompare(String(a.id || ""), undefined, { numeric: true });
+        });
+    }
+
+    // URL temporaneo di una foto (cache per id foto, revocato quando la foto viene eliminata)
+    function getUrlFoto(foto) {
+      if (!foto || !(foto.blob instanceof Blob)) return null;
+      const chiave = "foto|" + foto.id;
+      if (!stato.fotoUrlsCache.has(chiave)) {
+        stato.fotoUrlsCache.set(chiave, URL.createObjectURL(foto.blob));
       }
-      const fotoEx = stato.foto.find((f) => f && f.esercizio === esercizioId && f.blob instanceof Blob);
-      if (!fotoEx) return null;
-      const url = URL.createObjectURL(fotoEx.blob);
-      stato.fotoUrlsCache.set(esercizioId, url);
-      return url;
+      return stato.fotoUrlsCache.get(chiave);
+    }
+
+    function revocaUrlFoto(fotoId) {
+      const chiave = "foto|" + fotoId;
+      const url = stato.fotoUrlsCache.get(chiave);
+      if (url) {
+        try {
+          URL.revokeObjectURL(url);
+        } catch (err) {
+          // Ignora
+        }
+      }
+      stato.fotoUrlsCache.delete(chiave);
+    }
+
+    // In seduta si mostra la foto più recente dell'utente
+    function getFotoUrlUtente(esercizioId) {
+      const lista = getFotoEsercizio(esercizioId);
+      return lista.length ? getUrlFoto(lista[0]) : null;
     }
 
     function iconaCheckSvg(dimensione) {
@@ -3797,6 +4173,26 @@
     }
 
     function renderConsigliEsecuzioneHtml(ex) {
+      return `
+        <details class="advice-box">
+          <summary class="advice-summary">
+            <div class="advice-summary-left">
+              <span class="advice-title">Consigli di esecuzione</span>
+              ${ex.attenzione_cervicale ? `<span class="badge-chip arancione">Attenzione cervicale</span>` : ""}
+            </div>
+            <svg class="advice-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </summary>
+          <div class="advice-content">
+            ${renderBlocchiConsigliHtml(ex)}
+          </div>
+        </details>
+      `;
+    }
+
+    // Blocchi posizione / passi numerati / respirazione / errori (seduta e card ESECUZIONE)
+    function renderBlocchiConsigliHtml(ex) {
       const c = ex && ex.consigli && typeof ex.consigli === "object" ? ex.consigli : {};
       const posizione = c.posizione || "";
       const esecuzione = Array.isArray(c.esecuzione) ? c.esecuzione.filter(Boolean) : [];
@@ -3841,22 +4237,7 @@
         blocchiHtml = `<p style="margin:0;">Nessun consiglio dettagliato disponibile per questo esercizio.</p>`;
       }
 
-      return `
-        <details class="advice-box">
-          <summary class="advice-summary">
-            <div class="advice-summary-left">
-              <span class="advice-title">Consigli di esecuzione</span>
-              ${ex.attenzione_cervicale ? `<span class="badge-chip arancione">Attenzione cervicale</span>` : ""}
-            </div>
-            <svg class="advice-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polyline points="6 9 12 15 18 9"></polyline>
-            </svg>
-          </summary>
-          <div class="advice-content">
-            ${blocchiHtml}
-          </div>
-        </details>
-      `;
+      return blocchiHtml;
     }
 
     function renderCampiInserimentoHtml(bozza, voce, serieFattiArr) {
@@ -4856,7 +5237,8 @@
     }
 
     /* opz: { titolo, testo, sezioni: [{ titolo, ids, sub(id) }], titoloCatalogo,
-              attivoId, senzaAvviso: [id], onScelta: async (id) => {} } */
+              attivoId, senzaAvviso: [id], nessunAvviso, escludi: [id], onScelta: async (id) => {},
+              onAnnulla: () => {} } */
     function apriSelettoreEsercizi(opz) {
       const lista = getEserciziSelezionabili();
       const sezioni = (opz.sezioni || []).filter((s) => Array.isArray(s.ids) && s.ids.length);
@@ -4864,7 +5246,8 @@
       for (const s of sezioni) {
         for (const id of s.ids) giaInCima.add(id);
       }
-      const listaRicerca = lista.filter((ex) => !giaInCima.has(ex.id));
+      const escludi = new Set(opz.escludi || []);
+      const listaRicerca = lista.filter((ex) => !giaInCima.has(ex.id) && !escludi.has(ex.id));
       const senzaAvviso = new Set(opz.senzaAvviso || []);
       const statoSel = { testo: "", gruppo: "" };
 
@@ -4922,7 +5305,7 @@
 
       function gestisciScelta(id) {
         const ex = stato.eserciziById.get(id);
-        if (ex && ex.attenzione_cervicale && !senzaAvviso.has(id)) {
+        if (ex && ex.attenzione_cervicale && !opz.nessunAvviso && !senzaAvviso.has(id)) {
           mostraAvvisoCervicale(id);
           return;
         }
@@ -4943,7 +5326,13 @@
         `);
         renderListaRicerca();
 
-        document.getElementById("btnSelAnnulla").addEventListener("click", chiudiModale);
+        document.getElementById("btnSelAnnulla").addEventListener("click", () => {
+          if (typeof opz.onAnnulla === "function") {
+            opz.onAnnulla();
+          } else {
+            chiudiModale();
+          }
+        });
         // La ricerca aggiorna solo la lista: la tastiera di iOS resta aperta
         document.getElementById("selRicerca").addEventListener("input", (event) => {
           statoSel.testo = event.target.value;
@@ -5694,6 +6083,1093 @@
       });
     }
 
+    /* ---------------------------------------------------------------------
+       LIBRERIA ESERCIZI (#esercizi) — sezione 5.4
+       --------------------------------------------------------------------- */
+    const ATTREZZI = ["Macchinario", "Manubri", "Bilanciere", "Cavi", "Corpo libero", "Cardio"];
+    const TIPI_ESERCIZIO = [
+      { val: "peso", label: "Peso (kg × ripetizioni)" },
+      { val: "rip", label: "Solo ripetizioni" },
+      { val: "tempo", label: "Tempo (secondi)" },
+      { val: "cardio", label: "Cardio (minuti e livello)" }
+    ];
+    const FOTO_LATO_MAX = 1200;
+    const STORICO_RIGHE_INIZIALI = 15;
+
+    const ICONA_INDIETRO = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>`;
+    const ICONA_AVANTI = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>`;
+    const ICONA_X = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>`;
+
+    function isEsercizioPersonale(ex) {
+      return Boolean(ex && typeof ex.id === "string" && ex.id.startsWith("mio-"));
+    }
+
+    // Giorni della scheda attiva in cui compare ogni esercizio + alternative delle voci in scheda
+    function getInfoSchedaAttivaPerEsercizi() {
+      const giorniPerEx = new Map();
+      const alternative = new Set();
+      const scheda = getSchedaAttiva();
+      if (scheda && Array.isArray(scheda.giorni)) {
+        scheda.giorni.forEach((g, gi) => {
+          for (const v of (Array.isArray(g.voci) ? g.voci : [])) {
+            if (!giorniPerEx.has(v.esercizio)) giorniPerEx.set(v.esercizio, []);
+            const arr = giorniPerEx.get(v.esercizio);
+            if (!arr.some((x) => x.id === g.id)) arr.push({ id: g.id, idx: gi });
+            const ex = stato.eserciziById.get(v.esercizio);
+            for (const a of (ex && Array.isArray(ex.alternative) ? ex.alternative : [])) {
+              alternative.add(a);
+            }
+          }
+        });
+      }
+      return { giorniPerEx, alternative };
+    }
+
+    function renderBadgeEsercizioHtml(ex, info) {
+      const parti = [];
+      for (const g of (info.giorniPerEx.get(ex.id) || [])) {
+        const cls = g.idx === 0 ? " giorno-a" : (g.idx === 1 ? " giorno-b" : "");
+        parti.push(`<span class="day-badge${cls}" aria-label="Nel giorno ${escapeHtml(g.id)} della scheda">${escapeHtml(g.id)}</span>`);
+      }
+      if (info.alternative.has(ex.id)) parti.push(`<span class="badge-chip">Alternativa</span>`);
+      if (ex.attenzione_cervicale) parti.push(`<span class="badge-chip arancione">Attenzione cervicale</span>`);
+      if (isEsercizioPersonale(ex)) parti.push(`<span class="badge-chip">Personale</span>`);
+      if (ex.archiviato) parti.push(`<span class="badge-chip">Archiviato</span>`);
+      return parti.join("");
+    }
+
+    function ordinaPerNome(lista) {
+      return lista.slice().sort((a, b) => String(a.nome || a.id).localeCompare(String(b.nome || b.id), "it"));
+    }
+
+    function renderEsercizi() {
+      const root = document.getElementById("appRoot");
+      if (!stato.libreria) {
+        stato.libreria = { testo: "", gruppo: "", archiviati: false };
+      }
+      const lib = stato.libreria;
+      const attivi = getEserciziSelezionabili();
+      const archiviati = ordinaPerNome(stato.esercizi.filter((ex) => ex && ex.archiviato));
+      if (!archiviati.length) lib.archiviati = false;
+
+      root.innerHTML = `
+        <section class="screen">
+          <header class="topbar">
+            <h1 class="screen-title">Esercizi</h1>
+            <button type="button" class="icon-btn" id="btnNuovoEsercizio" aria-label="Nuovo esercizio personale">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+            </button>
+          </header>
+          <input type="search" class="search-input" id="libRicerca" placeholder="Cerca per nome" autocomplete="off" enterkeyhint="search" value="${escapeHtml(lib.testo)}" aria-label="Cerca esercizio per nome">
+          <div class="chip-scroll" id="libChip">${renderChipGruppiHtml(attivi, lib.gruppo, "data-lib-gruppo")}</div>
+          <div class="lib-lista" id="libLista"></div>
+          ${archiviati.length ? `<button type="button" class="link-btn" id="btnLibArchiviati">${lib.archiviati ? "Nascondi" : "Mostra"} esercizi archiviati (${archiviati.length})</button>` : ""}
+        </section>
+      `;
+
+      const info = getInfoSchedaAttivaPerEsercizi();
+      const cont = document.getElementById("libLista");
+
+      const cardHtml = (ex) => {
+        const badges = renderBadgeEsercizioHtml(ex, info);
+        return `
+          <button type="button" class="lib-card${ex.archiviato ? " archiviato" : ""}" data-apri-ex="${escapeHtml(ex.id)}">
+            <span class="lib-icon">${iconaGruppoSvg(ex.gruppo)}</span>
+            <span class="lib-info">
+              <span class="lib-name">${escapeHtml(ex.nome)}</span>
+              <span class="lib-sub">${escapeHtml(ex.attrezzo || ex.gruppo || "")}</span>
+              ${badges ? `<span class="lib-badges">${badges}</span>` : ""}
+            </span>
+            <span class="lib-chevron">${ICONA_AVANTI}</span>
+          </button>
+        `;
+      };
+
+      const renderLista = () => {
+        const base = lib.archiviati ? attivi.concat(archiviati) : attivi;
+        const filtrati = filtraEserciziPerRicerca(base, lib.testo, lib.gruppo);
+        cont.innerHTML = filtrati.length
+          ? filtrati.map(cardHtml).join("")
+          : `<div class="card"><p class="card-text">Nessun esercizio trovato.</p></div>`;
+      };
+      renderLista();
+
+      document.getElementById("btnNuovoEsercizio").addEventListener("click", () => apriModuloEsercizio(null));
+      // La ricerca aggiorna solo la lista: la tastiera di iOS resta aperta
+      document.getElementById("libRicerca").addEventListener("input", (event) => {
+        lib.testo = event.target.value;
+        renderLista();
+      });
+      document.getElementById("libChip").addEventListener("click", (event) => {
+        const chip = event.target.closest("[data-lib-gruppo]");
+        if (!chip) return;
+        lib.gruppo = chip.dataset.libGruppo;
+        document.querySelectorAll("#libChip [data-lib-gruppo]").forEach((el) => {
+          el.classList.toggle("attivo", el === chip);
+        });
+        renderLista();
+      });
+      cont.addEventListener("click", (event) => {
+        const card = event.target.closest("[data-apri-ex]");
+        if (!card) return;
+        window.location.hash = "#esercizio/" + encodeURIComponent(card.dataset.apriEx);
+      });
+      const btnArch = document.getElementById("btnLibArchiviati");
+      if (btnArch) {
+        btnArch.addEventListener("click", () => {
+          lib.archiviati = !lib.archiviati;
+          renderEsercizi();
+        });
+      }
+    }
+
+    /* ---------------------------------------------------------------------
+       NUOVO / MODIFICA ESERCIZIO PERSONALE (modale)
+       --------------------------------------------------------------------- */
+    function creaSlug(testo) {
+      const slug = normalizzaTestoRicerca(testo)
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-+|-+$/g, "")
+        .slice(0, 40)
+        .replace(/-+$/g, "");
+      return slug || "esercizio";
+    }
+
+    function isUrlWebValido(testo) {
+      try {
+        const u = new URL(String(testo || "").trim());
+        return u.protocol === "https:" || u.protocol === "http:";
+      } catch (err) {
+        return false;
+      }
+    }
+
+    function apriModuloEsercizio(exEsistente) {
+      const c = exEsistente && exEsistente.consigli && typeof exEsistente.consigli === "object" ? exEsistente.consigli : {};
+      const gruppoFiltro = stato.libreria && stato.libreria.gruppo;
+      const bozza = {
+        nome: exEsistente ? exEsistente.nome : "",
+        gruppo: exEsistente ? exEsistente.gruppo : (GRUPPI_MUSCOLARI.includes(gruppoFiltro) ? gruppoFiltro : "Petto"),
+        attrezzo: exEsistente ? exEsistente.attrezzo : "Macchinario",
+        tipo: exEsistente ? getTipoEsercizio(exEsistente) : "peso",
+        posizione: c.posizione || "",
+        esecuzione: Array.isArray(c.esecuzione) ? c.esecuzione.join("\n") : "",
+        respirazione: c.respirazione || "",
+        errori: Array.isArray(c.errori) ? c.errori.join("\n") : "",
+        video: exEsistente && exEsistente.video ? exEsistente.video : "",
+        alternative: exEsistente && Array.isArray(exEsistente.alternative) ? exEsistente.alternative.slice() : []
+      };
+      renderModuloEsercizio(bozza, exEsistente || null);
+    }
+
+    function renderModuloEsercizio(bozza, exEsistente) {
+      const opzioniHtml = (lista, valore) => lista.map((o) => {
+        const v = typeof o === "string" ? o : o.val;
+        const l = typeof o === "string" ? o : o.label;
+        return `<option value="${escapeHtml(v)}"${v === valore ? " selected" : ""}>${escapeHtml(l)}</option>`;
+      }).join("");
+      const gruppi = GRUPPI_MUSCOLARI.includes(bozza.gruppo) || !bozza.gruppo ? GRUPPI_MUSCOLARI : GRUPPI_MUSCOLARI.concat([bozza.gruppo]);
+      const attrezzi = ATTREZZI.includes(bozza.attrezzo) || !bozza.attrezzo ? ATTREZZI : ATTREZZI.concat([bozza.attrezzo]);
+      const haConsigli = Boolean(bozza.posizione || bozza.esecuzione || bozza.respirazione || bozza.errori);
+
+      const altHtml = bozza.alternative.length
+        ? bozza.alternative.map((id) => {
+          const ex = stato.eserciziById.get(id);
+          return `
+            <div class="alt-scelta-row">
+              <span class="alt-scelta-nome">${escapeHtml(ex ? ex.nome : id)}</span>
+              <button type="button" class="elenco-remove-btn" data-togli-alt="${escapeHtml(id)}" aria-label="Togli ${escapeHtml(ex ? ex.nome : id)} dalle alternative">Togli</button>
+            </div>
+          `;
+        }).join("")
+        : `<p class="card-text">Nessuna alternativa scelta.</p>`;
+
+      apriModale(exEsistente ? "Modifica esercizio" : "Nuovo esercizio", `
+        <label class="form-field">
+          <span class="field-label">Nome (obbligatorio)</span>
+          <input type="text" class="search-input" id="frmNome" maxlength="60" autocomplete="off" value="${escapeHtml(bozza.nome)}" placeholder="Es. Hip thrust al multipower">
+        </label>
+        <div class="two-col-fields">
+          <label class="form-field">
+            <span class="field-label">Gruppo</span>
+            <select class="form-select" id="frmGruppo">${opzioniHtml(gruppi, bozza.gruppo)}</select>
+          </label>
+          <label class="form-field">
+            <span class="field-label">Attrezzo</span>
+            <select class="form-select" id="frmAttrezzo">${opzioniHtml(attrezzi, bozza.attrezzo)}</select>
+          </label>
+        </div>
+        <label class="form-field">
+          <span class="field-label">Tipo</span>
+          <select class="form-select" id="frmTipo">${opzioniHtml(TIPI_ESERCIZIO, bozza.tipo)}</select>
+        </label>
+        <details class="advice-box"${haConsigli ? " open" : ""}>
+          <summary class="advice-summary">
+            <span class="advice-title">Consigli (facoltativi)</span>
+            <svg class="advice-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </summary>
+          <div class="advice-content">
+            <label class="form-field">
+              <span class="field-label">Posizione</span>
+              <textarea class="note-textarea form-textarea" id="frmPosizione">${escapeHtml(bozza.posizione)}</textarea>
+            </label>
+            <label class="form-field">
+              <span class="field-label">Esecuzione (un passo per riga)</span>
+              <textarea class="note-textarea form-textarea" id="frmEsecuzione">${escapeHtml(bozza.esecuzione)}</textarea>
+            </label>
+            <label class="form-field">
+              <span class="field-label">Respirazione</span>
+              <textarea class="note-textarea form-textarea" id="frmRespirazione">${escapeHtml(bozza.respirazione)}</textarea>
+            </label>
+            <label class="form-field">
+              <span class="field-label">Errori comuni (uno per riga)</span>
+              <textarea class="note-textarea form-textarea" id="frmErrori">${escapeHtml(bozza.errori)}</textarea>
+            </label>
+          </div>
+        </details>
+        <label class="form-field">
+          <span class="field-label">Link video YouTube (facoltativo)</span>
+          <input type="url" inputmode="url" class="search-input" id="frmVideo" autocomplete="off" placeholder="https://www.youtube.com/..." value="${escapeHtml(bozza.video)}">
+        </label>
+        <div class="form-field">
+          <span class="field-label">Alternative (facoltative)</span>
+          ${altHtml}
+          <button type="button" class="btn btn-secondary" id="frmScegliAlt">+ Scegli un'alternativa</button>
+        </div>
+        <p class="modal-warning" id="frmErrore" hidden></p>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" id="frmAnnulla">Annulla</button>
+          <button type="button" class="btn btn-primary" id="frmSalva">Salva</button>
+        </div>
+      `);
+
+      const leggiModulo = () => {
+        bozza.nome = document.getElementById("frmNome").value;
+        bozza.gruppo = document.getElementById("frmGruppo").value;
+        bozza.attrezzo = document.getElementById("frmAttrezzo").value;
+        bozza.tipo = document.getElementById("frmTipo").value;
+        bozza.posizione = document.getElementById("frmPosizione").value;
+        bozza.esecuzione = document.getElementById("frmEsecuzione").value;
+        bozza.respirazione = document.getElementById("frmRespirazione").value;
+        bozza.errori = document.getElementById("frmErrori").value;
+        bozza.video = document.getElementById("frmVideo").value;
+      };
+
+      const mostraErrore = (testo) => {
+        const el = document.getElementById("frmErrore");
+        el.textContent = testo;
+        el.hidden = false;
+        el.scrollIntoView({ block: "nearest" });
+      };
+
+      document.getElementById("frmAnnulla").addEventListener("click", chiudiModale);
+
+      document.getElementById("frmScegliAlt").addEventListener("click", () => {
+        leggiModulo();
+        apriSelettoreEsercizi({
+          titolo: "Scegli un'alternativa",
+          testo: "Esercizio da proporre al posto di questo quando la macchina è occupata.",
+          titoloCatalogo: "Catalogo ed esercizi personali",
+          escludi: [exEsistente ? exEsistente.id : ""].concat(bozza.alternative),
+          nessunAvviso: true,
+          onScelta: async (id) => {
+            if (!bozza.alternative.includes(id)) bozza.alternative.push(id);
+            renderModuloEsercizio(bozza, exEsistente);
+          },
+          onAnnulla: () => renderModuloEsercizio(bozza, exEsistente)
+        });
+      });
+
+      document.querySelectorAll("[data-togli-alt]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          leggiModulo();
+          bozza.alternative = bozza.alternative.filter((id) => id !== btn.dataset.togliAlt);
+          renderModuloEsercizio(bozza, exEsistente);
+        });
+      });
+
+      document.getElementById("frmSalva").addEventListener("click", async () => {
+        leggiModulo();
+        if (!bozza.nome.trim()) {
+          mostraErrore("Scrivi il nome dell'esercizio.");
+          return;
+        }
+        if (bozza.video.trim() && !isUrlWebValido(bozza.video)) {
+          mostraErrore("Il link video deve iniziare con https://");
+          return;
+        }
+        try {
+          const ex = await salvaEsercizioPersonale(bozza, exEsistente);
+          chiudiModale();
+          if (exEsistente) {
+            rinfrescaDettaglioEsercizio();
+            mostraToast("Esercizio aggiornato");
+          } else {
+            // Mostra subito il nuovo esercizio: filtro sul suo gruppo, ricerca vuota
+            stato.libreria = Object.assign({}, stato.libreria || {}, { testo: "", gruppo: ex.gruppo || "" });
+            if (stato.route === "esercizi") {
+              renderEsercizi();
+            } else {
+              window.location.hash = "#esercizi";
+            }
+            mostraToast("Creato: " + ex.nome);
+          }
+        } catch (err) {
+          mostraErrore("Salvataggio non riuscito: " + (err && err.message ? err.message : "riprova"));
+        }
+      });
+    }
+
+    async function salvaEsercizioPersonale(bozza, exEsistente) {
+      const righe = (testo) => String(testo || "").split("\n").map((r) => r.trim()).filter(Boolean);
+      const id = exEsistente ? exEsistente.id : "mio-" + creaSlug(bozza.nome) + "-" + Date.now().toString(36);
+      const consigliPrecedenti = exEsistente && exEsistente.consigli && typeof exEsistente.consigli === "object" ? exEsistente.consigli : {};
+      const ex = Object.assign({
+        muscoli_secondari: [],
+        assistito: false,
+        attenzione_cervicale: false,
+        immagini: []
+      }, exEsistente || {}, {
+        id: id,
+        nome: bozza.nome.trim(),
+        gruppo: bozza.gruppo,
+        attrezzo: bozza.attrezzo,
+        tipo: bozza.tipo,
+        consigli: Object.assign({}, consigliPrecedenti, {
+          posizione: bozza.posizione.trim(),
+          esecuzione: righe(bozza.esecuzione),
+          respirazione: bozza.respirazione.trim(),
+          errori: righe(bozza.errori)
+        }),
+        video: bozza.video.trim(),
+        alternative: bozza.alternative.filter((a) => a !== id)
+      });
+
+      await dbPut("esercizi_personali", ex);
+      const idx = stato.eserciziPersonali.findIndex((e) => e.id === id);
+      if (idx >= 0) {
+        stato.eserciziPersonali[idx] = ex;
+      } else {
+        stato.eserciziPersonali.push(ex);
+      }
+      stato.conteggi.esercizi_personali = stato.eserciziPersonali.length;
+      ricostruisciCatalogoUnificato();
+      return ex;
+    }
+
+    // Archivia / ripristina (DESIGN 5.5): l'esercizio resta nello storico e nelle schede
+    async function impostaArchiviato(ex, archiviato) {
+      const agg = Object.assign({}, ex);
+      if (archiviato) {
+        agg.archiviato = true;
+      } else {
+        delete agg.archiviato;
+      }
+      await dbPut("esercizi_personali", agg);
+      const idx = stato.eserciziPersonali.findIndex((e) => e.id === ex.id);
+      if (idx >= 0) {
+        stato.eserciziPersonali[idx] = agg;
+      } else {
+        stato.eserciziPersonali.push(agg);
+      }
+      ricostruisciCatalogoUnificato();
+    }
+
+    function apriModaleArchivia(ex) {
+      const inScheda = getInfoSchedaAttivaPerEsercizi().giorniPerEx.has(ex.id);
+      apriModale("Archiviare l'esercizio?", `
+        <p class="card-text">${escapeHtml(ex.nome)} non comparirà più nella libreria e nei selettori. Lo storico resta e puoi ripristinarlo quando vuoi.</p>
+        ${inScheda ? `<p class="modal-warning">È nella scheda attiva: resta nella scheda finché non lo togli.</p>` : ""}
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" id="btnAnnullaArchivia">Annulla</button>
+          <button type="button" class="btn btn-primary" id="btnConfermaArchivia">Archivia</button>
+        </div>
+      `);
+      document.getElementById("btnAnnullaArchivia").addEventListener("click", chiudiModale);
+      document.getElementById("btnConfermaArchivia").addEventListener("click", async () => {
+        await impostaArchiviato(ex, true);
+        chiudiModale();
+        rinfrescaDettaglioEsercizio();
+        mostraToast("Esercizio archiviato");
+      });
+    }
+
+    /* ---------------------------------------------------------------------
+       DETTAGLIO ESERCIZIO (#esercizio/<id>) — sezione 5.5
+       --------------------------------------------------------------------- */
+    function getVideoEsercizio(ex) {
+      const url = (stato.videoPersonali && stato.videoPersonali[ex.id]) || ex.video || "";
+      return isUrlWebValido(url) ? url.trim() : "";
+    }
+
+    function tornaIndietroDa(fallbackHash) {
+      if (window.history.length > 1) {
+        window.history.back();
+      } else {
+        window.location.hash = fallbackHash;
+      }
+    }
+
+    // Ridisegna il dettaglio mantenendo la posizione di scorrimento
+    function rinfrescaDettaglioEsercizio() {
+      if (stato.route !== "esercizio") return;
+      const y = window.scrollY;
+      renderDettaglioEsercizio(stato.routeParam);
+      window.scrollTo(0, y);
+    }
+
+    function renderDettaglioEsercizio(id) {
+      const root = document.getElementById("appRoot");
+      const ex = id ? stato.eserciziById.get(id) : null;
+
+      const topbarHtml = (meta) => `
+        <header class="topbar">
+          <div class="topbar-left">
+            <button type="button" class="icon-btn" id="btnIndietroDettaglio" aria-label="Torna indietro">${ICONA_INDIETRO}</button>
+            <span class="detail-meta">${escapeHtml(meta)}</span>
+          </div>
+        </header>
+      `;
+
+      if (!ex) {
+        root.innerHTML = `
+          <section class="screen">
+            ${topbarHtml("")}
+            <article class="coming-card">
+              <h2 class="coming-title">Esercizio non trovato</h2>
+              <p class="coming-text">Questo esercizio non è nel catalogo né tra i tuoi esercizi.</p>
+            </article>
+          </section>
+        `;
+        document.getElementById("btnIndietroDettaglio").addEventListener("click", () => tornaIndietroDa("#esercizi"));
+        return;
+      }
+
+      const info = getInfoSchedaAttivaPerEsercizi();
+      const badges = renderBadgeEsercizioHtml(ex, info);
+      const altSicura = ex.attenzione_cervicale ? getAlternativaSicura(ex) : null;
+      const foto = getFotoEsercizio(ex.id);
+      const videoUrl = getVideoEsercizio(ex);
+      const haVideoPersonale = Boolean(stato.videoPersonali && stato.videoPersonali[ex.id]);
+      const regolazione = stato.regolazioni[ex.id] || "";
+      const alternative = (Array.isArray(ex.alternative) ? ex.alternative : []).filter((a) => stato.eserciziById.has(a));
+      const personale = isEsercizioPersonale(ex);
+
+      root.innerHTML = `
+        <section class="screen">
+          ${topbarHtml([ex.gruppo, ex.attrezzo].filter(Boolean).join(" · "))}
+          <h1 class="detail-title">${escapeHtml(ex.nome)}</h1>
+          ${badges ? `<div class="ex-badges">${badges}</div>` : ""}
+
+          ${ex.attenzione_cervicale ? `
+            <article class="card-soft">
+              <span class="badge-chip arancione badge-inizio">Attenzione cervicale</span>
+              <p class="card-text">Esercizio impegnativo per collo e cervicale: tieni il collo in posizione neutra${altSicura ? " oppure scegli l'alternativa consigliata." : "."}</p>
+              ${altSicura ? `<button type="button" class="btn btn-primary" data-apri-ex="${escapeHtml(altSicura.id)}">${escapeHtml(altSicura.nome)}</button>` : ""}
+            </article>
+          ` : ""}
+
+          <div class="ex-media-box" id="detMediaBox">
+            <img id="detMediaImg" src="${escapeHtml(ASSET_BASE + "img/" + encodeURIComponent(ex.id) + ".jpg")}" alt="${escapeHtml(ex.nome)}: posizione iniziale e finale">
+          </div>
+
+          <article class="card">
+            <div class="card-head-row">
+              <h2 class="card-title">Le tue foto</h2>
+              <span class="card-count">${foto.length}</span>
+            </div>
+            ${foto.length ? `
+              <div class="foto-grid">
+                ${foto.map((f) => `
+                  <button type="button" class="foto-thumb" data-apri-foto="${escapeHtml(f.id)}" aria-label="Apri foto del ${escapeHtml(formatDataItaliana(f.data))}">
+                    <img src="${escapeHtml(getUrlFoto(f))}" alt="">
+                  </button>
+                `).join("")}
+              </div>
+            ` : `<p class="card-text">Nessuna foto. La foto più recente compare anche durante l'allenamento.</p>`}
+            <button type="button" class="btn btn-secondary" id="btnAggiungiFoto">Aggiungi foto</button>
+            <input type="file" accept="image/*" id="inpFotoEsercizio" class="sr-only" tabindex="-1">
+          </article>
+
+          <div class="modal-stack">
+            ${videoUrl
+              ? `<a class="btn btn-primary" href="${escapeHtml(videoUrl)}" target="_blank" rel="noopener">Guarda il video</a>`
+              : `<button type="button" class="btn btn-primary" disabled>Nessun video</button>`}
+            <button type="button" class="btn btn-secondary" id="btnCambiaVideo">${haVideoPersonale ? "Cambia video (link personale)" : "Cambia video"}</button>
+          </div>
+
+          <article class="card">
+            <h2 class="card-title">Esecuzione</h2>
+            <div class="detail-advice">${renderBlocchiConsigliHtml(ex)}</div>
+          </article>
+
+          <article class="card">
+            <h2 class="card-title">Regolazione macchina</h2>
+            <textarea class="note-textarea form-textarea" id="inpRegolazione" maxlength="200" placeholder="Es. sedile al foro 3, schienale al secondo scatto">${escapeHtml(regolazione)}</textarea>
+            <button type="button" class="btn btn-secondary" id="btnSalvaRegolazione">Salva regolazione</button>
+          </article>
+
+          <article class="card">
+            <h2 class="card-title">Alternative</h2>
+            ${alternative.length ? `
+              <div class="sel-lista">
+                ${alternative.map((a) => {
+                  const ae = stato.eserciziById.get(a);
+                  return `
+                    <button type="button" class="alt-option-btn" data-apri-ex="${escapeHtml(a)}">
+                      <span class="alt-option-name">${escapeHtml(ae.nome)}</span>
+                      <span class="alt-option-sub">${escapeHtml([ae.gruppo, ae.attrezzo].filter(Boolean).join(" · "))}</span>
+                    </button>
+                  `;
+                }).join("")}
+              </div>
+            ` : `<p class="card-text">Nessuna alternativa indicata.</p>`}
+          </article>
+
+          <div id="storicoContainer">${renderStoricoHtml(ex)}</div>
+
+          ${personale ? `
+            <div class="modal-actions">
+              <button type="button" class="btn btn-secondary" id="btnModificaEx">Modifica</button>
+              <button type="button" class="btn btn-ghost" id="btnArchiviaEx">${ex.archiviato ? "Ripristina" : "Archivia"}</button>
+            </div>
+          ` : ""}
+        </section>
+      `;
+
+      document.getElementById("btnIndietroDettaglio").addEventListener("click", () => tornaIndietroDa(stato.sedutaAttiva ? "#seduta" : "#esercizi"));
+
+      root.querySelectorAll("[data-apri-ex]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          window.location.hash = "#esercizio/" + encodeURIComponent(btn.dataset.apriEx);
+        });
+      });
+
+      const img = document.getElementById("detMediaImg");
+      img.addEventListener("error", () => {
+        const box = document.getElementById("detMediaBox");
+        if (box) {
+          box.innerHTML = `
+            <div class="ex-media-placeholder">
+              ${iconaGruppoSvg(ex.gruppo)}
+              <span>${escapeHtml(ex.gruppo || "Esercizio")}</span>
+            </div>
+          `;
+        }
+      });
+
+      const inpFoto = document.getElementById("inpFotoEsercizio");
+      document.getElementById("btnAggiungiFoto").addEventListener("click", () => {
+        inpFoto.value = "";
+        inpFoto.click();
+      });
+      inpFoto.addEventListener("change", () => {
+        const file = inpFoto.files && inpFoto.files[0];
+        if (file) aggiungiFotoEsercizio(ex.id, file);
+      });
+
+      root.querySelectorAll("[data-apri-foto]").forEach((btn) => {
+        btn.addEventListener("click", () => apriModaleFoto(btn.dataset.apriFoto));
+      });
+
+      document.getElementById("btnCambiaVideo").addEventListener("click", () => apriModaleVideo(ex));
+
+      document.getElementById("btnSalvaRegolazione").addEventListener("click", async () => {
+        const testo = document.getElementById("inpRegolazione").value.trim();
+        if (testo) {
+          stato.regolazioni[ex.id] = testo;
+        } else {
+          delete stato.regolazioni[ex.id];
+        }
+        await dbSetMeta("regolazioni", stato.regolazioni);
+        mostraToast(testo ? "Regolazione salvata" : "Regolazione eliminata");
+      });
+
+      const btnMod = document.getElementById("btnModificaEx");
+      if (btnMod) {
+        btnMod.addEventListener("click", () => apriModuloEsercizio(ex));
+      }
+      const btnArch = document.getElementById("btnArchiviaEx");
+      if (btnArch) {
+        btnArch.addEventListener("click", async () => {
+          if (ex.archiviato) {
+            await impostaArchiviato(ex, false);
+            rinfrescaDettaglioEsercizio();
+            mostraToast("Esercizio ripristinato");
+          } else {
+            apriModaleArchivia(ex);
+          }
+        });
+      }
+
+      collegaEventiStorico(ex);
+    }
+
+    /* Foto utente: lato lungo massimo 1200 px, JPEG qualità 0,8, salvata come Blob */
+    async function ridimensionaFotoInJpeg(file) {
+      const url = URL.createObjectURL(file);
+      try {
+        const img = new Image();
+        img.src = url;
+        await img.decode();
+        const lato = Math.max(img.naturalWidth, img.naturalHeight) || 1;
+        const scala = Math.min(1, FOTO_LATO_MAX / lato);
+        const w = Math.max(1, Math.round(img.naturalWidth * scala));
+        const h = Math.max(1, Math.round(img.naturalHeight * scala));
+        const canvas = document.createElement("canvas");
+        canvas.width = w;
+        canvas.height = h;
+        canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+        const blob = await new Promise((resolve, reject) => {
+          canvas.toBlob((b) => (b ? resolve(b) : reject(new Error("conversione non riuscita"))), "image/jpeg", 0.8);
+        });
+        canvas.width = 0;
+        canvas.height = 0;
+        return blob;
+      } finally {
+        URL.revokeObjectURL(url);
+      }
+    }
+
+    async function aggiungiFotoEsercizio(esercizioId, file) {
+      mostraToast("Elaborazione foto...");
+      try {
+        const blob = await ridimensionaFotoInJpeg(file);
+        const record = { id: "f-" + Date.now(), esercizio: esercizioId, data: dataOggiIso(), blob: blob };
+        await dbPut("foto", record);
+        stato.foto.push(record);
+        stato.conteggi.foto = stato.foto.length;
+        rinfrescaDettaglioEsercizio();
+        mostraToast("Foto aggiunta");
+      } catch (err) {
+        mostraToast("Foto non salvata: " + (err && err.message ? err.message : "formato non supportato"));
+      }
+    }
+
+    function apriModaleFoto(fotoId) {
+      const foto = stato.foto.find((f) => f && f.id === fotoId);
+      if (!foto) return;
+      apriModale("Foto del " + formatDataItaliana(foto.data), `
+        <img class="foto-grande" src="${escapeHtml(getUrlFoto(foto))}" alt="Foto dell'esercizio">
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" id="btnChiudiFoto">Chiudi</button>
+          <button type="button" class="btn btn-secondary" id="btnEliminaFoto">Elimina</button>
+        </div>
+      `);
+      document.getElementById("btnChiudiFoto").addEventListener("click", chiudiModale);
+      document.getElementById("btnEliminaFoto").addEventListener("click", () => {
+        apriModale("Eliminare la foto?", `
+          <p class="card-text">La foto verrà eliminata da questo dispositivo.</p>
+          <div class="modal-actions">
+            <button type="button" class="btn btn-ghost" id="btnAnnullaEliminaFoto">Annulla</button>
+            <button type="button" class="btn btn-primary" id="btnConfermaEliminaFoto">Elimina</button>
+          </div>
+        `);
+        document.getElementById("btnAnnullaEliminaFoto").addEventListener("click", () => apriModaleFoto(fotoId));
+        document.getElementById("btnConfermaEliminaFoto").addEventListener("click", async () => {
+          await dbDelete("foto", fotoId);
+          stato.foto = stato.foto.filter((f) => f.id !== fotoId);
+          stato.conteggi.foto = stato.foto.length;
+          revocaUrlFoto(fotoId);
+          chiudiModale();
+          rinfrescaDettaglioEsercizio();
+          mostraToast("Foto eliminata");
+        });
+      });
+    }
+
+    function apriModaleVideo(ex) {
+      const personale = (stato.videoPersonali && stato.videoPersonali[ex.id]) || "";
+      apriModale("Cambia video", `
+        <p class="card-text">Incolla il link di un video preciso (YouTube o altro sito). Vale solo su questo dispositivo e vince sul video del catalogo.</p>
+        <input type="url" inputmode="url" class="search-input" id="inpVideoPersonale" autocomplete="off" placeholder="https://youtu.be/..." value="${escapeHtml(personale)}">
+        <p class="modal-warning" id="videoErrore" hidden></p>
+        <div class="modal-stack">
+          <button type="button" class="btn btn-primary" id="btnSalvaVideo">Salva link</button>
+          ${personale ? `<button type="button" class="btn btn-secondary" id="btnRimuoviVideo">Usa il video del catalogo</button>` : ""}
+          <button type="button" class="btn btn-ghost" id="btnAnnullaVideo">Annulla</button>
+        </div>
+      `);
+      const salvaVideo = async (valore) => {
+        if (!stato.videoPersonali || typeof stato.videoPersonali !== "object") stato.videoPersonali = {};
+        if (valore) {
+          stato.videoPersonali[ex.id] = valore;
+        } else {
+          delete stato.videoPersonali[ex.id];
+        }
+        await dbSetMeta("video_personali", stato.videoPersonali);
+        chiudiModale();
+        rinfrescaDettaglioEsercizio();
+        mostraToast(valore ? "Video personale salvato" : "Torna il video del catalogo");
+      };
+      document.getElementById("btnAnnullaVideo").addEventListener("click", chiudiModale);
+      document.getElementById("btnSalvaVideo").addEventListener("click", () => {
+        const valore = document.getElementById("inpVideoPersonale").value.trim();
+        if (valore && !isUrlWebValido(valore)) {
+          const err = document.getElementById("videoErrore");
+          err.textContent = "Il link deve iniziare con https://";
+          err.hidden = false;
+          return;
+        }
+        salvaVideo(valore);
+      });
+      const btnRim = document.getElementById("btnRimuoviVideo");
+      if (btnRim) {
+        btnRim.addEventListener("click", () => salvaVideo(""));
+      }
+    }
+
+    /* ---------------------------------------------------------------------
+       STORICO ESERCIZIO: record (calcolati, mai salvati), grafico 8 sedute,
+       modifica e cancellazione delle registrazioni
+       --------------------------------------------------------------------- */
+    function getRegistrazioniEsercizio(esercizioId) {
+      return stato.registrazioni
+        .filter((r) => r && r.esercizio === esercizioId && Array.isArray(r.serie))
+        .sort((a, b) => {
+          const cmp = String(b.data || "").localeCompare(String(a.data || ""));
+          if (cmp !== 0) return cmp;
+          return String(b.id || "").localeCompare(String(a.id || ""));
+        });
+    }
+
+    function campoValoreTipo(tipo) {
+      if (tipo === "tempo") return "sec";
+      if (tipo === "cardio") return "min";
+      return "rip";
+    }
+
+    // Valore della registrazione per grafico e record (assistito: kg più basso)
+    function valoreRegistrazione(reg, ex) {
+      const tipo = getTipoEsercizio(ex);
+      if (tipo === "peso") return calcolaCaricoMaxRegistrazione(reg, Boolean(ex.assistito));
+      const campo = campoValoreTipo(tipo);
+      const valori = reg.serie.map((s) => Number(s[campo])).filter((v) => Number.isFinite(v) && v > 0);
+      return valori.length ? Math.max(...valori) : null;
+    }
+
+    function formatSerieRegistrazione(reg, ex) {
+      const tipo = getTipoEsercizio(ex);
+      const serie = reg.serie;
+      if (!serie.length) return "-";
+      if (tipo === "peso") {
+        const primoKg = Number(serie[0].kg);
+        const stessoKg = serie.every((s) => Number(s.kg) === primoKg);
+        if (stessoKg) {
+          return formatNumero(primoKg) + " kg × " + serie.map((s) => s.rip).join(", ");
+        }
+        return serie.map((s) => formatNumero(s.kg) + " kg × " + s.rip).join(" · ");
+      }
+      if (tipo === "tempo") return serie.map((s) => s.sec + " s").join(" · ");
+      if (tipo === "cardio") {
+        return serie.map((s) => s.min + " min" + (s.livello ? " · liv. " + s.livello : "")).join(" / ");
+      }
+      return serie.map((s) => s.rip).join(" · ") + " rip";
+    }
+
+    function calcolaRecordEsercizio(regs, ex) {
+      const tipo = getTipoEsercizio(ex);
+      const assistito = Boolean(ex.assistito);
+      let best = null;
+      for (const r of regs) {
+        const val = valoreRegistrazione(r, ex);
+        if (val === null) continue;
+        const migliore = best === null || (tipo === "peso" && assistito ? val < best.val : val > best.val);
+        if (migliore) best = { val, data: r.data };
+      }
+      if (tipo !== "peso") return { principale: best, serie: null };
+
+      let serieTop = null;
+      for (const r of regs) {
+        for (const s of r.serie) {
+          const kg = Number(s.kg);
+          const rip = Number(s.rip);
+          if (!Number.isFinite(kg) || kg <= 0 || !Number.isFinite(rip) || rip <= 0) continue;
+          let migliore = false;
+          if (!serieTop) {
+            migliore = true;
+          } else if (assistito) {
+            migliore = kg < serieTop.kg || (kg === serieTop.kg && rip > serieTop.rip);
+          } else {
+            migliore = kg * rip > serieTop.kg * serieTop.rip;
+          }
+          if (migliore) serieTop = { kg, rip, data: r.data };
+        }
+      }
+      return { principale: best, serie: serieTop };
+    }
+
+    function renderStoricoHtml(ex) {
+      const regs = getRegistrazioniEsercizio(ex.id);
+      if (!regs.length) {
+        return `
+          <article class="card">
+            <h2 class="card-title">Storico</h2>
+            <p class="card-text">Ancora nessuna registrazione per questo esercizio.</p>
+          </article>
+        `;
+      }
+
+      const tipo = getTipoEsercizio(ex);
+      const assistito = tipo === "peso" && Boolean(ex.assistito);
+      const rec = calcolaRecordEsercizio(regs, ex);
+      const unita = { peso: "kg", tempo: "s", cardio: "min", rip: "rip" }[tipo] || "";
+      const etichettaPrincipale = {
+        peso: assistito ? "Carico minimo (meno aiuto)" : "Carico massimo",
+        tempo: "Tempo migliore",
+        cardio: "Durata migliore",
+        rip: "Più ripetizioni"
+      }[tipo];
+
+      const boxRecord = (valore, etichetta, data) => `
+        <div class="stat-box stat-box-left">
+          <span class="stat-num">${escapeHtml(valore)}</span>
+          <span class="stat-label">${escapeHtml(etichetta)}${data ? " · " + escapeHtml(formatDataBreve(data)) : ""}</span>
+        </div>
+      `;
+      let recordHtml = "";
+      if (rec.principale) {
+        recordHtml += boxRecord(formatNumero(rec.principale.val) + " " + unita, etichettaPrincipale, rec.principale.data);
+      }
+      if (rec.serie) {
+        recordHtml += boxRecord(formatNumero(rec.serie.kg) + " × " + rec.serie.rip, "Serie migliore (kg × rip)", rec.serie.data);
+      }
+
+      const punti = regs.slice(0, 8).reverse().map((r) => ({ data: r.data, val: valoreRegistrazione(r, ex) }));
+      const valori = punti.map((p) => p.val).filter((v) => v !== null);
+      const massimo = valori.length ? Math.max(...valori) : 0;
+      const graficoHtml = `
+        <div class="storico-chart" role="img" aria-label="Grafico delle ultime ${punti.length} registrazioni">
+          ${punti.map((p) => {
+            const altezza = p.val !== null && massimo > 0 ? Math.max(6, Math.round((p.val / massimo) * 100)) : 0;
+            return `
+              <div class="chart-col">
+                <span class="chart-val">${p.val !== null ? escapeHtml(formatNumero(p.val)) : "-"}</span>
+                <div class="chart-bar-wrap"><div class="chart-bar" style="height:${altezza}%"></div></div>
+                <span class="chart-date">${escapeHtml(formatDataBreve(p.data))}</span>
+              </div>
+            `;
+          }).join("")}
+        </div>
+        <p class="chart-note">${escapeHtml({
+          peso: assistito ? "Carico più basso per seduta (kg) · meno kg = meglio" : "Carico massimo per seduta (kg)",
+          tempo: "Secondi migliori per seduta",
+          cardio: "Minuti per seduta",
+          rip: "Ripetizioni migliori per seduta"
+        }[tipo])}</p>
+      `;
+
+      const mostraTutte = stato.storicoTutteId === ex.id;
+      const visibili = mostraTutte ? regs : regs.slice(0, STORICO_RIGHE_INIZIALI);
+      const righeHtml = visibili.map((r) => `
+        <div class="reg-row">
+          <div class="reg-info">
+            <span class="reg-date">${escapeHtml(formatDataItaliana(r.data))}</span>
+            <span class="reg-serie">${escapeHtml(formatSerieRegistrazione(r, ex))}</span>
+          </div>
+          <div class="reg-actions">
+            <button type="button" class="mini-pill-btn" data-mod-reg="${escapeHtml(r.id)}">Modifica</button>
+            <button type="button" class="mini-pill-btn" data-canc-reg="${escapeHtml(r.id)}">Cancella</button>
+          </div>
+        </div>
+      `).join("");
+
+      return `
+        <article class="card">
+          <div class="card-head-row">
+            <h2 class="card-title">Storico</h2>
+            <span class="card-count">${regs.length}</span>
+          </div>
+          ${recordHtml ? `<div class="stats-grid-2">${recordHtml}</div>` : ""}
+          ${graficoHtml}
+          <div class="reg-lista">${righeHtml}</div>
+          ${regs.length > STORICO_RIGHE_INIZIALI ? `<button type="button" class="link-btn link-btn-accent" id="btnStoricoTutte">${mostraTutte ? "Mostra meno" : "Mostra tutte (" + regs.length + ")"}</button>` : ""}
+        </article>
+      `;
+    }
+
+    function collegaEventiStorico(ex) {
+      document.querySelectorAll("[data-mod-reg]").forEach((btn) => {
+        btn.addEventListener("click", () => apriModaleModificaRegistrazione(btn.dataset.modReg));
+      });
+      document.querySelectorAll("[data-canc-reg]").forEach((btn) => {
+        btn.addEventListener("click", () => apriModaleCancellaRegistrazione(btn.dataset.cancReg));
+      });
+      const btnTutte = document.getElementById("btnStoricoTutte");
+      if (btnTutte) {
+        btnTutte.addEventListener("click", () => {
+          stato.storicoTutteId = stato.storicoTutteId === ex.id ? null : ex.id;
+          rinfrescaDettaglioEsercizio();
+        });
+      }
+    }
+
+    function getCampiRegistrazione(tipo) {
+      if (tipo === "tempo") return [{ campo: "sec", unita: "sec", modo: "numeric" }];
+      if (tipo === "cardio") return [{ campo: "min", unita: "min", modo: "numeric" }, { campo: "livello", unita: "liv.", modo: "numeric" }];
+      if (tipo === "rip") return [{ campo: "rip", unita: "rip", modo: "numeric" }];
+      return [{ campo: "kg", unita: "kg", modo: "decimal" }, { campo: "rip", unita: "rip", modo: "numeric" }];
+    }
+
+    function apriModaleModificaRegistrazione(regId) {
+      const reg = stato.registrazioni.find((r) => r && r.id === regId);
+      if (!reg) return;
+      const ex = stato.eserciziById.get(reg.esercizio) || { tipo: "peso" };
+      const tipo = getTipoEsercizio(ex);
+      const campi = getCampiRegistrazione(tipo);
+      const bozza = {
+        data: reg.data || dataOggiIso(),
+        righe: (Array.isArray(reg.serie) ? reg.serie : []).map((s) => {
+          const r = {};
+          for (const c of campi) r[c.campo] = s[c.campo] !== undefined && s[c.campo] !== null ? formatNumero(s[c.campo]) : "";
+          return r;
+        })
+      };
+      if (!bozza.righe.length) bozza.righe.push({});
+
+      const leggi = () => {
+        bozza.data = document.getElementById("mrData").value;
+        document.querySelectorAll("[data-mr-idx]").forEach((el) => {
+          const riga = bozza.righe[Number(el.dataset.mrIdx)];
+          if (riga) riga[el.dataset.mrCampo] = el.value;
+        });
+      };
+
+      const render = () => {
+        apriModale("Modifica registrazione", `
+          <label class="form-field">
+            <span class="field-label">Data</span>
+            <input type="date" class="search-input" id="mrData" value="${escapeHtml(bozza.data)}" max="${dataOggiIso()}">
+          </label>
+          <div class="mr-righe">
+            ${bozza.righe.map((r, i) => `
+              <div class="mr-riga" style="grid-template-columns: 24px repeat(${campi.length}, 1fr) 44px;">
+                <span class="mr-num">${i + 1}</span>
+                ${campi.map((c) => `
+                  <div class="field-input-box field-input-compact">
+                    <input type="text" inputmode="${c.modo}" class="field-input" data-mr-idx="${i}" data-mr-campo="${c.campo}" value="${escapeHtml(r[c.campo] !== undefined ? r[c.campo] : "")}" aria-label="Serie ${i + 1} ${c.unita}">
+                    <span class="field-unit">${c.unita}</span>
+                  </div>
+                `).join("")}
+                <button type="button" class="icon-btn" data-mr-togli="${i}" aria-label="Rimuovi serie ${i + 1}"${bozza.righe.length <= 1 ? " disabled" : ""}>${ICONA_X}</button>
+              </div>
+            `).join("")}
+          </div>
+          <button type="button" class="mini-pill-btn" id="mrAggiungi">+ Serie</button>
+          <p class="modal-warning" id="mrErrore" hidden></p>
+          <div class="modal-actions">
+            <button type="button" class="btn btn-ghost" id="mrAnnulla">Annulla</button>
+            <button type="button" class="btn btn-primary" id="mrSalva">Salva</button>
+          </div>
+        `);
+
+        document.getElementById("mrAnnulla").addEventListener("click", chiudiModale);
+        document.getElementById("mrAggiungi").addEventListener("click", () => {
+          leggi();
+          if (bozza.righe.length >= 12) return;
+          bozza.righe.push(Object.assign({}, bozza.righe[bozza.righe.length - 1] || {}));
+          render();
+        });
+        document.querySelectorAll("[data-mr-togli]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            leggi();
+            if (bozza.righe.length <= 1) return;
+            bozza.righe.splice(Number(btn.dataset.mrTogli), 1);
+            render();
+          });
+        });
+        document.getElementById("mrSalva").addEventListener("click", async () => {
+          leggi();
+          const errore = (testo) => {
+            const el = document.getElementById("mrErrore");
+            el.textContent = testo;
+            el.hidden = false;
+          };
+          if (!/^\d{4}-\d{2}-\d{2}$/.test(bozza.data)) {
+            errore("Scegli una data valida.");
+            return;
+          }
+          const serie = [];
+          for (let i = 0; i < bozza.righe.length; i++) {
+            const r = bozza.righe[i];
+            const item = {};
+            for (const c of campi) {
+              const val = parseNumeroLocale(r[c.campo]);
+              if (c.campo === "livello") {
+                if (!Number.isNaN(val) && val > 0) item.livello = Math.round(val);
+                continue;
+              }
+              if (c.campo === "kg") {
+                if (Number.isNaN(val) || val < 0) {
+                  errore("Peso non valido alla serie " + (i + 1) + ".");
+                  return;
+                }
+                item.kg = Math.round(val * 100) / 100;
+                continue;
+              }
+              if (Number.isNaN(val) || val <= 0) {
+                errore("Valore mancante alla serie " + (i + 1) + ".");
+                return;
+              }
+              item[c.campo] = Math.round(val);
+            }
+            serie.push(item);
+          }
+          const agg = Object.assign({}, reg, { data: bozza.data, serie: serie });
+          await dbPut("registrazioni", agg);
+          const idx = stato.registrazioni.findIndex((x) => x.id === reg.id);
+          if (idx >= 0) stato.registrazioni[idx] = agg;
+          stato.bozzaChiave = null;
+          stato.bozzaInput = null;
+          chiudiModale();
+          rinfrescaDettaglioEsercizio();
+          mostraToast("Registrazione aggiornata");
+        });
+      };
+
+      render();
+    }
+
+    function apriModaleCancellaRegistrazione(regId) {
+      const reg = stato.registrazioni.find((r) => r && r.id === regId);
+      if (!reg) return;
+      const ex = stato.eserciziById.get(reg.esercizio) || { tipo: "peso" };
+      apriModale("Cancellare la registrazione?", `
+        <p class="card-text">${escapeHtml(formatDataItaliana(reg.data))} · ${escapeHtml(formatSerieRegistrazione(reg, ex))}</p>
+        <p class="modal-warning">La registrazione verrà eliminata da questo dispositivo. Record e grafico si aggiornano subito.</p>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" id="btnAnnullaCancReg">Annulla</button>
+          <button type="button" class="btn btn-primary" id="btnConfermaCancReg">Cancella</button>
+        </div>
+      `);
+      document.getElementById("btnAnnullaCancReg").addEventListener("click", chiudiModale);
+      document.getElementById("btnConfermaCancReg").addEventListener("click", async () => {
+        await dbDelete("registrazioni", regId);
+        stato.registrazioni = stato.registrazioni.filter((r) => r.id !== regId);
+        stato.conteggi.registrazioni = stato.registrazioni.length;
+
+        // Se apparteneva alla seduta in corso, scollega l'indice
+        const sa = stato.sedutaAttiva;
+        if (sa && sa.registrazioniPerIndice) {
+          for (const [chiave, valore] of Object.entries(sa.registrazioniPerIndice)) {
+            if (valore === regId) {
+              delete sa.registrazioniPerIndice[chiave];
+              sa.recordSeduta = (sa.recordSeduta || []).filter((r) => r.esercizio !== reg.esercizio);
+            }
+          }
+          await salvaStatoSedutaAttiva();
+        }
+        stato.bozzaChiave = null;
+        stato.bozzaInput = null;
+        chiudiModale();
+        rinfrescaDettaglioEsercizio();
+        mostraToast("Registrazione cancellata");
+      });
+    }
+
     async function renderSchermataCorrente() {
       const parsed = parseHashRoute();
       stato.route = parsed.route;
@@ -5715,7 +7191,7 @@
           renderRiepilogo();
           break;
         case "esercizi":
-          renderSchermataInArrivo("Esercizi", "In arrivo al passo 5. Catalogo pronto con " + stato.esercizi.length + " esercizi.", false, false);
+          renderEsercizi();
           break;
         case "schede":
           renderSchermataInArrivo("Schede", "In arrivo al passo 6.", false, false);
@@ -5726,11 +7202,9 @@
         case "impostazioni":
           await renderImpostazioni();
           break;
-        case "esercizio": {
-          const ex = stato.routeParam ? stato.eserciziById.get(stato.routeParam) : null;
-          renderSchermataInArrivo(ex ? ex.nome : "Dettaglio esercizio", "Dettaglio completo in arrivo al passo 5.", false, true);
+        case "esercizio":
+          renderDettaglioEsercizio(stato.routeParam);
           break;
-        }
         default:
           renderHome();
           break;

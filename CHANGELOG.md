@@ -31,13 +31,20 @@ Modello di voce:
 | 3 | Home e allenamento in corso | Fatto | 0.3.0 | 2026-12-18 |
 | 4 | Riepilogo, record, giorno giusto | Fatto | 0.4.0 | 2026-12-18 |
 | 5 | Seduta flessibile (parte 1 del passo 5) | Da provare su iPhone | 0.5.0 | 2026-12-18 |
-| 5 | Libreria e dettaglio esercizio (parte 2 del passo 5) | Da fare | 0.5.1 | - |
+| 5 | Libreria e dettaglio esercizio (parte 2 del passo 5) | Da provare su iPhone | 0.5.1 | 2026-12-18 |
 | 5b | Immagini degli esercizi | Da fare | - | - |
 | 6 | Schede | Da fare | 0.6.0 | - |
 | 7 | Corpo e misure | Da fare | 0.7.0 | - |
 | 8 | Rifinitura e versione 1.0 | Da fare | 1.0.0 | - |
 
 ## Registro
+
+### 2026-12-18 · Passo 5 (parte 2) · versione 0.5.1 · fatto da: Claude
+- Fatto: schermata Esercizi (`#esercizi`) con ricerca per nome (la tastiera resta aperta), chip dei gruppi con i conteggi, card con badge giorno A/B della scheda attiva, "Alternativa", "Attenzione cervicale", "Personale"; pulsante "+" per creare un esercizio personale (nome, gruppo, attrezzo, tipo, consigli facoltativi, link video, alternative scelte dal catalogo), salvato in `esercizi_personali` con id `mio-...`. Dettaglio esercizio (`#esercizio/<id>`): avviso cervicale con link all'alternativa, immagine del catalogo o icona del gruppo, "Le tue foto" (aggiunta, visualizzazione ed eliminazione; ridotte a 1200 px, JPEG), "Guarda il video" e "Cambia video" (link personale in `video_personali`, si può tornare a quello del catalogo), consigli di esecuzione, regolazione macchina (la stessa mostrata in seduta), alternative cliccabili, Storico con record calcolati (carico massimo o minimo se assistito, serie migliore), grafico a barre delle ultime 8 registrazioni ed elenco con Modifica (data e serie) e Cancella. Per gli esercizi personali: Modifica e Archivia / Ripristina.
+- File: `index.html`, `sw.js`, `CHANGELOG.md`.
+- Prove iPhone: da fare. Provato in un browser in formato iPhone (402 × 874) con dati di prova sintetici: libreria, ricerca, badge, creazione ed esercizio salvato dopo il ricaricamento, foto, video, regolazione, storico, record assistito, modifica e cancellazione ok, nessun errore in console.
+- Decisioni: 1) un esercizio personale non si cancella ma si archivia: sparisce da libreria e selettori, resta nello storico e nelle schede, si ripristina dalla lista "Esercizi archiviati"; 2) i record sono sempre ricalcolati dallo storico, quindi modifiche e cancellazioni li aggiornano subito; 3) lo storico mostra le ultime 15 registrazioni con "Mostra tutte"; 4) per gli esercizi assistiti il grafico mostra il carico più basso di ogni seduta, con la nota "meno kg = meglio".
+- Aperto: prove su iPhone.
 
 ### 2026-12-18 · Passo 5 (parte 1) · versione 0.5.0 · fatto da: Claude
 - Fatto: opzione "Pausa cambio esercizio" in Impostazioni (da Spento a 5:00 a passi di 30 s, predefinita 3:00, salvata in `impostazioni.pausa_cambio_sec` e nel backup). In seduta, spuntando un esercizio o premendo SALVA la prima volta parte la pausa cambio e si apre subito l'esercizio successivo (non sull'ultimo). Banner timer in alto (recupero serie e pausa cambio) che resta visibile mentre si scorre, con pulsante SALTA; la card timer in basso si nasconde mentre il banner è attivo. "Sostituisci (solo oggi)" con esercizio in scheda e alternative consigliate in cima, poi ricerca e chip dei gruppi su tutto il catalogo ed esercizi personali, avviso cervicale con proposta dell'alternativa. "+ Aggiungi esercizio (solo oggi)" nell'Elenco e in fondo all'ultimo esercizio: accoda un esercizio EXTRA, rimovibile dall'Elenco; la seduta salvata ha il campo `extra`. Corretta la versione del catalogo mostrata in Impostazioni.
