@@ -34,10 +34,17 @@ Modello di voce:
 | 5 | Libreria e dettaglio esercizio (parte 2 del passo 5) | Da provare su iPhone | 0.5.1 | 2026-12-18 |
 | 5b | Immagini degli esercizi | Da fare | - | - |
 | 6 | Schede | Da provare su iPhone | 0.6.0 | 2026-12-18 |
-| 7 | Corpo e misure | Da fare | 0.7.0 | - |
+| 7 | Corpo e misure | Da provare su iPhone | 0.7.0 | 2026-12-18 |
 | 8 | Rifinitura e versione 1.0 | Da fare | 1.0.0 | - |
 
 ## Registro
+
+### 2026-12-18 · Passo 7 · versione 0.7.0 · fatto da: Claude
+- Fatto: schermata Corpo (`#corpo`) con badge "facoltativo", data dell'ultima misurazione, regola generale (ogni 2-4 settimane, stessa ora, metro aderente), riquadro grande per il peso e riquadri per vita, petto, braccio, coscia, fianchi, collo, massa grassa con l'ultimo valore e la differenza dalla misura precedente ("-" se mai misurato). "Nuova misurazione": data (predefinita oggi) e tutti i campi facoltativi, ognuno con la sua guida "come misurare". Pagina della singola misura (`#corpo/<campo>`) con guida, grafico a linea (ultime 20 misurazioni) e storico con Modifica e Cancella.
+- File: `index.html`, `sw.js`, `CHANGELOG.md`.
+- Prove iPhone: da fare. Provato in un browser in formato iPhone (402 × 874): misurazione con solo peso e vita (gli altri riquadri "-"), seconda misurazione con le differenze, guide su tutti i campi, grafico, modifica e cancellazione ok, nessun errore in console.
+- Decisioni: 1) una misurazione al giorno (`id` "m-AAAA-MM-GG"): una nuova misurazione nella stessa data aggiorna solo i campi compilati, con un avviso nel modulo; 2) "Cancella" nella pagina di una misura toglie solo quel valore; se il giorno resta senza valori, la misurazione viene eliminata; 3) limiti di validità per campo (es. peso 20-300 kg, vita 30-250 cm, massa grassa 2-70 %) per evitare errori di battitura; 4) la differenza non usa colori "meglio/peggio", perché per peso e circonferenze dipende dall'obiettivo.
+- Aperto: prove su iPhone.
 
 ### 2026-12-18 · Passo 6 · versione 0.6.0 · fatto da: Claude
 - Fatto: schermata Schede (`#schede`) con nome, versione e data della scheda attiva, chip dei giorni con il ruolo, "+ Giorno", "Modifica giorno" (nome, focus, ruolo, elimina). Voci con maniglia per riordinare trascinando col dito, tocco per modificare serie, ripetizioni (o minuti per il cardio), recupero, opzionale, sposta su/giù, apri dettaglio, rimuovi. "+ Aggiungi esercizio" dal catalogo con ricerca e chip dei gruppi. "Nuova versione" (copia attiva da oggi, la precedente in archivio con fine ieri), "Nuova scheda" da zero (1, 2 o 3 giorni), "Importa scheda" `next-rep-scheda` da file .json o incollando il testo (anche con il testo dell'AI intorno al JSON), con anteprima, controllo degli id e `nuovi_esercizi`. "Copia prompt AI" con regole del formato e tutti gli id validi. Archivio delle schede in sola lettura. Home senza scheda: pulsante "Crea la tua prima scheda"; giorno senza esercizi: "Aggiungi esercizi" al posto di Inizia. Tolto il trattamento "Attenzione cervicale" da tutta l'app (badge in libreria, dettaglio, selettore, seduta e schede; riquadro arancione nel dettaglio; finestra di conferma nel selettore): al suo posto i consigli di esecuzione mostrano la riga "Collo" (`consigli.collo`) per ogni esercizio che ce l'ha, anche nel modulo degli esercizi personali.
