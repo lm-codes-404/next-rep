@@ -15,7 +15,10 @@
   <meta name="theme-color" content="#0A0A0B">
 
   <style>
-    /* Design system NEXT/REP (sezione 3) - solo scuro, senza ombre né gradienti */
+    /* =====================================================================
+       DESIGN SYSTEM NEXT/REP (sezione 3)
+       Solo scuro, card arrotondate, nessuna ombra, nessun gradiente.
+       ===================================================================== */
     :root {
       --bg: #0A0A0B;
       --card: #151517;
@@ -36,6 +39,8 @@
       --radius-card: 20px;
       --radius-btn: 14px;
       --radius-chip: 20px;
+      --radius-nav: 22px;
+      --nav-clearance: 104px;
     }
 
     * {
@@ -52,17 +57,26 @@
       font-size: 15px;
       line-height: 1.45;
       min-height: 100%;
+      overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
 
     body {
-      padding-top: calc(env(safe-area-inset-top, 0px) + 16px);
-      padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 32px);
+      padding-top: calc(env(safe-area-inset-top, 0px) + 12px);
+      padding-bottom: calc(env(safe-area-inset-bottom, 0px) + var(--nav-clearance));
       padding-left: calc(env(safe-area-inset-left, 0px) + 16px);
       padding-right: calc(env(safe-area-inset-right, 0px) + 16px);
     }
 
-    .app {
+    body.no-nav {
+      padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 32px);
+    }
+
+    button, input {
+      font-family: inherit;
+    }
+
+    .app-shell {
       width: 100%;
       max-width: 430px;
       margin: 0 auto;
@@ -71,43 +85,17 @@
       gap: 14px;
     }
 
-    /* Intestazione */
-    .topbar {
+    /* Banner di stato in alto */
+    .banners {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 4px 2px;
+      flex-direction: column;
+      gap: 8px;
     }
 
-    .logo {
-      font-family: var(--font-display);
-      font-weight: 600;
-      font-size: 24px;
-      line-height: 1.1;
-      text-transform: uppercase;
-      letter-spacing: -0.02em;
-      margin: 0;
+    .banners:empty {
+      display: none;
     }
 
-    .logo-slash {
-      color: var(--orange);
-    }
-
-    .version-chip {
-      display: inline-flex;
-      align-items: center;
-      min-height: 32px;
-      padding: 4px 12px;
-      border-radius: var(--radius-chip);
-      background-color: var(--card-2);
-      border: 1px solid var(--line);
-      color: var(--muted);
-      font-size: 13px;
-      font-weight: 500;
-    }
-
-    /* Banner avvisi */
     .banner {
       display: none;
       align-items: flex-start;
@@ -129,108 +117,199 @@
       margin-top: 1px;
     }
 
-    /* Card hero arancione del passo 1 */
-    .hero-card {
-      background-color: var(--orange);
-      color: var(--on-orange);
+    /* Contenitore schermata con animazione breve (180 ms) */
+    .screen {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      animation: screenIn 180ms ease-out;
+    }
+
+    @keyframes screenIn {
+      from {
+        opacity: 0;
+        transform: translateY(4px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Intestazioni schermate */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 44px;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .logo {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 24px;
+      line-height: 1.1;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      margin: 0;
+    }
+
+    .logo-slash {
+      color: var(--orange);
+    }
+
+    .screen-title {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 22px;
+      line-height: 1.1;
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+      margin: 0;
+    }
+
+    .icon-btn {
+      appearance: none;
+      border: 1px solid var(--line);
+      background-color: var(--card-2);
+      color: var(--text);
+      width: 44px;
+      height: 44px;
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: var(--radius-btn);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 150ms ease, border-color 150ms ease;
+    }
+
+    .icon-btn:active {
+      background-color: var(--card);
+    }
+
+    /* Card base e varianti */
+    .card {
+      background-color: var(--card);
+      border: 1px solid var(--line);
       border-radius: var(--radius-card);
       padding: 18px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
-    }
-
-    .hero-eyebrow {
-      font-family: var(--font-display);
-      font-weight: 600;
-      font-size: 11px;
-      line-height: 1.1;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      opacity: 0.85;
-    }
-
-    .hero-title {
-      font-family: var(--font-display);
-      font-weight: 600;
-      font-size: 20px;
-      line-height: 1.1;
-      text-transform: uppercase;
-      margin: 0;
-    }
-
-    .hero-desc {
-      margin: 0;
-      font-size: 14px;
-      font-weight: 500;
-      line-height: 1.4;
-      opacity: 0.9;
-    }
-
-    /* Card timer live */
-    .timer-card {
-      background-color: var(--card);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-card);
-      padding: 16px 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .timer-row {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
       gap: 12px;
     }
 
-    .timer-label {
+    .card-soft {
+      background-color: var(--orange-soft);
+      border: 1px solid var(--orange);
+      border-radius: var(--radius-card);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card-title {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 13px;
+      line-height: 1.1;
+      text-transform: uppercase;
+      margin: 0;
+      color: var(--text);
+    }
+
+    .card-soft .card-title {
+      color: var(--orange-text);
+    }
+
+    .card-text {
+      margin: 0;
+      font-size: 15px;
+      color: var(--muted);
+    }
+
+    .card-soft .card-text {
+      color: var(--orange-text);
+      font-size: 14px;
+    }
+
+    .backup-date {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 16px;
+      line-height: 1.15;
+      text-transform: uppercase;
+      color: var(--text);
+      margin: 0;
+    }
+
+    /* Pulsanti (tutti >= 44 pt) */
+    .btn {
+      appearance: none;
+      border: 1px solid transparent;
+      border-radius: var(--radius-btn);
+      min-height: 48px;
+      padding: 12px 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 500;
+      transition: background-color 150ms ease, opacity 150ms ease;
+      width: 100%;
+    }
+
+    .btn:active {
+      opacity: 0.85;
+    }
+
+    .btn-primary {
+      background-color: var(--orange);
+      color: var(--on-orange);
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 13px;
+      line-height: 1.1;
+      text-transform: uppercase;
+    }
+
+    .btn-secondary {
+      background-color: var(--card-2);
+      border-color: var(--line);
+      color: var(--text);
       font-family: var(--font-display);
       font-weight: 600;
       font-size: 12px;
       line-height: 1.1;
       text-transform: uppercase;
-      color: var(--muted);
     }
 
-    .timer-value {
+    .btn-ghost {
+      background-color: transparent;
+      border-color: var(--line);
+      color: var(--muted);
       font-family: var(--font-display);
       font-weight: 600;
-      font-size: 32px;
+      font-size: 12px;
       line-height: 1.1;
       text-transform: uppercase;
-      color: var(--text);
-      font-variant-numeric: tabular-nums;
     }
 
-    .timer-value.attivo {
-      color: var(--orange);
-    }
-
-    .timer-bar-track {
-      width: 100%;
-      height: 8px;
-      border-radius: 999px;
-      background-color: var(--card-2);
-      overflow: hidden;
-    }
-
-    .timer-bar-fill {
-      height: 100%;
-      width: 0%;
-      background-color: var(--orange);
-      border-radius: 999px;
-      transition: width 100ms linear;
-    }
-
-    .timer-meta {
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    /* Griglia pulsanti di prova */
-    .section-title {
+    /* Righe impostazioni */
+    .section-label {
       font-family: var(--font-display);
       font-weight: 600;
       font-size: 12px;
@@ -240,202 +319,422 @@
       margin: 4px 2px 0;
     }
 
-    .test-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
+    .setting-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 12px 0;
+      border-top: 1px solid var(--line);
+      min-height: 56px;
+    }
+
+    .setting-row:first-child {
+      border-top: none;
+      padding-top: 2px;
+    }
+
+    .setting-row:last-child {
+      padding-bottom: 2px;
+    }
+
+    .setting-row.vertical {
+      flex-direction: column;
+      align-items: stretch;
       gap: 10px;
     }
 
-    .btn-test {
+    .setting-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .setting-name {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .setting-desc {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .setting-val {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    /* Switch accessibile con area tocco >= 44 pt */
+    .toggle-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      padding: 8px 0 8px 8px;
+      min-width: 60px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-end;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .toggle-track {
+      width: 50px;
+      height: 30px;
+      border-radius: 999px;
+      background-color: var(--card-2);
+      border: 1px solid var(--line);
+      position: relative;
+      transition: background-color 180ms ease, border-color 180ms ease;
+    }
+
+    .toggle-thumb {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background-color: var(--muted);
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      transition: transform 180ms ease, background-color 180ms ease;
+    }
+
+    .toggle-btn[aria-checked="true"] .toggle-track {
+      background-color: var(--orange);
+      border-color: var(--orange);
+    }
+
+    .toggle-btn[aria-checked="true"] .toggle-thumb {
+      background-color: var(--on-orange);
+      transform: translateX(20px);
+    }
+
+    /* Stepper numerico (promemoria backup) */
+    .stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .stepper-btn {
       appearance: none;
       border: 1px solid var(--line);
       background-color: var(--card-2);
       color: var(--text);
+      width: 44px;
+      height: 44px;
       border-radius: var(--radius-btn);
-      min-height: 64px;
-      padding: 14px 12px;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 8px;
-      text-align: left;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 16px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
-      transition: background-color 150ms ease, border-color 150ms ease;
     }
 
-    .btn-test:active {
-      background-color: var(--card);
+    .stepper-btn:active {
+      background-color: var(--bg);
     }
 
-    .btn-test.primario {
+    .stepper-value {
+      min-width: 58px;
+      text-align: center;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 14px;
+      line-height: 1.1;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+
+    /* Scelta segmentata (incremento peso: 1, 2, 2,5, 5 kg) */
+    .segmented-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .chip-choice {
+      appearance: none;
+      border: 1px solid var(--line);
+      background-color: var(--card-2);
+      color: var(--muted);
+      min-height: 44px;
+      border-radius: var(--radius-chip);
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 12px;
+      line-height: 1.1;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+    }
+
+    .chip-choice.attivo {
       background-color: var(--orange);
       border-color: var(--orange);
       color: var(--on-orange);
     }
 
-    .btn-test.attivo {
-      background-color: var(--orange-soft);
-      border-color: var(--orange);
-      color: var(--orange-text);
-    }
-
-    .btn-test-head {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+    /* Griglia riepilogo compatto dati sul telefono */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
       gap: 8px;
     }
 
-    .btn-test-title {
+    .stat-box {
+      background-color: var(--card-2);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 10px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      text-align: center;
+    }
+
+    .stat-num {
       font-family: var(--font-display);
       font-weight: 600;
+      font-size: 18px;
+      line-height: 1.1;
+      color: var(--text);
+    }
+
+    .stat-label {
       font-size: 12px;
-      line-height: 1.15;
-      text-transform: uppercase;
-    }
-
-    .btn-test-sub {
-      font-family: var(--font-body);
-      font-size: 13px;
-      font-weight: 400;
       color: var(--muted);
-      line-height: 1.3;
     }
 
-    .btn-test.primario .btn-test-sub {
-      color: var(--on-orange);
-      opacity: 0.85;
-    }
-
-    .btn-test.attivo .btn-test-sub {
-      color: var(--orange-text);
-    }
-
-    /* Card risultati */
-    .result-card {
+    /* Placeholder per schermate in arrivo */
+    .coming-card {
       background-color: var(--card);
       border: 1px solid var(--line);
       border-radius: var(--radius-card);
-      padding: 16px;
+      padding: 28px 20px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
-    }
-
-    .result-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+      align-items: flex-start;
       gap: 10px;
     }
 
-    .result-title {
+    .coming-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 12px;
+      border-radius: var(--radius-chip);
+      background-color: var(--orange-soft);
+      color: var(--orange-text);
       font-family: var(--font-display);
       font-weight: 600;
-      font-size: 13px;
+      font-size: 11px;
+      line-height: 1.1;
+      text-transform: uppercase;
+    }
+
+    .coming-title {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 18px;
       line-height: 1.1;
       text-transform: uppercase;
       margin: 0;
     }
 
-    .result-badge {
-      font-size: 12px;
-      font-weight: 500;
-      padding: 4px 10px;
-      border-radius: var(--radius-chip);
-      background-color: var(--card-2);
+    .coming-text {
+      margin: 0;
+      font-size: 15px;
       color: var(--muted);
     }
 
-    .result-badge.ok {
-      background-color: var(--orange-soft);
-      color: var(--orange-text);
-    }
-
-    .result-list {
-      display: flex;
-      flex-direction: column;
-      gap: 0;
-    }
-
-    .result-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-      padding: 10px 0;
-      border-top: 1px solid var(--line);
-      font-size: 14px;
-    }
-
-    .result-item:first-child {
-      border-top: none;
-      padding-top: 2px;
-    }
-
-    .result-item:last-child {
-      padding-bottom: 2px;
-    }
-
-    .result-key {
-      color: var(--muted);
-      flex-shrink: 0;
-    }
-
-    .result-val {
-      color: var(--text);
-      text-align: right;
-      word-break: break-word;
-      font-weight: 500;
-    }
-
-    .log-box {
-      background-color: var(--bg);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 12px;
+    .footer-meta {
+      text-align: center;
       font-size: 13px;
       color: var(--muted);
+      padding: 6px 0 10px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      max-height: 220px;
-      overflow-y: auto;
+      gap: 4px;
     }
 
-    .log-entry {
-      line-height: 1.35;
+    /* Barra di navigazione flottante in basso (sezione 3) */
+    .bottom-nav-wrap {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: calc(env(safe-area-inset-bottom, 0px) + 12px);
+      padding: 0 16px;
+      z-index: 400;
+      pointer-events: none;
     }
 
-    .log-entry strong {
-      color: var(--text);
-      font-weight: 500;
+    .bottom-nav-wrap.nascosta {
+      display: none;
     }
 
-    /* Overlay lampeggio fine recupero (1 secondo, sezione 6) */
-    .flash-overlay {
+    .bottom-nav {
+      max-width: 430px;
+      margin: 0 auto;
+      background-color: var(--card-2);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-nav);
+      padding: 6px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      pointer-events: auto;
+    }
+
+    .nav-item {
+      appearance: none;
+      border: none;
+      background-color: transparent;
+      color: var(--muted);
+      min-height: 52px;
+      border-radius: 16px;
+      padding: 6px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 180ms ease, color 180ms ease;
+    }
+
+    .nav-item.attiva {
+      background-color: var(--orange);
+      color: var(--on-orange);
+    }
+
+    .nav-item span {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 10px;
+      line-height: 1.1;
+      text-transform: uppercase;
+    }
+
+    /* Modale conferma importazione (sezione 4.3, senza confirm()) */
+    .modal-backdrop {
       position: fixed;
       inset: 0;
-      background-color: var(--orange);
+      background-color: rgba(10, 10, 11, 0.82);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 16px;
+      padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 16px);
+      z-index: 700;
+    }
+
+    .modal-backdrop.aperta {
+      display: flex;
+      animation: fadeIn 180ms ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 430px;
+      background-color: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      animation: sheetUp 200ms ease-out;
+    }
+
+    @keyframes sheetUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .modal-title {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 17px;
+      line-height: 1.1;
+      text-transform: uppercase;
+      margin: 0;
+    }
+
+    .modal-warning {
+      background-color: var(--orange-soft);
+      color: var(--orange-text);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 14px;
+      line-height: 1.4;
+      margin: 0;
+    }
+
+    .modal-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    /* Toast feedback breve */
+    .toast {
+      position: fixed;
+      left: 16px;
+      right: 16px;
+      bottom: calc(env(safe-area-inset-bottom, 0px) + 88px);
+      max-width: 430px;
+      margin: 0 auto;
+      background-color: var(--card-2);
+      border: 1px solid var(--orange);
+      color: var(--text);
+      border-radius: 16px;
+      padding: 12px 16px;
+      font-size: 14px;
+      font-weight: 500;
+      text-align: center;
       opacity: 0;
       pointer-events: none;
-      z-index: 9999;
+      transform: translateY(8px);
+      transition: opacity 180ms ease, transform 180ms ease;
+      z-index: 600;
     }
 
-    .flash-overlay.attivo {
-      animation: nextRepFlash 1000ms steps(1, end);
+    body.no-nav .toast {
+      bottom: calc(env(safe-area-inset-bottom, 0px) + 20px);
     }
 
-    @keyframes nextRepFlash {
-      0% { opacity: 0.92; }
-      18% { opacity: 0; }
-      36% { opacity: 0.92; }
-      54% { opacity: 0; }
-      72% { opacity: 0.92; }
-      90% { opacity: 0; }
-      100% { opacity: 0; }
+    .toast.visibile {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     /* Banner aggiornamento service worker (sezione 6) */
@@ -443,7 +742,7 @@
       position: fixed;
       left: 16px;
       right: 16px;
-      bottom: calc(env(safe-area-inset-bottom, 0px) + 16px);
+      bottom: calc(env(safe-area-inset-bottom, 0px) + 88px);
       max-width: 430px;
       margin: 0 auto;
       background-color: var(--card-2);
@@ -455,6 +754,10 @@
       justify-content: space-between;
       gap: 12px;
       z-index: 500;
+    }
+
+    body.no-nav .update-banner {
+      bottom: calc(env(safe-area-inset-bottom, 0px) + 16px);
     }
 
     .update-banner.visibile {
@@ -482,194 +785,134 @@
       border-radius: var(--radius-btn);
       cursor: pointer;
     }
+
+    /* Overlay lampeggio fine recupero (pronto per il passo 3) */
+    .flash-overlay {
+      position: fixed;
+      inset: 0;
+      background-color: var(--orange);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    .flash-overlay.attivo {
+      animation: nextRepFlash 1000ms steps(1, end);
+    }
+
+    @keyframes nextRepFlash {
+      0% { opacity: 0.92; }
+      18% { opacity: 0; }
+      36% { opacity: 0.92; }
+      54% { opacity: 0; }
+      72% { opacity: 0.92; }
+      90% { opacity: 0; }
+      100% { opacity: 0; }
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
   </style>
 </head>
 <body>
-  <main class="app">
-    <header class="topbar">
-      <h1 class="logo">NEXT<span class="logo-slash">/</span>REP</h1>
-      <span class="version-chip" id="versionChip">v0.1.0</span>
-    </header>
+  <div class="app-shell">
+    <!-- Avvisi permanenti (standalone / anteprima) -->
+    <div class="banners">
+      <div class="banner" id="bannerStandalone" role="status">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="8" x2="12" y2="12"></line>
+          <line x1="12" y1="16" x2="12.01" y2="16"></line>
+        </svg>
+        <span>Apri NEXT/REP dall'icona sulla schermata Home</span>
+      </div>
 
-    <!-- Avviso se non aperta dall'icona Home (sezione 6) -->
-    <div class="banner" id="bannerStandalone" role="status">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <circle cx="12" cy="12" r="10"></circle>
-        <line x1="12" y1="8" x2="12" y2="12"></line>
-        <line x1="12" y1="16" x2="12.01" y2="16"></line>
-      </svg>
-      <span>Apri NEXT/REP dall'icona sulla schermata Home</span>
+      <div class="banner" id="bannerAnteprima" role="status">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+          <line x1="12" y1="9" x2="12" y2="13"></line>
+          <line x1="12" y1="17" x2="12.01" y2="17"></line>
+        </svg>
+        <span>Anteprima: i dati non vengono salvati</span>
+      </div>
     </div>
 
-    <!-- Avviso se IndexedDB non disponibile in anteprima (sezione 2) -->
-    <div class="banner" id="bannerAnteprima" role="status">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
-        <line x1="12" y1="9" x2="12" y2="13"></line>
-        <line x1="12" y1="17" x2="12.01" y2="17"></line>
-      </svg>
-      <span>Anteprima: i dati non vengono salvati</span>
+    <!-- Contenuto schermata attiva -->
+    <main id="appRoot"></main>
+  </div>
+
+  <!-- Input file nascosto per importazione backup -->
+  <input type="file" id="inputImportBackup" class="sr-only" accept="application/json,.json">
+
+  <!-- Barra di navigazione flottante in basso (4 voci, sezione 3) -->
+  <nav class="bottom-nav-wrap" id="bottomNavWrap" aria-label="Navigazione principale">
+    <div class="bottom-nav">
+      <a class="nav-item" href="#allena" data-route="allena">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+        </svg>
+        <span>Allena</span>
+      </a>
+      <a class="nav-item" href="#esercizi" data-route="esercizi">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+        </svg>
+        <span>Esercizi</span>
+      </a>
+      <a class="nav-item" href="#schede" data-route="schede">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"></path>
+          <rect x="9" y="3" width="6" height="4" rx="1"></rect>
+          <line x1="9" y1="12" x2="15" y2="12"></line>
+          <line x1="9" y1="16" x2="13" y2="16"></line>
+        </svg>
+        <span>Schede</span>
+      </a>
+      <a class="nav-item" href="#corpo" data-route="corpo">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+          <circle cx="12" cy="7" r="4"></circle>
+        </svg>
+        <span>Corpo</span>
+      </a>
     </div>
+  </nav>
 
-    <!-- Intestazione passo 1 -->
-    <section class="hero-card">
-      <div class="hero-eyebrow">Passo 1 · verifica iPhone</div>
-      <h2 class="hero-title">Mini-app di prova</h2>
-      <p class="hero-desc">Verifica installazione, offline, audio con silenzioso, timer a schermo bloccato, schermo acceso, export in File e catalogo.</p>
-    </section>
+  <!-- Modale conferma importazione backup -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-sheet" id="modalSheet">
+      <h2 class="modal-title" id="modalTitle">Conferma importazione</h2>
+      <div id="modalBody"></div>
+    </div>
+  </div>
 
-    <!-- Riquadro timer basato sull'ora di fine -->
-    <section class="timer-card" aria-live="polite">
-      <div class="timer-row">
-        <span class="timer-label">Timer recupero</span>
-        <span class="timer-value" id="timerDisplay">10.0 s</span>
-      </div>
-      <div class="timer-bar-track">
-        <div class="timer-bar-fill" id="timerBar"></div>
-      </div>
-      <div class="timer-meta" id="timerMeta">Pronto. Basato sull'ora di fine (nessun contatore a secondi).</div>
-    </section>
+  <!-- Toast di conferma -->
+  <div class="toast" id="toastBox" role="status" aria-live="polite"></div>
 
-    <!-- 6 pulsanti di prova -->
-    <div class="section-title">Prove tecniche</div>
-    <section class="test-grid">
-      <button type="button" class="btn-test" id="btnStato">
-        <div class="btn-test-head">
-          <span class="btn-test-title">Stato</span>
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
-            <line x1="12" y1="18" x2="12.01" y2="18"></line>
-          </svg>
-        </div>
-        <span class="btn-test-sub" id="subStato">Verifica sistema</span>
-      </button>
-
-      <button type="button" class="btn-test" id="btnSuono">
-        <div class="btn-test-head">
-          <span class="btn-test-title">Suono</span>
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
-          </svg>
-        </div>
-        <span class="btn-test-sub" id="subSuono">3 bip playback</span>
-      </button>
-
-      <button type="button" class="btn-test primario" id="btnTimer">
-        <div class="btn-test-head">
-          <span class="btn-test-title">Timer 10 s</span>
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="13" r="8"></circle>
-            <polyline points="12 9 12 13 15 15"></polyline>
-            <line x1="9" y1="2" x2="15" y2="2"></line>
-          </svg>
-        </div>
-        <span class="btn-test-sub" id="subTimer">Avvia 10 secondi</span>
-      </button>
-
-      <button type="button" class="btn-test" id="btnWakeLock">
-        <div class="btn-test-head">
-          <span class="btn-test-title">Schermo acceso</span>
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="5"></circle>
-            <line x1="12" y1="1" x2="12" y2="3"></line>
-            <line x1="12" y1="21" x2="12" y2="23"></line>
-            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-            <line x1="1" y1="12" x2="3" y2="12"></line>
-            <line x1="21" y1="12" x2="23" y2="12"></line>
-            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-          </svg>
-        </div>
-        <span class="btn-test-sub" id="subWakeLock">Disattivo</span>
-      </button>
-
-      <button type="button" class="btn-test" id="btnEsporta">
-        <div class="btn-test-head">
-          <span class="btn-test-title">Esporta prova</span>
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
-            <polyline points="16 6 12 2 8 6"></polyline>
-            <line x1="12" y1="2" x2="12" y2="15"></line>
-          </svg>
-        </div>
-        <span class="btn-test-sub" id="subEsporta">Salva, rileggi, JSON</span>
-      </button>
-
-      <button type="button" class="btn-test" id="btnCatalogo">
-        <div class="btn-test-head">
-          <span class="btn-test-title">Catalogo</span>
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
-            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
-          </svg>
-        </div>
-        <span class="btn-test-sub" id="subCatalogo">Carica esercizi</span>
-      </button>
-    </section>
-
-    <!-- Riepilogo stato sistema -->
-    <section class="result-card">
-      <div class="result-header">
-        <h3 class="result-title">Riepilogo prove</h3>
-        <span class="result-badge" id="badgeStato">In attesa</span>
-      </div>
-      <div class="result-list">
-        <div class="result-item">
-          <span class="result-key">Modalità standalone</span>
-          <span class="result-val" id="valStandalone">-</span>
-        </div>
-        <div class="result-item">
-          <span class="result-key">Service worker</span>
-          <span class="result-val" id="valSW">-</span>
-        </div>
-        <div class="result-item">
-          <span class="result-key">Memoria persistente</span>
-          <span class="result-val" id="valPersist">-</span>
-        </div>
-        <div class="result-item">
-          <span class="result-key">Spazio memoria</span>
-          <span class="result-val" id="valStorage">-</span>
-        </div>
-        <div class="result-item">
-          <span class="result-key">Schermo acceso</span>
-          <span class="result-val" id="valWakeLock">Disattivo</span>
-        </div>
-        <div class="result-item">
-          <span class="result-key">Catalogo</span>
-          <span class="result-val" id="valCatalogo">-</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- Registro attività -->
-    <section class="result-card">
-      <div class="result-header">
-        <h3 class="result-title">Esito prove</h3>
-        <span class="result-badge" id="badgeLog">Pronto</span>
-      </div>
-      <div class="log-box" id="logBox">
-        <div class="log-entry">Tocca uno dei 6 pulsanti sopra per eseguire le verifiche del Passo 1.</div>
-      </div>
-    </section>
-  </main>
-
-  <!-- Overlay lampeggio fine timer -->
-  <div class="flash-overlay" id="flashOverlay" aria-hidden="true"></div>
-
-  <!-- Banner aggiornamento nuova versione SW -->
+  <!-- Banner aggiornamento service worker (sezione 6) -->
   <div class="update-banner" id="updateBanner" role="status">
     <span class="update-text">Nuova versione disponibile</span>
     <button type="button" class="btn-update" id="btnAggiorna">Aggiorna</button>
   </div>
 
+  <!-- Overlay lampeggio fine recupero -->
+  <div class="flash-overlay" id="flashOverlay" aria-hidden="true"></div>
+
   <script>
     /* =====================================================================
        CONFIG
        ===================================================================== */
-    const APP_VERSION = "0.1.0";
+    const APP_VERSION = "0.2.0";
     const IS_GITHUB_PAGES = window.location.hostname === "lm-codes-404.github.io";
     const ASSET_BASE = IS_GITHUB_PAGES
       ? "./"
@@ -688,7 +931,19 @@
       { name: "meta", keyPath: "chiave" }
     ];
 
-    // Carica i font locali da ASSET_BASE (sezione 2)
+    const IMPOSTAZIONI_DEFAULT = {
+      ultimo_giorno: null,
+      ultima_seduta: null,
+      incremento_kg: 2.5,
+      promemoria_backup_giorni: 7,
+      ultimo_backup: null,
+      suono_recupero: true,
+      schermo_acceso: true,
+      foto_nel_backup: true
+    };
+
+    const INCREMENTI_KG = [1, 2, 2.5, 5];
+
     function caricaFontLocali() {
       const style = document.createElement("style");
       style.textContent = `
@@ -711,11 +966,25 @@
     }
 
     /* =====================================================================
-       DB
+       DB (IndexedDB completo + memoria temporanea in anteprima)
        ===================================================================== */
-    const memoriaTemporanea = {};
+    const memoriaTemp = {
+      schede: new Map(),
+      sedute: new Map(),
+      registrazioni: new Map(),
+      misure: new Map(),
+      foto: new Map(),
+      esercizi_personali: new Map(),
+      meta: new Map()
+    };
+
     let usaMemoriaTemporanea = false;
     let dbPromise = null;
+
+    function keyPathPerStore(storeName) {
+      const trovato = DB_STORES.find((s) => s.name === storeName);
+      return trovato ? trovato.keyPath : "id";
+    }
 
     function apriDatabase() {
       if (dbPromise) return dbPromise;
@@ -748,36 +1017,145 @@
       return dbPromise;
     }
 
-    async function salvaMeta(chiave, valore) {
-      const record = { chiave, ...valore };
+    async function dbGetAll(storeName) {
       const db = await apriDatabase();
       if (!db || usaMemoriaTemporanea) {
-        memoriaTemporanea[chiave] = record;
-        return record;
+        return Array.from(memoriaTemp[storeName].values());
       }
       return new Promise((resolve, reject) => {
         try {
-          const tx = db.transaction("meta", "readwrite");
-          tx.objectStore("meta").put(record);
-          tx.oncomplete = () => resolve(record);
-          tx.onerror = () => reject(tx.error || new Error("Errore scrittura IndexedDB"));
+          const tx = db.transaction(storeName, "readonly");
+          const req = tx.objectStore(storeName).getAll();
+          req.onsuccess = () => resolve(req.result || []);
+          req.onerror = () => reject(req.error || new Error("Errore lettura " + storeName));
         } catch (err) {
           reject(err);
         }
       });
     }
 
-    async function leggiMeta(chiave) {
+    async function dbGet(storeName, key) {
       const db = await apriDatabase();
       if (!db || usaMemoriaTemporanea) {
-        return memoriaTemporanea[chiave] || null;
+        return memoriaTemp[storeName].get(key) || null;
       }
       return new Promise((resolve, reject) => {
         try {
-          const tx = db.transaction("meta", "readonly");
-          const req = tx.objectStore("meta").get(chiave);
+          const tx = db.transaction(storeName, "readonly");
+          const req = tx.objectStore(storeName).get(key);
           req.onsuccess = () => resolve(req.result || null);
-          req.onerror = () => reject(req.error || new Error("Errore lettura IndexedDB"));
+          req.onerror = () => reject(req.error || new Error("Errore lettura chiave in " + storeName));
+        } catch (err) {
+          reject(err);
+        }
+      });
+    }
+
+    async function dbPut(storeName, record) {
+      const db = await apriDatabase();
+      if (!db || usaMemoriaTemporanea) {
+        const kp = keyPathPerStore(storeName);
+        memoriaTemp[storeName].set(record[kp], record);
+        return record;
+      }
+      return new Promise((resolve, reject) => {
+        try {
+          const tx = db.transaction(storeName, "readwrite");
+          tx.objectStore(storeName).put(record);
+          tx.oncomplete = () => resolve(record);
+          tx.onerror = () => reject(tx.error || new Error("Errore scrittura " + storeName));
+        } catch (err) {
+          reject(err);
+        }
+      });
+    }
+
+    async function dbDelete(storeName, key) {
+      const db = await apriDatabase();
+      if (!db || usaMemoriaTemporanea) {
+        memoriaTemp[storeName].delete(key);
+        return;
+      }
+      return new Promise((resolve, reject) => {
+        try {
+          const tx = db.transaction(storeName, "readwrite");
+          tx.objectStore(storeName).delete(key);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error || new Error("Errore eliminazione " + storeName));
+        } catch (err) {
+          reject(err);
+        }
+      });
+    }
+
+    async function dbGetMeta(chiave, valorePredefinito) {
+      const rec = await dbGet("meta", chiave);
+      if (!rec) return valorePredefinito;
+      if (Object.prototype.hasOwnProperty.call(rec, "valore")) {
+        return rec.valore;
+      }
+      // Retrocompatibilità per record meta salvati senza campo valore
+      const copia = Object.assign({}, rec);
+      delete copia.chiave;
+      return copia;
+    }
+
+    async function dbSetMeta(chiave, valore) {
+      return dbPut("meta", { chiave, valore });
+    }
+
+    async function dbSostituisciTuttiDati(dati) {
+      const db = await apriDatabase();
+      const nomiStore = DB_STORES.map((s) => s.name);
+
+      if (!db || usaMemoriaTemporanea) {
+        for (const nome of nomiStore) {
+          memoriaTemp[nome].clear();
+        }
+        for (const item of dati.schede) memoriaTemp.schede.set(item.id, item);
+        for (const item of dati.sedute) memoriaTemp.sedute.set(item.id, item);
+        for (const item of dati.registrazioni) memoriaTemp.registrazioni.set(item.id, item);
+        for (const item of dati.misure) memoriaTemp.misure.set(item.id, item);
+        for (const item of dati.foto) memoriaTemp.foto.set(item.id, item);
+        for (const item of dati.esercizi_personali) memoriaTemp.esercizi_personali.set(item.id, item);
+        memoriaTemp.meta.set("regolazioni", { chiave: "regolazioni", valore: dati.regolazioni });
+        memoriaTemp.meta.set("video_personali", { chiave: "video_personali", valore: dati.video_personali });
+        memoriaTemp.meta.set("impostazioni", { chiave: "impostazioni", valore: dati.impostazioni });
+        return;
+      }
+
+      return new Promise((resolve, reject) => {
+        try {
+          const tx = db.transaction(nomiStore, "readwrite");
+          for (const nome of nomiStore) {
+            tx.objectStore(nome).clear();
+          }
+
+          const storeSchede = tx.objectStore("schede");
+          for (const item of dati.schede) storeSchede.put(item);
+
+          const storeSedute = tx.objectStore("sedute");
+          for (const item of dati.sedute) storeSedute.put(item);
+
+          const storeReg = tx.objectStore("registrazioni");
+          for (const item of dati.registrazioni) storeReg.put(item);
+
+          const storeMisure = tx.objectStore("misure");
+          for (const item of dati.misure) storeMisure.put(item);
+
+          const storeFoto = tx.objectStore("foto");
+          for (const item of dati.foto) storeFoto.put(item);
+
+          const storePers = tx.objectStore("esercizi_personali");
+          for (const item of dati.esercizi_personali) storePers.put(item);
+
+          const storeMeta = tx.objectStore("meta");
+          storeMeta.put({ chiave: "regolazioni", valore: dati.regolazioni });
+          storeMeta.put({ chiave: "video_personali", valore: dati.video_personali });
+          storeMeta.put({ chiave: "impostazioni", valore: dati.impostazioni });
+
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error || new Error("Errore durante il salvataggio dei dati"));
         } catch (err) {
           reject(err);
         }
@@ -785,12 +1163,9 @@
     }
 
     /* =====================================================================
-       CATALOGO
+       CATALOGO (catalogo pubblico unito agli esercizi personali)
        ===================================================================== */
-    async function provaCatalogo() {
-      const subCatalogo = document.getElementById("subCatalogo");
-      const valCatalogo = document.getElementById("valCatalogo");
-      subCatalogo.textContent = "Caricamento...";
+    async function caricaCatalogoBase() {
       try {
         const res = await fetch(CATALOG_URL, { cache: "no-cache" });
         if (!res.ok) {
@@ -800,28 +1175,70 @@
         const lista = Array.isArray(data)
           ? data
           : (Array.isArray(data.esercizi) ? data.esercizi : []);
-        const versione = !Array.isArray(data) && data.versione ? " (v " + data.versione + ")" : "";
-        valCatalogo.textContent = lista.length + " esercizi" + versione;
-        subCatalogo.textContent = lista.length + " esercizi";
-        aggiungiLog("Catalogo", "Caricati " + lista.length + " esercizi da " + CATALOG_URL + versione + ".");
+
+        stato.catalogoBase = lista;
+        stato.catalogoMeta = {
+          versione: (!Array.isArray(data) && (data.versione || data.aggiornato || data.data)) || "-",
+          errore: null
+        };
       } catch (err) {
-        valCatalogo.textContent = "Errore";
-        subCatalogo.textContent = "Errore rete";
-        aggiungiLog("Catalogo", "Errore nel caricamento: " + (err && err.message ? err.message : String(err)));
+        stato.catalogoBase = [];
+        stato.catalogoMeta = {
+          versione: "-",
+          errore: err && err.message ? err.message : "non disponibile"
+        };
       }
+      ricostruisciCatalogoUnificato();
+    }
+
+    function ricostruisciCatalogoUnificato() {
+      const mappa = new Map();
+      for (const ex of stato.catalogoBase) {
+        if (ex && ex.id) {
+          mappa.set(ex.id, ex);
+        }
+      }
+      for (const ex of stato.eserciziPersonali) {
+        if (ex && ex.id) {
+          mappa.set(ex.id, ex);
+        }
+      }
+      stato.esercizi = Array.from(mappa.values());
+      stato.eserciziById = mappa;
     }
 
     /* =====================================================================
        STATO
        ===================================================================== */
     const stato = {
+      route: "allena",
+      routeParam: null,
+      sedutaInCorso: false,
+      catalogoBase: [],
+      catalogoMeta: { versione: "-", errore: null },
+      eserciziPersonali: [],
+      esercizi: [],
+      eserciziById: new Map(),
+      impostazioni: Object.assign({}, IMPOSTAZIONI_DEFAULT),
+      conteggi: {
+        schede: 0,
+        sedute: 0,
+        registrazioni: 0,
+        misure: 0,
+        foto: 0,
+        esercizi_personali: 0
+      },
+      storageInfo: {
+        usato: "-",
+        disponibile: "-",
+        persistente: "-"
+      },
       audioCtx: null,
-      timerFineMs: null,
-      timerDurataMs: 10000,
-      timerInterval: null,
       wakeLockSentinel: null,
       wakeLockVoluto: false,
-      swWaiting: null
+      swWaiting: null,
+      importInAttesa: null,
+      toastTimer: null
     };
 
     function isStandalone() {
@@ -830,204 +1247,469 @@
       return Boolean(mq || iosStandalone);
     }
 
-    function formatMB(bytes) {
-      if (typeof bytes !== "number" || Number.isNaN(bytes)) return "-";
-      return (bytes / (1024 * 1024)).toFixed(1) + " MB";
+    async function caricaStatoPersonale() {
+      const [
+        schede,
+        sedute,
+        registrazioni,
+        misure,
+        foto,
+        eserciziPersonali,
+        impostazioniSalvate
+      ] = await Promise.all([
+        dbGetAll("schede"),
+        dbGetAll("sedute"),
+        dbGetAll("registrazioni"),
+        dbGetAll("misure"),
+        dbGetAll("foto"),
+        dbGetAll("esercizi_personali"),
+        dbGetMeta("impostazioni", null)
+      ]);
+
+      stato.eserciziPersonali = Array.isArray(eserciziPersonali) ? eserciziPersonali : [];
+      stato.impostazioni = Object.assign({}, IMPOSTAZIONI_DEFAULT, impostazioniSalvate || {});
+      stato.conteggi = {
+        schede: schede.length,
+        sedute: sedute.length,
+        registrazioni: registrazioni.length,
+        misure: misure.length,
+        foto: foto.length,
+        esercizi_personali: stato.eserciziPersonali.length
+      };
+
+      ricostruisciCatalogoUnificato();
     }
 
-    async function verificaStatoSistema(registraLog) {
-      const standalone = isStandalone();
-      document.getElementById("valStandalone").textContent = standalone ? "Sì (app da Home)" : "No (browser)";
-      document.getElementById("bannerStandalone").classList.toggle("visibile", !standalone);
+    async function salvaOpzione(chiave, valore) {
+      stato.impostazioni[chiave] = valore;
+      await dbSetMeta("impostazioni", stato.impostazioni);
+    }
 
-      // Service worker
-      let swTesto = "Non supportato";
-      if ("serviceWorker" in navigator) {
-        try {
-          const reg = await navigator.serviceWorker.getRegistration();
-          if (navigator.serviceWorker.controller) {
-            swTesto = "Attivo e in controllo";
-          } else if (reg && reg.active) {
-            swTesto = "Attivo (ricarica per controllo)";
-          } else if (reg && reg.installing) {
-            swTesto = "In installazione";
-          } else {
-            swTesto = "Non registrato";
-          }
-        } catch (err) {
-          swTesto = "Non disponibile";
-        }
-      }
-      document.getElementById("valSW").textContent = swTesto;
-
-      // Memoria persistente
-      let persistTesto = "Non supportata";
+    async function aggiornaInfoArchiviazione() {
+      let persistente = "Non supportata";
       if (navigator.storage && typeof navigator.storage.persisted === "function") {
         try {
-          let persist = await navigator.storage.persisted();
-          if (!persist && typeof navigator.storage.persist === "function") {
-            persist = await navigator.storage.persist();
-          }
-          persistTesto = persist ? "Sì" : "No";
+          const ok = await navigator.storage.persisted();
+          persistente = ok ? "Sì" : "No";
         } catch (err) {
-          persistTesto = "Non disponibile";
+          persistente = "Non disponibile";
         }
       }
-      document.getElementById("valPersist").textContent = persistTesto;
 
-      // Spazio disponibile
-      let spazioTesto = "Non supportato";
+      let usato = "Non supportato";
+      let disponibile = "-";
       if (navigator.storage && typeof navigator.storage.estimate === "function") {
         try {
           const est = await navigator.storage.estimate();
-          const usato = est.usage || 0;
-          const quota = est.quota || 0;
-          const disponibile = Math.max(0, quota - usato);
-          spazioTesto = formatMB(disponibile) + " liberi (" + formatMB(usato) + " usati)";
+          const u = est.usage || 0;
+          const q = est.quota || 0;
+          usato = formatMB(u);
+          disponibile = formatMB(Math.max(0, q - u));
         } catch (err) {
-          spazioTesto = "Non disponibile";
+          usato = "Non disponibile";
         }
       }
-      document.getElementById("valStorage").textContent = spazioTesto;
 
-      const badge = document.getElementById("badgeStato");
-      badge.textContent = "Aggiornato";
-      badge.classList.add("ok");
-      document.getElementById("subStato").textContent = standalone ? "Standalone ok" : "Modalità browser";
-
-      if (registraLog) {
-        aggiungiLog(
-          "Stato",
-          "Standalone: " + (standalone ? "sì" : "no") +
-          " · SW: " + swTesto +
-          " · Persistente: " + persistTesto +
-          " · Spazio: " + spazioTesto
-        );
-      }
+      stato.storageInfo = { usato, disponibile, persistente };
     }
 
     /* =====================================================================
        UI COMUNE
        ===================================================================== */
-    function aggiungiLog(titolo, messaggio) {
-      const box = document.getElementById("logBox");
-      const badge = document.getElementById("badgeLog");
-      const ora = new Date().toLocaleTimeString("it-IT", {
-        hour: "2-digit",
-        minute: "2-digit",
-        second: "2-digit"
-      });
-      const riga = document.createElement("div");
-      riga.className = "log-entry";
-      riga.innerHTML = "<strong>[" + ora + "] " + escapeHtml(titolo) + ":</strong> " + escapeHtml(messaggio);
-      box.prepend(riga);
-      badge.textContent = titolo;
-      badge.classList.add("ok");
-    }
-
     function escapeHtml(str) {
-      return String(str)
+      return String(str == null ? "" : str)
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
     }
 
-    function aggiornaUiWakeLock() {
-      const btn = document.getElementById("btnWakeLock");
-      const sub = document.getElementById("subWakeLock");
-      const val = document.getElementById("valWakeLock");
-      const attivo = Boolean(stato.wakeLockSentinel && !stato.wakeLockSentinel.released);
-
-      btn.classList.toggle("attivo", attivo);
-      if (attivo) {
-        sub.textContent = "Attivo (tocca per off)";
-        val.textContent = "Attivo";
-      } else if (stato.wakeLockVoluto) {
-        sub.textContent = "In riattivazione...";
-        val.textContent = "In attesa";
-      } else {
-        sub.textContent = "Disattivo";
-        val.textContent = "Disattivo";
+    function formatMB(bytes) {
+      if (typeof bytes !== "number" || Number.isNaN(bytes)) return "-";
+      if (bytes < 1024 * 1024) {
+        return Math.round(bytes / 1024) + " KB";
       }
+      return (bytes / (1024 * 1024)).toFixed(1) + " MB";
     }
 
-    async function richiediWakeLock() {
-      if (!("wakeLock" in navigator) || !navigator.wakeLock || typeof navigator.wakeLock.request !== "function") {
-        stato.wakeLockVoluto = false;
-        document.getElementById("valWakeLock").textContent = "Non supportato";
-        document.getElementById("subWakeLock").textContent = "Non supportato";
-        aggiungiLog("Schermo acceso", "Wake Lock API non supportata in questo browser.");
-        return false;
-      }
-      try {
-        stato.wakeLockSentinel = await navigator.wakeLock.request("screen");
-        stato.wakeLockSentinel.addEventListener("release", () => {
-          aggiornaUiWakeLock();
-        });
-        aggiornaUiWakeLock();
-        return true;
-      } catch (err) {
-        stato.wakeLockSentinel = null;
-        aggiornaUiWakeLock();
-        aggiungiLog("Schermo acceso", "Impossibile attivare: " + (err && err.message ? err.message : String(err)));
-        return false;
-      }
+    function dataOggiIso() {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const g = String(d.getDate()).padStart(2, "0");
+      return y + "-" + m + "-" + g;
     }
 
-    async function toggleWakeLock() {
-      if (stato.wakeLockVoluto || (stato.wakeLockSentinel && !stato.wakeLockSentinel.released)) {
-        stato.wakeLockVoluto = false;
-        try {
-          if (stato.wakeLockSentinel) {
-            await stato.wakeLockSentinel.release();
-          }
-        } catch (err) {
-          // Ignora errori di rilascio
-        }
-        stato.wakeLockSentinel = null;
-        aggiornaUiWakeLock();
-        aggiungiLog("Schermo acceso", "Disattivato.");
-      } else {
-        stato.wakeLockVoluto = true;
-        const ok = await richiediWakeLock();
-        if (ok) {
-          aggiungiLog("Schermo acceso", "Attivato: lo schermo resterà acceso.");
-        }
+    function formatDataItaliana(iso) {
+      if (!iso || typeof iso !== "string") return "Mai eseguito";
+      const parti = iso.split("-");
+      if (parti.length !== 3) return iso;
+      return parti[2] + "/" + parti[1] + "/" + parti[0];
+    }
+
+    function mostraToast(messaggio) {
+      const box = document.getElementById("toastBox");
+      box.textContent = messaggio;
+      box.classList.add("visibile");
+      if (stato.toastTimer) {
+        window.clearTimeout(stato.toastTimer);
       }
+      stato.toastTimer = window.setTimeout(() => {
+        box.classList.remove("visibile");
+      }, 2800);
+    }
+
+    function apriModale(titolo, contenutoHtml) {
+      document.getElementById("modalTitle").textContent = titolo;
+      document.getElementById("modalBody").innerHTML = contenutoHtml;
+      document.getElementById("modalBackdrop").classList.add("aperta");
+    }
+
+    function chiudiModale() {
+      document.getElementById("modalBackdrop").classList.remove("aperta");
+      stato.importInAttesa = null;
+    }
+
+    function parseHashRoute() {
+      const grezzo = (window.location.hash || "").replace(/^#/, "").trim();
+      if (!grezzo) {
+        return { route: "allena", param: null };
+      }
+      const parti = grezzo.split("/");
+      const base = parti[0];
+      const param = parti.length > 1 ? decodeURIComponent(parti.slice(1).join("/")) : null;
+      const rotteValide = ["allena", "esercizi", "schede", "corpo", "impostazioni", "esercizio"];
+      if (!rotteValide.includes(base)) {
+        return { route: "allena", param: null };
+      }
+      return { route: base, param };
+    }
+
+    function aggiornaBarraNavigazione() {
+      const navWrap = document.getElementById("bottomNavWrap");
+      const mostraNav = ["allena", "esercizi", "schede", "corpo"].includes(stato.route);
+      navWrap.classList.toggle("nascosta", !mostraNav);
+      document.body.classList.toggle("no-nav", !mostraNav);
+
+      const voci = navWrap.querySelectorAll(".nav-item");
+      voci.forEach((el) => {
+        const attiva = el.dataset.route === stato.route;
+        el.classList.toggle("attiva", attiva);
+        if (attiva) {
+          el.setAttribute("aria-current", "page");
+        } else {
+          el.removeAttribute("aria-current");
+        }
+      });
     }
 
     /* =====================================================================
        SCHERMATE
        ===================================================================== */
-    function lampeggiaSchermo() {
-      const overlay = document.getElementById("flashOverlay");
-      overlay.classList.remove("attivo");
-      void overlay.offsetWidth;
-      overlay.classList.add("attivo");
-      window.setTimeout(() => {
-        overlay.classList.remove("attivo");
-      }, 1050);
+    function renderSchermataInArrivo(titolo, descrizione, conIngranaggio) {
+      const root = document.getElementById("appRoot");
+      const headerHtml = conIngranaggio
+        ? `
+          <header class="topbar">
+            <h1 class="logo">NEXT<span class="logo-slash">/</span>REP</h1>
+            <button type="button" class="icon-btn" id="btnVaiImpostazioni" aria-label="Apri impostazioni">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+              </svg>
+            </button>
+          </header>
+        `
+        : `
+          <header class="topbar">
+            <h1 class="screen-title">${escapeHtml(titolo)}</h1>
+          </header>
+        `;
+
+      root.innerHTML = `
+        <section class="screen">
+          ${headerHtml}
+          <article class="coming-card">
+            <span class="coming-badge">In arrivo</span>
+            <h2 class="coming-title">${escapeHtml(titolo)}</h2>
+            <p class="coming-text">${escapeHtml(descrizione)}</p>
+          </article>
+        </section>
+      `;
+
+      const btnImp = document.getElementById("btnVaiImpostazioni");
+      if (btnImp) {
+        btnImp.addEventListener("click", () => {
+          window.location.hash = "#impostazioni";
+        });
+      }
+    }
+
+    async function renderImpostazioni() {
+      await aggiornaInfoArchiviazione();
+      const imp = stato.impostazioni;
+      const c = stato.conteggi;
+      const root = document.getElementById("appRoot");
+
+      const dataBackupTesto = imp.ultimo_backup
+        ? "Ultimo backup: " + formatDataItaliana(imp.ultimo_backup)
+        : "Ultimo backup: mai eseguito";
+
+      const catalogoTesto = stato.catalogoMeta.errore
+        ? "Catalogo non caricato (" + stato.catalogoMeta.errore + ")"
+        : "Catalogo " + stato.catalogoMeta.versione + " · " + stato.esercizi.length + " esercizi (" + stato.catalogoBase.length + " base + " + stato.eserciziPersonali.length + " personali)";
+
+      const chipsIncremento = INCREMENTI_KG.map((val) => {
+        const attivo = Number(imp.incremento_kg) === val;
+        const etichetta = String(val).replace(".", ",") + " kg";
+        return `<button type="button" class="chip-choice${attivo ? " attivo" : ""}" data-incremento="${val}">${etichetta}</button>`;
+      }).join("");
+
+      root.innerHTML = `
+        <section class="screen">
+          <header class="topbar">
+            <div class="topbar-left">
+              <button type="button" class="icon-btn" id="btnIndietroImp" aria-label="Torna indietro">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+              </button>
+              <h1 class="screen-title">Impostazioni</h1>
+            </div>
+          </header>
+
+          <!-- Blocco backup (sezione 5.8) -->
+          <article class="card-soft">
+            <h2 class="card-title">Backup locale</h2>
+            <p class="backup-date" id="lblUltimoBackup">${escapeHtml(dataBackupTesto)}</p>
+            <p class="card-text">I dati stanno solo su questo iPhone. Salva periodicamente un backup in iCloud Drive.</p>
+            <button type="button" class="btn btn-primary" id="btnEsportaTutto">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
+                <polyline points="16 6 12 2 8 6"></polyline>
+                <line x1="12" y1="2" x2="12" y2="15"></line>
+              </svg>
+              <span>Esporta tutto</span>
+            </button>
+          </article>
+
+          <button type="button" class="btn btn-secondary" id="btnImportaFile">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span>Importa da file</span>
+          </button>
+
+          <!-- Opzioni salvate -->
+          <div class="section-label">Opzioni</div>
+          <article class="card">
+            <div class="setting-list">
+              <div class="setting-row">
+                <div class="setting-info">
+                  <span class="setting-name">Promemoria backup</span>
+                  <span class="setting-desc">Avviso in Home dopo questi giorni</span>
+                </div>
+                <div class="stepper">
+                  <button type="button" class="stepper-btn" id="btnBackupMeno" aria-label="Diminuisci giorni">−</button>
+                  <span class="stepper-value" id="valPromemoriaGiorni">${escapeHtml(imp.promemoria_backup_giorni)} g</span>
+                  <button type="button" class="stepper-btn" id="btnBackupPiu" aria-label="Aumenta giorni">+</button>
+                </div>
+              </div>
+
+              <div class="setting-row">
+                <div class="setting-info">
+                  <span class="setting-name">Suono di fine recupero</span>
+                  <span class="setting-desc">Tre bip al termine del timer</span>
+                </div>
+                <button type="button" class="toggle-btn" role="switch" id="toggleSuono" aria-checked="${imp.suono_recupero ? "true" : "false"}" aria-label="Suono di fine recupero">
+                  <span class="toggle-track"><span class="toggle-thumb"></span></span>
+                </button>
+              </div>
+
+              <div class="setting-row">
+                <div class="setting-info">
+                  <span class="setting-name">Schermo sempre acceso</span>
+                  <span class="setting-desc">Resta attivo durante l'allenamento</span>
+                </div>
+                <button type="button" class="toggle-btn" role="switch" id="toggleSchermo" aria-checked="${imp.schermo_acceso ? "true" : "false"}" aria-label="Schermo sempre acceso">
+                  <span class="toggle-track"><span class="toggle-thumb"></span></span>
+                </button>
+              </div>
+
+              <div class="setting-row vertical">
+                <div class="setting-info">
+                  <span class="setting-name">Incremento peso</span>
+                  <span class="setting-desc">Valore dei pulsanti − e + in seduta</span>
+                </div>
+                <div class="segmented-grid" id="gridIncremento">
+                  ${chipsIncremento}
+                </div>
+              </div>
+
+              <div class="setting-row">
+                <div class="setting-info">
+                  <span class="setting-name">Foto nel backup</span>
+                  <span class="setting-desc">Includi le foto degli esercizi nel file JSON</span>
+                </div>
+                <button type="button" class="toggle-btn" role="switch" id="toggleFotoBackup" aria-checked="${imp.foto_nel_backup ? "true" : "false"}" aria-label="Foto nel backup">
+                  <span class="toggle-track"><span class="toggle-thumb"></span></span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Stato memoria e dati salvati -->
+          <div class="section-label">Archiviazione sul dispositivo</div>
+          <article class="card">
+            <div class="setting-list">
+              <div class="setting-row">
+                <span class="setting-name">Spazio usato</span>
+                <span class="setting-val">${escapeHtml(stato.storageInfo.usato)}</span>
+              </div>
+              <div class="setting-row">
+                <span class="setting-name">Memoria persistente</span>
+                <span class="setting-val">${escapeHtml(stato.storageInfo.persistente)}</span>
+              </div>
+            </div>
+            <div class="stats-grid" aria-label="Dati salvati sul telefono">
+              <div class="stat-box">
+                <span class="stat-num">${c.schede}</span>
+                <span class="stat-label">Schede</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-num">${c.registrazioni}</span>
+                <span class="stat-label">Registrazioni</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-num">${c.sedute}</span>
+                <span class="stat-label">Sedute</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-num">${c.misure}</span>
+                <span class="stat-label">Misure</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-num">${c.foto}</span>
+                <span class="stat-label">Foto</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-num">${c.esercizi_personali}</span>
+                <span class="stat-label">Personali</span>
+              </div>
+            </div>
+          </article>
+
+          <footer class="footer-meta">
+            <span>NEXT/REP v${escapeHtml(APP_VERSION)}</span>
+            <span>${escapeHtml(catalogoTesto)}</span>
+          </footer>
+        </section>
+      `;
+
+      // Collegamenti eventi schermata Impostazioni
+      document.getElementById("btnIndietroImp").addEventListener("click", () => {
+        if (window.history.length > 1) {
+          window.history.back();
+        } else {
+          window.location.hash = "#allena";
+        }
+      });
+
+      document.getElementById("btnEsportaTutto").addEventListener("click", esportaBackupCompleto);
+      document.getElementById("btnImportaFile").addEventListener("click", () => {
+        const input = document.getElementById("inputImportBackup");
+        input.value = "";
+        input.click();
+      });
+
+      document.getElementById("btnBackupMeno").addEventListener("click", async () => {
+        const nuovo = Math.max(1, Number(stato.impostazioni.promemoria_backup_giorni || 7) - 1);
+        await salvaOpzione("promemoria_backup_giorni", nuovo);
+        document.getElementById("valPromemoriaGiorni").textContent = nuovo + " g";
+      });
+
+      document.getElementById("btnBackupPiu").addEventListener("click", async () => {
+        const nuovo = Math.min(90, Number(stato.impostazioni.promemoria_backup_giorni || 7) + 1);
+        await salvaOpzione("promemoria_backup_giorni", nuovo);
+        document.getElementById("valPromemoriaGiorni").textContent = nuovo + " g";
+      });
+
+      collegaToggle("toggleSuono", "suono_recupero");
+      collegaToggle("toggleSchermo", "schermo_acceso");
+      collegaToggle("toggleFotoBackup", "foto_nel_backup");
+
+      document.querySelectorAll("#gridIncremento .chip-choice").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const val = Number(btn.dataset.incremento);
+          await salvaOpzione("incremento_kg", val);
+          document.querySelectorAll("#gridIncremento .chip-choice").forEach((b) => {
+            b.classList.toggle("attivo", Number(b.dataset.incremento) === val);
+          });
+          mostraToast("Incremento peso: " + String(val).replace(".", ",") + " kg");
+        });
+      });
+    }
+
+    function collegaToggle(idBtn, chiaveOpzione) {
+      const btn = document.getElementById(idBtn);
+      if (!btn) return;
+      btn.addEventListener("click", async () => {
+        const attivo = btn.getAttribute("aria-checked") === "true";
+        const nuovo = !attivo;
+        btn.setAttribute("aria-checked", nuovo ? "true" : "false");
+        await salvaOpzione(chiaveOpzione, nuovo);
+      });
+    }
+
+    async function renderSchermataCorrente() {
+      const parsed = parseHashRoute();
+      stato.route = parsed.route;
+      stato.routeParam = parsed.param;
+      aggiornaBarraNavigazione();
+
+      switch (stato.route) {
+        case "allena":
+          renderSchermataInArrivo("Allena", "In arrivo. Usa l'ingranaggio in alto per aprire le Impostazioni e importare i tuoi dati.", true);
+          break;
+        case "esercizi":
+          renderSchermataInArrivo("Esercizi", "In arrivo. Catalogo pronto con " + stato.esercizi.length + " esercizi.", false);
+          break;
+        case "schede":
+          renderSchermataInArrivo("Schede", "In arrivo.", false);
+          break;
+        case "corpo":
+          renderSchermataInArrivo("Corpo", "In arrivo.", false);
+          break;
+        case "impostazioni":
+          await renderImpostazioni();
+          break;
+        case "esercizio":
+          renderSchermataInArrivo("Dettaglio esercizio", "In arrivo.", false);
+          break;
+        default:
+          renderSchermataInArrivo("Allena", "In arrivo.", true);
+          break;
+      }
+
+      window.scrollTo(0, 0);
     }
 
     /* =====================================================================
-       TIMER (audio playback + fine basata su timestamp)
+       TIMER (audio playback + lampeggio + wake lock, verificati al passo 1)
        ===================================================================== */
     async function sbloccaAudio() {
-      let infoSession = "audioSession non disponibile";
       try {
         if ("audioSession" in navigator && navigator.audioSession) {
           navigator.audioSession.type = "playback";
-          infoSession = "audioSession = " + navigator.audioSession.type;
         }
       } catch (err) {
-        infoSession = "audioSession errore: " + (err && err.message ? err.message : String(err));
+        // Ignora se non supportato
       }
 
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      if (!AudioCtx) {
-        return { ok: false, info: "Web Audio non supportato (" + infoSession + ")" };
-      }
+      if (!AudioCtx) return false;
 
       try {
         if (!stato.audioCtx) {
@@ -1036,24 +1718,21 @@
         if (stato.audioCtx.state === "suspended") {
           await stato.audioCtx.resume();
         }
-        // Sblocco reale su iOS con un buffer silenzioso di 1 campione
         const buffer = stato.audioCtx.createBuffer(1, 1, 22050);
         const source = stato.audioCtx.createBufferSource();
         source.buffer = buffer;
         source.connect(stato.audioCtx.destination);
         source.start(0);
-
-        return { ok: true, info: infoSession + ", AudioContext = " + stato.audioCtx.state };
+        return true;
       } catch (err) {
-        return { ok: false, info: "Errore AudioContext: " + (err && err.message ? err.message : String(err)) };
+        return false;
       }
     }
 
     async function suonaTreBip() {
-      const sblocco = await sbloccaAudio();
-      if (!sblocco.ok || !stato.audioCtx) {
-        return sblocco;
-      }
+      if (!stato.impostazioni.suono_recupero) return;
+      const ok = await sbloccaAudio();
+      if (!ok || !stato.audioCtx) return;
 
       const ctx = stato.audioCtx;
       const ora = ctx.currentTime + 0.02;
@@ -1078,86 +1757,69 @@
         osc.start(ora + n.offset);
         osc.stop(ora + n.offset + n.durata + 0.02);
       }
-
-      return sblocco;
     }
 
-    async function provaSuono() {
-      const esito = await suonaTreBip();
-      document.getElementById("subSuono").textContent = esito.ok ? "3 bip riprodotti" : "Errore audio";
-      aggiungiLog("Suono", esito.ok ? "Tre bip avviati (" + esito.info + ")." : esito.info);
+    function lampeggiaSchermo() {
+      const overlay = document.getElementById("flashOverlay");
+      overlay.classList.remove("attivo");
+      void overlay.offsetWidth;
+      overlay.classList.add("attivo");
+      window.setTimeout(() => {
+        overlay.classList.remove("attivo");
+      }, 1050);
     }
 
-    function aggiornaTimer() {
-      if (!stato.timerFineMs) return;
-
-      const adesso = Date.now();
-      const rimanentiMs = stato.timerFineMs - adesso;
-      const display = document.getElementById("timerDisplay");
-      const bar = document.getElementById("timerBar");
-      const meta = document.getElementById("timerMeta");
-      const subTimer = document.getElementById("subTimer");
-
-      if (rimanentiMs <= 0) {
-        fermaTimerInterno();
-        display.textContent = "0.0 s";
-        display.classList.remove("attivo");
-        bar.style.width = "100%";
-        meta.textContent = "Completato alle " + new Date().toLocaleTimeString("it-IT") + ".";
-        subTimer.textContent = "Avvia di nuovo";
-
-        lampeggiaSchermo();
-        suonaTreBip().then((esito) => {
-          aggiungiLog("Timer 10 s", "Terminato: lampeggio + 3 bip (" + esito.info + ").");
-        });
-        return;
+    async function richiediWakeLock() {
+      if (!stato.impostazioni.schermo_acceso) return false;
+      if (!("wakeLock" in navigator) || !navigator.wakeLock || typeof navigator.wakeLock.request !== "function") {
+        return false;
       }
-
-      const secondi = (rimanentiMs / 1000).toFixed(1);
-      const progresso = Math.min(100, Math.max(0, ((stato.timerDurataMs - rimanentiMs) / stato.timerDurataMs) * 100));
-      display.textContent = secondi + " s";
-      display.classList.add("attivo");
-      bar.style.width = progresso.toFixed(1) + "%";
-      subTimer.textContent = "In corso (" + Math.ceil(rimanentiMs / 1000) + " s)";
-    }
-
-    function fermaTimerInterno() {
-      if (stato.timerInterval) {
-        window.clearInterval(stato.timerInterval);
-        stato.timerInterval = null;
+      try {
+        stato.wakeLockSentinel = await navigator.wakeLock.request("screen");
+        return true;
+      } catch (err) {
+        stato.wakeLockSentinel = null;
+        return false;
       }
-      stato.timerFineMs = null;
     }
 
-    async function avviaTimer10s() {
-      // Sblocca subito l'audio sul tocco dell'utente (sezione 6)
-      const sblocco = await sbloccaAudio();
-      fermaTimerInterno();
-
-      stato.timerDurataMs = 10000;
-      stato.timerFineMs = Date.now() + stato.timerDurataMs;
-
-      const oraFine = new Date(stato.timerFineMs).toLocaleTimeString("it-IT", {
-        hour: "2-digit",
-        minute: "2-digit",
-        second: "2-digit"
-      });
-      document.getElementById("timerMeta").textContent = "Fine prevista alle " + oraFine + " (ora di sistema).";
-      aggiungiLog("Timer 10 s", "Avviato fino alle " + oraFine + " (" + sblocco.info + ").");
-
-      aggiornaTimer();
-      stato.timerInterval = window.setInterval(aggiornaTimer, 100);
+    async function rilasciaWakeLock() {
+      stato.wakeLockVoluto = false;
+      try {
+        if (stato.wakeLockSentinel) {
+          await stato.wakeLockSentinel.release();
+        }
+      } catch (err) {
+        // Ignora
+      }
+      stato.wakeLockSentinel = null;
     }
 
     /* =====================================================================
-       BACKUP (esporta prova: salva in IDB, rilegge da IDB, crea file, condivide)
+       BACKUP (esporta e importa formato next-rep-backup, sezione 4.3)
        ===================================================================== */
-    function dataOggiIso() {
-      const d = new Date();
-      const y = d.getFullYear();
-      const m = String(d.getMonth() + 1).padStart(2, "0");
-      const g = String(d.getDate()).padStart(2, "0");
-      return y + "-" + m + "-" + g;
+    function blobToBase64(blob) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onloadend = () => {
+          const res = typeof reader.result === "string" ? reader.result : "";
+          const idx = res.indexOf(",");
+          resolve(idx >= 0 ? res.slice(idx + 1) : res);
+        };
+        reader.onerror = () => reject(new Error("Errore conversione foto"));
+        reader.readAsDataURL(blob);
+      });
+    }
+
+    function base64ToBlob(base64Str, mimeType) {
+      const pulita = String(base64Str || "").replace(/^data:[^;]+;base64,/, "");
+      const binary = window.atob(pulita);
+      const len = binary.length;
+      const bytes = new Uint8Array(len);
+      for (let i = 0; i < len; i++) {
+        bytes[i] = binary.charCodeAt(i);
+      }
+      return new Blob([bytes], { type: mimeType || "image/jpeg" });
     }
 
     function scaricaFileRiserva(file) {
@@ -1171,34 +1833,72 @@
       window.setTimeout(() => URL.revokeObjectURL(url), 5000);
     }
 
-    async function provaEsporta() {
-      const subEsporta = document.getElementById("subEsporta");
-      subEsporta.textContent = "Salvataggio...";
-
+    async function esportaBackupCompleto() {
       try {
-        // 1) Salva il record di prova in IndexedDB
-        const payload = {
-          formato: "next-rep-prova",
-          versione_formato: 1,
-          versione_app: APP_VERSION,
-          creato_il: new Date().toISOString(),
-          origine: usaMemoriaTemporanea ? "memoria-temporanea" : "indexeddb",
-          messaggio: "Record di prova salvato e riletto correttamente."
-        };
-        await salvaMeta("prova_passo_1", payload);
+        const [
+          schede,
+          sedute,
+          registrazioni,
+          misure,
+          fotoRaw,
+          eserciziPersonali,
+          regolazioni,
+          videoPersonali,
+          impostazioniSalvate
+        ] = await Promise.all([
+          dbGetAll("schede"),
+          dbGetAll("sedute"),
+          dbGetAll("registrazioni"),
+          dbGetAll("misure"),
+          dbGetAll("foto"),
+          dbGetAll("esercizi_personali"),
+          dbGetMeta("regolazioni", {}),
+          dbGetMeta("video_personali", {}),
+          dbGetMeta("impostazioni", IMPOSTAZIONI_DEFAULT)
+        ]);
 
-        // 2) Rilegge il record da IndexedDB (come nell'export vero)
-        const riletto = await leggiMeta("prova_passo_1");
-        if (!riletto) {
-          throw new Error("Impossibile rileggere il record salvato");
+        const oggi = dataOggiIso();
+        const impostazioniAggiornate = Object.assign({}, IMPOSTAZIONI_DEFAULT, impostazioniSalvate || {}, {
+          ultimo_backup: oggi
+        });
+
+        let fotoEsportate = [];
+        if (impostazioniAggiornate.foto_nel_backup) {
+          for (const f of fotoRaw) {
+            let jpegBase64 = "";
+            if (f.blob instanceof Blob) {
+              jpegBase64 = await blobToBase64(f.blob);
+            } else if (typeof f.jpeg_base64 === "string") {
+              jpegBase64 = f.jpeg_base64;
+            }
+            fotoEsportate.push({
+              id: f.id,
+              esercizio: f.esercizio,
+              data: f.data,
+              jpeg_base64: jpegBase64
+            });
+          }
         }
 
-        // 3) Crea il file JSON
-        const nomeFile = "next-rep-prova-" + dataOggiIso() + ".json";
-        const testoJson = JSON.stringify(riletto, null, 2);
-        const file = new File([testoJson], nomeFile, { type: "application/json" });
+        const backup = {
+          formato: "next-rep-backup",
+          versione_formato: 1,
+          esportato_il: oggi,
+          schede: schede,
+          sedute: sedute,
+          registrazioni: registrazioni,
+          misure: misure,
+          foto: fotoEsportate,
+          regolazioni: regolazioni || {},
+          video_personali: videoPersonali || {},
+          esercizi_personali: eserciziPersonali,
+          impostazioni: impostazioniAggiornate
+        };
 
-        // 4) Condivide con navigator.share({ files }), download come riserva se rifiutata
+        const nomeFile = "next-rep-backup-" + oggi + ".json";
+        const file = new File([JSON.stringify(backup, null, 2)], nomeFile, { type: "application/json" });
+
+        let esportato = false;
         const puoCondividere = typeof navigator.share === "function" &&
           typeof navigator.canShare === "function" &&
           navigator.canShare({ files: [file] });
@@ -1207,32 +1907,188 @@
           try {
             await navigator.share({
               files: [file],
-              title: "NEXT/REP Prova"
+              title: "NEXT/REP Backup"
             });
-            subEsporta.textContent = "Condiviso ok";
-            aggiungiLog("Esporta prova", "Record salvato, riletto da " + riletto.origine + " e condiviso via navigator.share (" + nomeFile + ").");
-            return;
+            esportato = true;
           } catch (err) {
             if (err && err.name === "AbortError") {
-              subEsporta.textContent = "Annullato";
-              aggiungiLog("Esporta prova", "Condivisione annullata dall'utente.");
+              mostraToast("Esportazione annullata");
               return;
             }
-            // Condivisione rifiutata o fallita: usa il download di riserva
             scaricaFileRiserva(file);
-            subEsporta.textContent = "Download riserva";
-            aggiungiLog("Esporta prova", "navigator.share rifiutato (" + (err && err.name ? err.name : "errore") + "): avviato download di riserva (" + nomeFile + ").");
-            return;
+            esportato = true;
           }
+        } else {
+          scaricaFileRiserva(file);
+          esportato = true;
         }
 
-        // navigator.share con file non disponibile: download di riserva
-        scaricaFileRiserva(file);
-        subEsporta.textContent = "Download riserva";
-        aggiungiLog("Esporta prova", "Record salvato e riletto da " + riletto.origine + ". Condivisione file non supportata: avviato download di riserva (" + nomeFile + ").");
+        if (esportato) {
+          stato.impostazioni = impostazioniAggiornate;
+          await dbSetMeta("impostazioni", impostazioniAggiornate);
+          const lbl = document.getElementById("lblUltimoBackup");
+          if (lbl) {
+            lbl.textContent = "Ultimo backup: " + formatDataItaliana(oggi);
+          }
+          mostraToast("Backup esportato (" + nomeFile + ")");
+        }
       } catch (err) {
-        subEsporta.textContent = "Errore export";
-        aggiungiLog("Esporta prova", "Errore: " + (err && err.message ? err.message : String(err)));
+        mostraToast("Errore durante l'esportazione: " + (err && err.message ? err.message : "riprova"));
+      }
+    }
+
+    function validaEPreparaBackup(raw) {
+      if (!raw || typeof raw !== "object") {
+        throw new Error("Il file non contiene un oggetto JSON valido.");
+      }
+      if (raw.formato !== "next-rep-backup") {
+        throw new Error("Formato non riconosciuto: atteso \"next-rep-backup\".");
+      }
+      if (raw.versione_formato !== 1) {
+        throw new Error("Versione backup non supportata (" + raw.versione_formato + ").");
+      }
+
+      return {
+        esportato_il: typeof raw.esportato_il === "string" ? raw.esportato_il : null,
+        schede: Array.isArray(raw.schede) ? raw.schede : [],
+        sedute: Array.isArray(raw.sedute) ? raw.sedute : [],
+        registrazioni: Array.isArray(raw.registrazioni) ? raw.registrazioni : [],
+        misure: Array.isArray(raw.misure) ? raw.misure : [],
+        foto: Array.isArray(raw.foto) ? raw.foto : [],
+        regolazioni: raw.regolazioni && typeof raw.regolazioni === "object" && !Array.isArray(raw.regolazioni) ? raw.regolazioni : {},
+        video_personali: raw.video_personali && typeof raw.video_personali === "object" && !Array.isArray(raw.video_personali) ? raw.video_personali : {},
+        esercizi_personali: Array.isArray(raw.esercizi_personali) ? raw.esercizi_personali : [],
+        impostazioni: Object.assign(
+          {},
+          IMPOSTAZIONI_DEFAULT,
+          raw.impostazioni && typeof raw.impostazioni === "object" && !Array.isArray(raw.impostazioni) ? raw.impostazioni : {}
+        )
+      };
+    }
+
+    async function gestisciFileImportato(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      try {
+        const testo = await file.text();
+        let parsed;
+        try {
+          parsed = JSON.parse(testo);
+        } catch (parseErr) {
+          throw new Error("Il file selezionato non è un JSON valido.");
+        }
+
+        const dati = validaEPreparaBackup(parsed);
+        stato.importInAttesa = dati;
+
+        const dataEsportazione = dati.esportato_il ? formatDataItaliana(dati.esportato_il) : "non indicata";
+
+        const riepilogoHtml = `
+          <div class="setting-list">
+            <div class="setting-row">
+              <span class="setting-name">File</span>
+              <span class="setting-val">${escapeHtml(file.name)}</span>
+            </div>
+            <div class="setting-row">
+              <span class="setting-name">Esportato il</span>
+              <span class="setting-val">${escapeHtml(dataEsportazione)}</span>
+            </div>
+            <div class="setting-row">
+              <span class="setting-name">Schede</span>
+              <span class="setting-val">${dati.schede.length}</span>
+            </div>
+            <div class="setting-row">
+              <span class="setting-name">Registrazioni</span>
+              <span class="setting-val">${dati.registrazioni.length}</span>
+            </div>
+            <div class="setting-row">
+              <span class="setting-name">Sedute</span>
+              <span class="setting-val">${dati.sedute.length}</span>
+            </div>
+            <div class="setting-row">
+              <span class="setting-name">Misure</span>
+              <span class="setting-val">${dati.misure.length}</span>
+            </div>
+            <div class="setting-row">
+              <span class="setting-name">Foto</span>
+              <span class="setting-val">${dati.foto.length}</span>
+            </div>
+            <div class="setting-row">
+              <span class="setting-name">Esercizi personali</span>
+              <span class="setting-val">${dati.esercizi_personali.length}</span>
+            </div>
+          </div>
+          <p class="modal-warning">Confermando verranno sostituiti tutti i dati personali presenti su questo iPhone. Il catalogo esercizi non cambia.</p>
+          <div class="modal-actions">
+            <button type="button" class="btn btn-ghost" id="btnAnnullaImport">Annulla</button>
+            <button type="button" class="btn btn-primary" id="btnConfermaImport">Importa</button>
+          </div>
+        `;
+
+        apriModale("Riepilogo backup", riepilogoHtml);
+
+        document.getElementById("btnAnnullaImport").addEventListener("click", chiudiModale);
+        document.getElementById("btnConfermaImport").addEventListener("click", confermaImportazioneBackup);
+      } catch (err) {
+        apriModale("File non valido", `
+          <p class="modal-warning">${escapeHtml(err && err.message ? err.message : "Impossibile leggere il file.")}</p>
+          <button type="button" class="btn btn-secondary" id="btnChiudiErroreImport">Chiudi</button>
+        `);
+        document.getElementById("btnChiudiErroreImport").addEventListener("click", chiudiModale);
+      }
+    }
+
+    async function confermaImportazioneBackup() {
+      const dati = stato.importInAttesa;
+      if (!dati) {
+        chiudiModale();
+        return;
+      }
+
+      const btnConf = document.getElementById("btnConfermaImport");
+      if (btnConf) {
+        btnConf.disabled = true;
+        btnConf.textContent = "Importazione...";
+      }
+
+      try {
+        // Converte le foto base64 in Blob JPEG per lo store IndexedDB
+        const fotoPerDb = [];
+        for (const f of dati.foto) {
+          if (!f || !f.id) continue;
+          const recordFoto = {
+            id: f.id,
+            esercizio: f.esercizio || "",
+            data: f.data || dataOggiIso()
+          };
+          if (f.blob instanceof Blob) {
+            recordFoto.blob = f.blob;
+          } else if (typeof f.jpeg_base64 === "string" && f.jpeg_base64.length > 0) {
+            recordFoto.blob = base64ToBlob(f.jpeg_base64, "image/jpeg");
+          }
+          fotoPerDb.push(recordFoto);
+        }
+
+        await dbSostituisciTuttiDati({
+          schede: dati.schede,
+          sedute: dati.sedute,
+          registrazioni: dati.registrazioni,
+          misure: dati.misure,
+          foto: fotoPerDb,
+          esercizi_personali: dati.esercizi_personali,
+          regolazioni: dati.regolazioni,
+          video_personali: dati.video_personali,
+          impostazioni: dati.impostazioni
+        });
+
+        chiudiModale();
+        await caricaStatoPersonale();
+        await renderSchermataCorrente();
+        mostraToast("Backup importato correttamente");
+      } catch (err) {
+        chiudiModale();
+        mostraToast("Errore importazione: " + (err && err.message ? err.message : "riprova"));
       }
     }
 
@@ -1241,7 +2097,9 @@
        ===================================================================== */
     function mostraBannerAggiornamento(workerInAttesa) {
       stato.swWaiting = workerInAttesa;
-      document.getElementById("updateBanner").classList.add("visibile");
+      if (!stato.sedutaInCorso) {
+        document.getElementById("updateBanner").classList.add("visibile");
+      }
     }
 
     async function registraServiceWorker() {
@@ -1267,20 +2125,22 @@
 
         let ricaricando = false;
         navigator.serviceWorker.addEventListener("controllerchange", () => {
-          if (ricaricando) return;
+          if (ricaricando || stato.sedutaInCorso) return;
           ricaricando = true;
           window.location.reload();
         });
       } catch (err) {
-        aggiungiLog("Service worker", "Registrazione non riuscita (normale in anteprima): " + (err && err.message ? err.message : String(err)));
+        // Normale in anteprima Canvas
       }
     }
 
     async function avviaApp() {
       caricaFontLocali();
-      document.getElementById("versionChip").textContent = "v" + APP_VERSION;
 
-      // Apri DB (o attiva memoria temporanea se in anteprima)
+      // Avviso standalone (sezione 6)
+      document.getElementById("bannerStandalone").classList.toggle("visibile", !isStandalone());
+
+      // Apri database (o memoria temporanea in anteprima)
       await apriDatabase();
       if (usaMemoriaTemporanea) {
         document.getElementById("bannerAnteprima").classList.add("visibile");
@@ -1296,35 +2156,44 @@
       }
 
       // Registra service worker
-      await registraServiceWorker();
+      registraServiceWorker();
 
-      // Verifica stato iniziale
-      await verificaStatoSistema(false);
+      // Carica dati personali e catalogo
+      await Promise.all([
+        caricaStatoPersonale(),
+        caricaCatalogoBase()
+      ]);
 
-      // Collega i 6 pulsanti di prova
-      document.getElementById("btnStato").addEventListener("click", () => verificaStatoSistema(true));
-      document.getElementById("btnSuono").addEventListener("click", provaSuono);
-      document.getElementById("btnTimer").addEventListener("click", avviaTimer10s);
-      document.getElementById("btnWakeLock").addEventListener("click", toggleWakeLock);
-      document.getElementById("btnEsporta").addEventListener("click", provaEsporta);
-      document.getElementById("btnCatalogo").addEventListener("click", provaCatalogo);
+      // Eventi globali
+      window.addEventListener("hashchange", renderSchermataCorrente);
 
-      // Pulsante aggiornamento SW
+      document.getElementById("inputImportBackup").addEventListener("change", gestisciFileImportato);
+
+      document.getElementById("modalBackdrop").addEventListener("click", (event) => {
+        if (event.target === event.currentTarget) {
+          chiudiModale();
+        }
+      });
+
       document.getElementById("btnAggiorna").addEventListener("click", () => {
-        if (stato.swWaiting) {
+        if (stato.swWaiting && !stato.sedutaInCorso) {
           stato.swWaiting.postMessage({ type: "SKIP_WAITING" });
         }
       });
 
-      // Ricalcola timer e riattiva wake lock al ritorno in primo piano (sezione 6)
       document.addEventListener("visibilitychange", async () => {
         if (document.visibilityState === "visible") {
-          aggiornaTimer();
           if (stato.wakeLockVoluto && (!stato.wakeLockSentinel || stato.wakeLockSentinel.released)) {
             await richiediWakeLock();
           }
         }
       });
+
+      // Hash iniziale
+      if (!window.location.hash) {
+        window.history.replaceState(null, "", "#allena");
+      }
+      await renderSchermataCorrente();
     }
 
     document.addEventListener("DOMContentLoaded", avviaApp);
