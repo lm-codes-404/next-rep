@@ -4,9 +4,9 @@ Questo file racconta come è nata e come cresce l'app: cosa è stato fatto, da c
 
 ## Come si aggiorna
 
-- **Chi:** Gemini a ogni passo di DESIGN.md (sezione 7), oppure l'utente a mano per i passi senza Gemini.
-- **Quando:** dopo aver caricato i file e fatto la lista di controllo sull'iPhone.
-- **Come:** nella chat del passo scrivi a Gemini i risultati della lista di controllo (ok, non ok, note). Gemini restituisce questo file **completo** con la tabella "Stato dei passi" aggiornata e una nuova voce in cima al "Registro". Lo carichi su GitHub al posto del precedente.
+- **Chi:** chi fa la modifica (Gemini, Claude o l'utente a mano).
+- **Quando:** dopo aver caricato la modifica su GitHub e provato l'app sull'iPhone.
+- **Come:** Gemini scrive **solo la nuova voce** (regola 8 di DESIGN, sezione 0), mai il file intero. Su GitHub apri `CHANGELOG.md` → matita → incolla la voce in cima al "Registro" e, se serve, aggiorna a mano la riga della tabella "Stato dei passi" → Commit changes.
 - **Regole:** voce nuova sempre in cima; non cancellare le voci vecchie; date nel formato AAAA-MM-GG; **nessun dato personale** (pesi, misure, salute, nomi): il repository è pubblico.
 
 Modello di voce:
@@ -32,12 +32,20 @@ Modello di voce:
 | 4 | Riepilogo, record, giorno giusto | Fatto | 0.4.0 | 2026-12-18 |
 | 5 | Seduta flessibile (parte 1 del passo 5) | Da provare su iPhone | 0.5.0 | 2026-12-18 |
 | 5 | Libreria e dettaglio esercizio (parte 2 del passo 5) | Da provare su iPhone | 0.5.1 | 2026-12-18 |
-| 5b | Immagini degli esercizi | Da fare | - | - |
+| 5b | Immagini degli esercizi (disegni versione 1) | Da provare su iPhone | 1.1.0 | 2026-12-18 |
 | 6 | Schede | Da provare su iPhone | 0.6.0 | 2026-12-18 |
 | 7 | Corpo e misure | Da provare su iPhone | 0.7.0 | 2026-12-18 |
 | 8 | Rifinitura e versione 1.0 | Da provare su iPhone | 1.0.0 | 2026-12-18 |
 
 ## Registro
+
+### 2026-12-18 · Passo 5b · versione 1.1.0 · fatto da: Claude
+- Fatto: un disegno per ognuno dei 49 esercizi del catalogo in `img/<id>.svg` (1200 × 600, circa 4 KB l'uno, due riquadri inizio e fine, figura stilizzata, muscoli principali in arancione). L'app cerca le immagini per nome file: prima la foto dell'utente (solo in allenamento), poi `img/<id>.jpg`, poi `img/<id>.svg`. Se non trova niente (per esempio un esercizio personale senza foto) il riquadro non compare più, invece di occupare mezzo schermo con un'icona piccola. Il service worker non cambia: le immagini si aggiornano dalla rete in background e restano disponibili offline.
+- Regole per Gemini riscritte (DESIGN sezione 0 e "Come si aggiorna" qui sopra): Gemini non restituisce più file interi, che lo bloccavano, ma blocchi CERCA / SOSTITUISCI da applicare da computer, e per il registro solo la nuova voce.
+- File: `index.html`, `sw.js`, `img/*.svg` (49), `DESIGN.md`, `CHANGELOG.md`.
+- Prove iPhone: da fare con la lista di controllo del passo 5b. Provato in un browser in formato iPhone (402 × 874): il JPG ha la precedenza sullo SVG, lo SVG fa da riserva, la foto dell'utente non valida passa alle immagini del catalogo, senza immagini il riquadro sparisce; disegno controllato nel dettaglio esercizio.
+- Decisioni: per migliorare un'immagine basta caricare `<id>.jpg` nella cartella `img/` (anche dall'iPhone), senza toccare catalogo o codice. I disegni SVG restano come riserva.
+- Aperto: nessuno.
 
 ### 2026-12-18 · Passo 8 · versione 1.0.0 · fatto da: Claude
 - Fatto: revisione di tutta l'app rispetto a DESIGN (sezioni 1, 3, 5, 6). Problemi trovati e corretti:

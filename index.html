@@ -1261,31 +1261,15 @@
       position: relative;
     }
 
+    .ex-media-box[hidden] {
+      display: none;
+    }
+
     .ex-media-box img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
-    }
-
-    .ex-media-placeholder {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      color: var(--muted);
-      padding: 12px;
-      text-align: center;
-    }
-
-    .ex-media-placeholder span {
-      font-family: var(--font-display);
-      font-weight: 600;
-      font-size: 11px;
-      line-height: 1.1;
-      text-transform: uppercase;
-      color: var(--muted);
     }
 
     /* Obiettivo + ultima volta + regolazioni */
@@ -2961,7 +2945,7 @@
     /* =====================================================================
        CONFIG
        ===================================================================== */
-    const APP_VERSION = "1.0.0";
+    const APP_VERSION = "1.1.0";
     const PAUSA_CAMBIO_DEFAULT_SEC = 180;
     const PAUSA_CAMBIO_MAX_SEC = 300;
     const PAUSA_CAMBIO_PASSO_SEC = 30;
@@ -4683,7 +4667,8 @@
       }).join("");
 
       const fotoUtenteUrl = getFotoUrlUtente(exEffettivoId);
-      const imgUrl = fotoUtenteUrl || (ASSET_BASE + "img/" + encodeURIComponent(exEffettivoId) + ".jpg");
+      const imgCandidati = (fotoUtenteUrl ? [fotoUtenteUrl] : []).concat(getUrlImmaginiEsercizio(exEffettivoId));
+      const imgUrl = imgCandidati[0];
 
       const haSuccessivo = indice < totale - 1;
       let nextSub = "Fine allenamento";
@@ -4870,20 +4855,7 @@
         </section>
       `;
 
-      const imgEl = document.getElementById("exMediaImg");
-      if (imgEl) {
-        imgEl.addEventListener("error", () => {
-          const box = document.getElementById("exMediaBox");
-          if (box) {
-            box.innerHTML = `
-              <div class="ex-media-placeholder">
-                ${iconaGruppoSvg(exEffettivo.gruppo)}
-                <span>${escapeHtml(exEffettivo.gruppo || "Esercizio")}</span>
-              </div>
-            `;
-          }
-        });
-      }
+      collegaImmagineEsercizio(document.getElementById("exMediaImg"), document.getElementById("exMediaBox"), imgCandidati);
 
       collegaEventiSeduta(ctx, bozza);
       avviaOrologioSeduta();
@@ -6773,7 +6745,7 @@
           ${badges ? `<div class="ex-badges">${badges}</div>` : ""}
 
           <div class="ex-media-box" id="detMediaBox">
-            <img id="detMediaImg" src="${escapeHtml(ASSET_BASE + "img/" + encodeURIComponent(ex.id) + ".jpg")}" alt="${escapeHtml(ex.nome)}: posizione iniziale e finale">
+            <img id="detMediaImg" src="${escapeHtml(getUrlImmaginiEsercizio(ex.id)[0])}" alt="${escapeHtml(ex.nome)}: posizione iniziale e finale">
           </div>
 
           <article class="card">
@@ -6848,18 +6820,7 @@
         });
       });
 
-      const img = document.getElementById("detMediaImg");
-      img.addEventListener("error", () => {
-        const box = document.getElementById("detMediaBox");
-        if (box) {
-          box.innerHTML = `
-            <div class="ex-media-placeholder">
-              ${iconaGruppoSvg(ex.gruppo)}
-              <span>${escapeHtml(ex.gruppo || "Esercizio")}</span>
-            </div>
-          `;
-        }
-      });
+      collegaImmagineEsercizio(document.getElementById("detMediaImg"), document.getElementById("detMediaBox"), getUrlImmaginiEsercizio(ex.id));
 
       const inpFoto = document.getElementById("inpFotoEsercizio");
       document.getElementById("btnAggiungiFoto").addEventListener("click", () => {
@@ -8832,6 +8793,27 @@
       const campo = box.querySelector("input, select, textarea");
       if (campo && !campo.disabled) campo.focus();
     });
+
+    /* Passo 5b: immagini degli esercizi per nome file, senza toccare il codice.
+       Ordine: img/<id>.jpg (immagine migliore, per esempio fatta con Gemini), poi img/<id>.svg
+       (disegno della versione 1); se non c'è nessuna delle due, il riquadro sparisce. */
+    function getUrlImmaginiEsercizio(exId) {
+      const base = ASSET_BASE + "img/" + encodeURIComponent(exId || "");
+      return [base + ".jpg", base + ".svg"];
+    }
+
+    function collegaImmagineEsercizio(imgEl, boxEl, candidati) {
+      if (!imgEl || !boxEl) return;
+      let indice = 0;
+      imgEl.addEventListener("error", () => {
+        indice += 1;
+        if (indice < candidati.length) {
+          imgEl.src = candidati[indice];
+        } else {
+          boxEl.hidden = true;
+        }
+      });
+    }
 
     async function renderSchermataCorrente() {
       const parsed = parseHashRoute();

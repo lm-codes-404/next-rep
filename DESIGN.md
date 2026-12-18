@@ -1,43 +1,46 @@
 # NEXT/REP: documento di progetto
 
-Versione 1.3 del 18/12/2026. App personale per la palestra, progettata per iPhone 17 Pro e utilizzabile in autonomia da chiunque sul proprio dispositivo (dati solo locali).
+Versione 1.4 del 18/12/2026. App personale per la palestra, progettata per iPhone 17 Pro e utilizzabile in autonomia da chiunque sul proprio dispositivo (dati solo locali).
 Questo documento è la fonte unica: ogni passo di costruzione si basa solo su quello che è scritto qui.
 
 ---
 
 ## 0. Come usare questo documento con Gemini
 
-**Strumenti, solo iPhone:** app **Gemini** con **Canvas**, **Safari** su github.com, app **File** (iCloud Drive, cartella `NEXT-REP`).
+L'app è costruita (passi 0-8 della sezione 7). Questa sezione dice come fare le modifiche future senza bloccare Gemini: Gemini **non riscrive mai un file intero** (`index.html` supera le 9.000 righe), scrive solo blocchi mirati CERCA / SOSTITUISCI che si applicano da computer.
 
-**Per ogni passo (sezione 7):**
-1. **Prepara gli allegati in File.** In Safari apri `https://raw.githubusercontent.com/lm-codes-404/next-rep/main/DESIGN.md` → Condividi → **Salva in File** → iCloud Drive → `NEXT-REP`. Fai lo stesso con `CHANGELOG.md` e, dal passo 3 in poi, con `index.html` e `sw.js`. Se File chiede di sostituire la copia vecchia, rispondi **Sostituisci**: deve esserci sempre l'ultima versione.
-2. Nell'app Gemini apri una **nuova chat**, scegli il modello **Pro** e attiva **Canvas** (pulsante degli strumenti sotto la casella di testo).
-3. Allega i file con **+** → File, poi incolla le **regole per Gemini** qui sotto seguite dal **prompt del passo** (sezione 7).
-4. Prova il risultato con **Anteprima** in alto nel Canvas.
-5. **Porta il codice su GitHub**, un file alla volta, da Safari (**sempre prima `index.html` e poi `sw.js`**):
-   - nel Canvas apri il codice del file e copialo tutto (pulsante copia, oppure tocco lungo → Seleziona tutto → Copia);
-   - **file nuovo:** in `github.com/lm-codes-404/next-rep` tocca **Add file → Create new file**, scrivi il nome esatto (`index.html`, `sw.js`, `manifest.webmanifest`), tocca l'area del testo → **Incolla** → **Commit changes**;
-   - **file che esiste già:** apri il file → **matita** (Edit) → tocco lungo nel testo → **Seleziona tutto** → **Incolla** → **Commit changes**; per file lunghi (`index.html`), su iPhone è spesso più rapido usare **Delete file → Commit** e poi **Add file → Create new file**;
-   - non passare mai da Note o altre app di testo: cambiano virgolette e formattazione e rompono il codice.
-6. **Prima del commit** scorri fino in fondo e controlla che `index.html` finisca con `</html>`: se manca, la risposta di Gemini è stata troncata. Chiedi "il file è incompleto, restituiscilo intero" e riprova.
-7. Aspetta 1-2 minuti e prova l'app dall'icona sulla Home con la **lista di controllo** del passo. Passa al passo successivo solo se la lista è tutta ok.
-   - **Registra il passo:** torna nella stessa chat Gemini, scrivi i risultati della lista (ok, non ok, note) e chiedi "aggiorna CHANGELOG.md". Copia il file completo che ti restituisce e sostituisci `CHANGELOG.md` su GitHub.
-8. **Se un caricamento rompe l'app:** su GitHub apri il file → **History** → scegli la versione precedente → copiane il contenuto e reincollalo. I tuoi dati restano al sicuro nell'app, non dipendono dai file del sito.
+**Cosa allegare a Gemini (notebook o chat):** sempre `DESIGN.md` e `CHANGELOG.md`; `index.html` (o `sw.js`) solo se la modifica tocca il codice: Gemini lo legge per copiare il testo esatto da cercare, non lo restituisce. Per schede, allenamento e immagini non serve codice.
 
 **Regole per Gemini (incollale all'inizio di ogni chat):**
 
 ```
 Sei lo sviluppatore di NEXT/REP. Regole obbligatorie:
 1. Segui solo DESIGN.md. Se qualcosa non è scritto, scegli la soluzione più semplice e dimmelo in una riga.
-2. Restituisci sempre i file COMPLETI, mai pezzi o "resto invariato".
-3. Non cambiare niente che il passo non chiede. Non rimuovere funzioni esistenti.
+2. Non restituire MAI un file intero. Per ogni modifica scrivi un blocco così:
+   FILE: index.html
+   CERCA (testo copiato esatto dal file, 3-10 righe, presente una sola volta):
+   ...
+   SOSTITUISCI CON:
+   ...
+   Al massimo 5 blocchi per risposta. Se ne servono di più, dividi la modifica in passi e fermati dopo il primo.
+3. Non cambiare niente che la richiesta non chiede. Non rimuovere funzioni esistenti.
 4. Solo HTML, CSS e JavaScript semplici in un unico index.html. Nessun framework, nessuna libreria esterna, nessuna CDN.
-5. Testi dell'interfaccia in italiano. Titoli e nomi degli esercizi in MAIUSCOLO (via CSS), descrizioni in minuscolo normale.
+5. Testi in italiano e generici ("questo dispositivo"). Titoli e nomi degli esercizi in MAIUSCOLO (via CSS), descrizioni in minuscolo normale. Ogni elemento toccabile almeno 44 × 44 punti.
 6. Nessun dato personale nel codice. I dati arrivano da esercizi.json (catalogo) e da IndexedDB (dati personali).
-7. A ogni rilascio aumenta APP_VERSION in index.html e CACHE_VERSION in sw.js. Su GitHub carica sempre prima index.html e poi sw.js.
-8. A fine risposta elenca: file prodotti, cosa è cambiato, cosa devo provare sull'iPhone.
-9. Quando ti do i risultati delle prove, restituisci CHANGELOG.md COMPLETO: aggiorna la tabella "Stato dei passi" e aggiungi in cima al "Registro" una voce con il modello del file. Nessun dato personale.
+7. A ogni modifica del codice aumenta APP_VERSION in index.html e CACHE_VERSION in sw.js alla stessa versione, con un blocco CERCA / SOSTITUISCI ciascuno.
+8. A fine risposta elenca: cosa cambia, cosa devo provare sull'iPhone, e la sola voce da aggiungere in cima al "Registro" di CHANGELOG.md (mai il file intero). Nessun dato personale nella voce.
 ```
+
+**Come applicare i blocchi (da computer):**
+1. Su `github.com/lm-codes-404/next-rep` apri il file → **matita** (Edit).
+2. Per ogni blocco: clicca nel testo, **Ctrl+F**, cerca una riga del testo CERCA, seleziona tutto il testo CERCA e incolla al suo posto il SOSTITUISCI CON. Se il testo CERCA non si trova identico, non indovinare: chiedi a Gemini di rifare il blocco partendo dal file attuale.
+3. **Commit changes**. Sempre prima `index.html` e poi `sw.js`.
+4. Apri `CHANGELOG.md` → matita → incolla la voce in cima al "Registro" (e, se serve, aggiorna la riga della tabella "Stato dei passi") → **Commit changes**.
+5. Dopo 1-2 minuti apri l'app dall'icona: compare "Nuova versione disponibile · AGGIORNA". Provala con quello che Gemini ha elencato.
+
+**Dall'iPhone, senza codice:** nuove schede (Schede → Copia prompt AI → incolla in Gemini → Importa scheda), domande su allenamento e alimentazione, immagini degli esercizi (passo 5b: si caricano come file nella cartella `img/`).
+
+**Se una modifica rompe l'app:** su GitHub apri il file → **History** → apri la versione precedente → **Raw** → copia tutto → torna al file → matita → seleziona tutto → incolla → **Commit changes** (da computer). I tuoi dati restano al sicuro nell'app, non dipendono dai file del sito.
 
 ---
 
@@ -151,7 +154,7 @@ Già pronto, 49 esercizi. Struttura di ogni esercizio:
 - `assistito: true` (solo trazioni assistite): il peso **aiuta**, quindi meno kg = meglio. Record e grafici vanno letti al contrario.
 - `consigli`: `posizione`, `esecuzione`, `respirazione`, `errori` e `collo` vengono mostrati nei **Consigli di esecuzione** (pannello espandibile in allenamento e card ESECUZIONE nel dettaglio). `collo` compare come riga "Collo", per ogni esercizio che ce l'ha.
 - `attenzione_cervicale: true` (tirate al mento, squat con bilanciere): resta nei dati e nel "Copia prompt AI" (così l'AI evita quegli esercizi), ma l'interfaccia non lo usa: niente badge, niente riquadro e niente conferma. L'indicazione morbida è la riga "Collo".
-- `immagini`: lasciato vuoto. L'app cerca da sola `ASSET_BASE + "img/<id>.jpg"`: **un'immagine per esercizio, larga 1200 × 600, con due riquadri** (va bene anche un'altra misura: l'app la mostra in un riquadro 2:1 con `object-fit: cover`) (a sinistra posizione iniziale, a destra posizione finale). Se non esiste, mostra un riquadro con l'icona del gruppo muscolare. Per aggiungere immagini basta caricarle nella cartella `img/`, senza toccare il catalogo (vedi passo 5b).
+- `immagini`: lasciato vuoto. L'app cerca da sola `ASSET_BASE + "img/<id>.jpg"` e, se manca, `ASSET_BASE + "img/<id>.svg"`: **un'immagine per esercizio, larga 1200 × 600, con due riquadri** (va bene anche un'altra misura: l'app la mostra in un riquadro 2:1 con `object-fit: cover`) (a sinistra posizione iniziale, a destra posizione finale). Ogni esercizio del catalogo ha già un disegno `.svg` (versione 1); un `.jpg` con lo stesso nome lo sostituisce. Se non c'è nessuna delle due, il riquadro non compare. Per aggiungere o migliorare immagini basta caricarle nella cartella `img/`, senza toccare catalogo e codice (vedi passo 5b).
 - `video`: per ora una ricerca YouTube. L'utente può sostituirlo con un video preciso (sezione 4.2, `video_personali`).
 
 ### 4.2 Dati personali: IndexedDB
@@ -283,7 +286,7 @@ Barra di navigazione: **Allena** (Home), **Esercizi**, **Schede**, **Corpo**. Im
 - **Banner timer attivo (quando il timer è in corso):** ben visibile in alto nella schermata dell'esercizio, mostra tipo ("Recupero serie" o "Pausa cambio"), anello, tempo residuo e pulsante **SALTA** per fermarlo subito senza dover scorrere.
 - Testo piccolo: "2 di 9 · gruppo · attrezzo" (più badge `OPZIONALE`, `SOSTITUITO` o `EXTRA` se pertinenti).
 - Riga titolo: nome esercizio grande in MAIUSCOLO (toccandolo apre il dettaglio 5.5) + **checkbox quadrata** a destra per segnare o riaprire l'esercizio.
-- Riquadro immagine (prima foto dell'utente, altrimenti immagine del catalogo, altrimenti icona del gruppo).
+- Riquadro immagine (prima foto dell'utente, poi `img/<id>.jpg`, poi `img/<id>.svg`; se non c'è niente, il riquadro non compare).
 - Riga: obiettivo (es. 3 × 8-10) e ultima volta (es. 50 kg · 15/12). Regolazioni se presenti.
 - Pannello espandibile **CONSIGLI DI ESECUZIONE** (chiuso di default): posizione, passi numerati, respirazione, errori comuni, collo.
 - Riquadro inserimento: **− [peso] +**, serie, ripetizioni, link "serie diverse". Per i tipi `tempo`, `rip` e `cardio` i campi si adattano (secondi, ripetizioni, minuti e livello).
@@ -316,7 +319,7 @@ Barra di navigazione: **Allena** (Home), **Esercizi**, **Schede**, **Corpo**. Im
 
 ### 5.5 Dettaglio esercizio (`#esercizio/<id>`)
 - Gruppo e attrezzo, nome grande, badge (giorno, alternativa, personale, archiviato).
-- Immagine dell'esercizio (`img/<id>.jpg`, due riquadri: inizio e fine) e le foto dell'utente, con pulsante **aggiungi foto** (`<input type="file" accept="image/*">`, foto rimpicciolita a lato lungo 1200 px, JPEG qualità 0,8, salvata come Blob).
+- Immagine dell'esercizio (`img/<id>.jpg` o, se manca, `img/<id>.svg`, due riquadri: inizio e fine; nessun riquadro se non c'è) e le foto dell'utente, con pulsante **aggiungi foto** (`<input type="file" accept="image/*">`, foto rimpicciolita a lato lungo 1200 px, JPEG qualità 0,8, salvata come Blob).
 - Pulsante arancione GUARDA IL VIDEO (apre `video_personali` se presente, altrimenti il catalogo) e "cambia video" per incollare un link.
 - Card ESECUZIONE con i passi numerati, posizione, respirazione, errori comuni.
 - Card regolazioni macchina, modificabile (testo libero).
@@ -391,7 +394,7 @@ Regola generale in alto: ogni 2-4 settimane, stessa ora del giorno, metro da sar
 
 ## 7. Passi di costruzione
 
-Ogni passo produce file completi da caricare su GitHub e una lista di controllo da fare sull'iPhone.
+Storico della costruzione: ogni passo ha prodotto i file da caricare su GitHub e una lista di controllo da fare sull'iPhone. Le liste di controllo restano utili per riprovare l'app; per le modifiche nuove valgono le regole della sezione 0 (blocchi CERCA / SOSTITUISCI, mai file interi).
 
 ### Passo 0: preparazione (lo fai tu, senza Gemini)
 
@@ -499,9 +502,11 @@ APP_VERSION "0.5.0", CACHE_VERSION "v0.5.0".
 - [ ] In seduta: spunta un esercizio → parte la pausa cambio (3:00) e si apre il prossimo esercizio con timer in alto e pulsante SALTA funzionante.
 - [ ] In seduta: sostituisci un esercizio con uno qualsiasi del catalogo e aggiungi un esercizio extra → si registrano correttamente nello storico senza cambiare la scheda.
 
-### Passo 5b: immagini degli esercizi (lo fai tu con Gemini, quando vuoi)
+### Passo 5b: immagini degli esercizi
 
-Non serve codice: l'app del passo 5 mostra già le immagini che trova in `img/`. **Strada scelta:** un'immagine per esercizio generata da Gemini, con due riquadri (inizio e fine) nello stesso stile. È la soluzione più veloce (una richiesta per esercizio invece di due), le immagini sono pubblicabili e restano coerenti.
+**Versione 1 (fatta, 1.1.0):** ogni esercizio del catalogo ha un disegno `img/<id>.svg` (1200 × 600, due riquadri inizio e fine, figura stilizzata, muscoli principali in arancione), disegnato da Claude.
+
+**Per migliorare un'immagine (senza codice, anche dall'iPhone):** l'app cerca prima `img/<id>.jpg`, poi `img/<id>.svg`, quindi basta caricare `<id>.jpg` nella cartella `img/` e vince sul disegno. Un'immagine per esercizio generata da Gemini, con due riquadri (inizio e fine) nello stesso stile: una richiesta per esercizio, nessun codice, quindi Gemini non si blocca.
 
 1. Nel notebook Gemini (o in una chat Gemini) chiedi un'immagine per volta con questo prompt, cambiando solo nome e descrizione dell'esercizio:
 ```
@@ -520,7 +525,7 @@ Macchinario generico, nessun testo, nessun logo, nessun marchio, nessun volto re
 
 Priorità: prima gli esercizi della scheda attiva, poi le loro alternative, poi il resto del catalogo. **Mai** usare immagini copiate da siti, app o video.
 
-**Lista di controllo:** dopo aver caricato `pulley-basso-triangolo.jpg`, il dettaglio del Pulley basso e l'allenamento in corso la mostrano (anche offline, dopo la prima apertura).
+**Lista di controllo:** senza caricare niente, il dettaglio di ogni esercizio del catalogo mostra il disegno; un esercizio personale senza foto non ha riquadro. Dopo aver caricato `pulley-basso-triangolo.jpg`, il dettaglio del Pulley basso e l'allenamento in corso mostrano la nuova immagine al posto del disegno alla prossima apertura (se sostituisci un `.jpg` già caricato, alla seconda apertura); offline la mostrano dopo la prima volta.
 
 ### Passo 6: schede (creazione, versioni, prompt AI, import)
 
