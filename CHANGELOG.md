@@ -1,70 +1,104 @@
-# NEXT/REP: registro delle modifiche
-
+NEXT/REP: registro delle modifiche
 Questo file racconta come è nata e come cresce l'app: cosa è stato fatto, da chi, cosa è stato provato sull'iPhone e cosa è rimasto aperto. Serve a riprendere il lavoro in futuro, anche con un altro assistente, senza dover ricostruire tutto.
-
-## Come si aggiorna
-
-- **Chi:** Gemini a ogni passo di DESIGN.md (sezione 7), oppure l'utente a mano per i passi senza Gemini.
-- **Quando:** dopo aver caricato i file e fatto la lista di controllo sull'iPhone.
-- **Come:** nella chat del passo scrivi a Gemini i risultati della lista di controllo (ok, non ok, note). Gemini restituisce questo file **completo** con la tabella "Stato dei passi" aggiornata e una nuova voce in cima al "Registro". Lo carichi su GitHub al posto del precedente.
-- **Regole:** voce nuova sempre in cima; non cancellare le voci vecchie; date nel formato AAAA-MM-GG; **nessun dato personale** (pesi, misure, salute, nomi): il repository è pubblico.
-
+Come si aggiorna
+￼ Chi: Gemini a ogni passo di DESIGN.md (sezione 7), oppure l'utente a mano per i passi senza Gemini.
+￼ Quando: dopo aver caricato i file e fatto la lista di controllo sull'iPhone.
+￼ Come: nella chat del passo scrivi a Gemini i risultati della lista di controllo (ok, non ok, note). Gemini restituisce questo file completo con la tabella "Stato dei passi" aggiornata e una nuova voce in cima al "Registro". Lo carichi su GitHub al posto del precedente.
+￼ Regole: voce nuova sempre in cima; non cancellare le voci vecchie; date nel formato AAAA-MM-GG; nessun dato personale (pesi, misure, salute, nomi): il repository è pubblico.
 Modello di voce:
+Stato dei passi
+Passo
+Contenuto
+Stato
+Versione
+Data
+Progetto
+Analisi, design, catalogo, DESIGN.md
+Fatto
+-
+2026-12-18
+0
+File di partenza su GitHub
+Fatto
+-
+2026-12-18
+1
+Prova tecnica
+Fatto
+0.1.0
+2026-12-18
+2
+Struttura, dati e backup
+Fatto
+0.2.0
+2026-12-18
+3
+Home e allenamento in corso
+Fatto
+0.3.0
+2026-12-18
+4
+Riepilogo, record, giorno giusto
+Fatto
+0.4.0
+2026-12-18
+5
+Libreria e dettaglio esercizio
+Da fare
+0.5.0
+-
+5b
+Immagini degli esercizi
+Da fare
+-
+-
+6
+Schede
+Da fare
+0.6.0
+-
+7
+Corpo e misure
+Da fare
+0.7.0
+-
+8
+Rifinitura e versione 1.0
+Da fare
+1.0.0
+-
 
-```
-### AAAA-MM-GG · Passo N · versione X.Y.Z · fatto da: Gemini | utente | Claude
-- Fatto: cosa è stato costruito o cambiato.
-- File: file caricati su GitHub.
-- Prove iPhone: esito della lista di controllo (ok / non ok, con nota).
-- Decisioni: scelte prese che DESIGN.md non diceva (vanno riportate anche in DESIGN.md).
-- Aperto: problemi o cose da rifare.
-```
-
-## Stato dei passi
-
-| Passo | Contenuto | Stato | Versione | Data |
-|---|---|---|---|---|
-| Progetto | Analisi, design, catalogo, DESIGN.md | Fatto | - | 2026-12-18 |
-| 0 | File di partenza su GitHub | Fatto | - | 2026-12-18 |
-| 1 | Prova tecnica | Fatto | 0.1.0 | 2026-12-18 |
-| 2 | Struttura, dati e backup | Fatto | 0.2.0 | 2026-12-18 |
-| 3 | Home e allenamento in corso | Fatto | 0.3.0 | 2026-12-18 |
-| 4 | Riepilogo, record, giorno giusto | Da fare | 0.4.0 | - |
-| 5 | Libreria e dettaglio esercizio | Da fare | 0.5.0 | - |
-| 5b | Immagini degli esercizi | Da fare | - | - |
-| 6 | Schede | Da fare | 0.6.0 | - |
-| 7 | Corpo e misure | Da fare | 0.7.0 | - |
-| 8 | Rifinitura e versione 1.0 | Da fare | 1.0.0 | - |
-
-## Registro
-
-### 2026-12-18 · Passo 3 · versione 0.3.0 · fatto da: Gemini
-- Fatto: costruita la Home (`#allena`) con card arancione, regola "prossimo giorno", anello settimanale e cambio giorno alternativo; costruito l'allenamento in corso (`#seduta`) con barra a segmenti, valori precompilati dallo storico, pulsanti `−`/`+`, modalità serie diverse, tipi peso/rip/tempo/cardio, alternativa per la singola seduta, timer recupero su timestamp con 3 bip e lampeggio, swipe tra esercizi, elenco, wake lock e salvataggio continuo dello stato seduta. Aggiornato `sw.js` (`v0.3.1`) con `cache: "no-cache"` per evitare il blocco della cache HTTP di GitHub Pages.
-- File: `index.html`, `sw.js`.
-- Prove iPhone: ok su tutti i 7 punti di controllo (proposta giorno base, precompilazione valori, incremento peso e serie diverse, timer recupero, sostituzione con alternativa, ripresa seduta dopo chiusura forzata, schermo acceso).
-- Decisioni: su richiesta utente, a partire dal passo 4 (da riportare anche in `DESIGN.md`): 1) sostituito il riquadro del collo con i consigli di esecuzione espandibili (posizione, passi, respirazione, errori comuni), mantenendo il solo badge sugli esercizi da segnalare; 2) il timer breve (`recupero_sec`) parte tra una serie e l'altra tramite checkbox di serie, mentre tra un esercizio e il successivo resta opzionale una pausa più lunga (`3:00`); 3) sostituito il badge "FATTO" con una checkbox quadrata nell'intestazione dell'esercizio.
-- Aperto: aggiornare `DESIGN.md` con le tre decisioni di usabilità sopra.
-
-### 2026-12-18 · Passo 2 · versione 0.2.0 · fatto da: Gemini
-- Fatto: sostituita la pagina di prova con la struttura dell'app (design system completo, barra di navigazione flottante a 4 voci, routing a hash), database IndexedDB con tutti i 7 archivi della sezione 4.2 + fallback in memoria per anteprima, caricamento catalogo unito agli esercizi personali e schermata Impostazioni completa (esporta/importa backup con riepilogo e conferma, opzioni salvate, stato memoria). Schermate Allena, Esercizi, Schede e Corpo impostate come segnaposto "in arrivo".
-- File: `index.html`, `sw.js`.
-- Prove iPhone: tutto ok. Aggiornamento a v0.2.0, navigazione tra le 4 sezioni, importazione del file iniziale ed esportazione del backup JSON verificate dal file prodotto (2 schede, storico completo e data ultimo backup aggiornata); dati presenti in Impostazioni.
-- Decisioni: record in `meta` salvati come `{ chiave, valore }`; barra di navigazione nascosta dentro `#impostazioni` con pulsante indietro in alto a sinistra; aggiunto in Impostazioni un riepilogo numerico dei dati sul dispositivo per verificare la persistenza.
-- Aperto: nessuno.
-
-### 2026-12-18 · Passo 1 · versione 0.1.0 · fatto da: Gemini
-- Fatto: creata la mini-app di prova con design system scuro/arancione, font locali da `ASSET_BASE`, service worker offline (pre-cache + aggiornamento in background), manifest PWA e i 6 pulsanti di verifica (Stato, Suono, Timer 10 s, Schermo acceso, Esporta prova, Catalogo).
-- File: `index.html`, `sw.js`, `manifest.webmanifest`.
-- Prove iPhone: tutto ok. Installazione su schermata Home, modalità standalone, service worker attivo, memoria persistente, avvio offline con catalogo (49 esercizi), suono e timer udibili anche con interruttore silenzioso attivo (`audioSession = playback`), timer corretto dopo blocco schermo, wake lock e export da IndexedDB tramite `navigator.share({ files })` verificato dal file JSON prodotto (`"origine": "indexeddb"`).
-- Decisioni: database `next-rep` (v1) già inizializzato con tutti gli archivi della sezione 4.2 di `DESIGN.md` e record di prova salvato in `meta` (`chiave: "prova_passo_1"`) per evitare cambi di schema al passo 2; 3 bip sinusoidali (880, 880, 1175 Hz) e lampeggio di 1 secondo in arancione.
-- Aperto: nessuno. Confermate senza modifiche tutte le regole della sezione 6 di `DESIGN.md` (suono con silenzioso e salvataggio su File).
-
-### 2026-12-18 · Progetto · fatto da: Claude, con l'utente
-- Fatto: analisi dell'app precedente (scheda in due giorni con storico dei carichi); scelta della strada a costo zero: app web installabile sulla Home dell'iPhone, ospitata su GitHub Pages, codice scritto con Gemini Canvas e caricato su GitHub, tutto dall'iPhone (app Gemini, Safari, app File).
-- Fatto: design system arancione su fondo scuro, titoli e nomi esercizi in maiuscolo, barra di navigazione flottante, misure per iPhone 17 Pro.
-- Fatto: catalogo `esercizi.json` versione 2026-12-18b con 49 esercizi (parte alta, addome, cardio e un gruppo gambe di riserva non usato nelle schede), con consigli, indicazione per il collo, alternative e segnalazione degli esercizi pesanti per la cervicale.
-- Fatto: icone (180, 192, 512, maskable) e font Inter e Unbounded locali con licenza SIL OFL 1.1.
-- Fatto: `DESIGN.md` con dati, 9 schermate, regole iPhone, passi di costruzione 0-8 e 5b con prompt e liste di controllo.
-- File: `DESIGN.md`, `CHANGELOG.md`, `esercizi.json`, `icons/`, `fonts/`.
-- Decisioni: dati personali solo sul telefono (IndexedDB) e nei backup in iCloud Drive, mai nel repository; giorno A = Base, giorno B = Complementare, giorno proposto in base alla settimana; le schede nuove possono arrivare da un file in formato `next-rep-scheda`; immagini degli esercizi generate con Gemini (due riquadri, inizio e fine movimento).
-- Aperto: da verificare al passo 1 se il suono si sente con il silenzioso attivo e se il backup si salva in File.
+Registro
+2026-12-18 · Passo 4 · versione 0.4.0 · fatto da: Gemini
+￼ Fatto: completata la schermata Riepilogo (⁠#riepilogo⁠) con anello esercizi completati, durata, serie, kg totali, card arancione nuovi record (con gestione corretta di ⁠assistito: true⁠), esercizi saltati, prossimo giorno, campo nota salvato nella seduta e aggiornamento di ⁠ultimo_giorno⁠ e ⁠ultima_seduta⁠. Completata la Home (⁠#allena⁠) con i riquadri "Sedute settimana" e "Record del mese" e il banner di avviso backup con pulsante SALVA. Applicate in ⁠#seduta⁠ le 3 migliorie di usabilità decise al passo 3: consigli di esecuzione espandibili al posto del box collo, checkbox per singola serie con avvio automatico del recupero breve + pulsante opzionale pausa cambio ⁠3:00⁠, e checkbox quadrata nell'intestazione dell'esercizio.
+￼ File: ⁠index.html⁠, ⁠sw.js⁠.
+￼ Prove iPhone: tutto ok (nuovo record con trofeo e riepilogo, passaggio automatico al giorno complementare in Home, conteggio sedute della settimana e nuove interazioni in seduta).
+￼ Decisioni: su richiesta utente, introdotta la costante ⁠PAUSA_CAMBIO_SEC = 180⁠ (3:00 opzionale tra esercizi) e spostato il recupero breve sulle checkbox delle singole serie (non sull'ultima serie né sul pulsante SALVA).
+￼ Aperto: allineare ⁠DESIGN.md⁠ con le 3 decisioni di usabilità e gli eventuali nuovi commenti di design prima del passo 5.
+2026-12-18 · Passo 3 · versione 0.3.0 · fatto da: Gemini
+￼ Fatto: costruita la Home (⁠#allena⁠) con card arancione, regola "prossimo giorno", anello settimanale e cambio giorno alternativo; costruito l'allenamento in corso (⁠#seduta⁠) con barra a segmenti, valori precompilati dallo storico, pulsanti ⁠−⁠/⁠+⁠, modalità serie diverse, tipi peso/rip/tempo/cardio, alternativa per la singola seduta, timer recupero su timestamp con 3 bip e lampeggio, swipe tra esercizi, elenco, wake lock e salvataggio continuo dello stato seduta. Aggiornato ⁠sw.js⁠ (⁠v0.3.1⁠) con ⁠cache: "no-cache"⁠ per evitare il blocco della cache HTTP di GitHub Pages.
+￼ File: ⁠index.html⁠, ⁠sw.js⁠.
+￼ Prove iPhone: ok su tutti i 7 punti di controllo (proposta giorno base, precompilazione valori, incremento peso e serie diverse, timer recupero, sostituzione con alternativa, ripresa seduta dopo chiusura forzata, schermo acceso).
+￼ Decisioni: su richiesta utente, a partire dal passo 4 (da riportare anche in ⁠DESIGN.md⁠): 1) sostituito il riquadro del collo con i consigli di esecuzione espandibili (posizione, passi, respirazione, errori comuni), mantenendo il solo badge sugli esercizi da segnalare; 2) il timer breve (⁠recupero_sec⁠) parte tra una serie e l'altra tramite checkbox di serie, mentre tra un esercizio e il successivo resta opzionale una pausa più lunga (⁠3:00⁠); 3) sostituito il badge "FATTO" con una checkbox quadrata nell'intestazione dell'esercizio.
+￼ Aperto: aggiornare ⁠DESIGN.md⁠ con le tre decisioni di usabilità sopra.
+2026-12-18 · Passo 2 · versione 0.2.0 · fatto da: Gemini
+￼ Fatto: sostituita la pagina di prova con la struttura dell'app (design system completo, barra di navigazione flottante a 4 voci, routing a hash), database IndexedDB con tutti i 7 archivi della sezione 4.2 + fallback in memoria per anteprima, caricamento catalogo unito agli esercizi personali e schermata Impostazioni completa (esporta/importa backup con riepilogo e conferma, opzioni salvate, stato memoria). Schermate Allena, Esercizi, Schede e Corpo impostate come segnaposto "in arrivo".
+￼ File: ⁠index.html⁠, ⁠sw.js⁠.
+￼ Prove iPhone: tutto ok. Aggiornamento a v0.2.0, navigazione tra le 4 sezioni, importazione del file iniziale ed esportazione del backup JSON verificate dal file prodotto (2 schede, storico completo e data ultimo backup aggiornata); dati presenti in Impostazioni.
+￼ Decisioni: record in ⁠meta⁠ salvati come ⁠{ chiave, valore }⁠; barra di navigazione nascosta dentro ⁠#impostazioni⁠ con pulsante indietro in alto a sinistra; aggiunto in Impostazioni un riepilogo numerico dei dati sul dispositivo per verificare la persistenza.
+￼ Aperto: nessuno.
+2026-12-18 · Passo 1 · versione 0.1.0 · fatto da: Gemini
+￼ Fatto: creata la mini-app di prova con design system scuro/arancione, font locali da ⁠ASSET_BASE⁠, service worker offline (pre-cache + aggiornamento in background), manifest PWA e i 6 pulsanti di verifica (Stato, Suono, Timer 10 s, Schermo acceso, Esporta prova, Catalogo).
+￼ File: ⁠index.html⁠, ⁠sw.js⁠, ⁠manifest.webmanifest⁠.
+￼ Prove iPhone: tutto ok. Installazione su schermata Home, modalità standalone, service worker attivo, memoria persistente, avvio offline con catalogo (49 esercizi), suono e timer udibili anche con interruttore silenzioso attivo (⁠audioSession = playback⁠), timer corretto dopo blocco schermo, wake lock e export da IndexedDB tramite ⁠navigator.share({ files })⁠ verificato dal file JSON prodotto (⁠"origine": "indexeddb"⁠).
+￼ Decisioni: database ⁠next-rep⁠ (v1) già inizializzato con tutti gli archivi della sezione 4.2 di ⁠DESIGN.md⁠ e record di prova salvato in ⁠meta⁠ (⁠chiave: "prova_passo_1"⁠) per evitare cambi di schema al passo 2; 3 bip sinusoidali (880, 880, 1175 Hz) e lampeggio di 1 secondo in arancione.
+￼ Aperto: nessuno. Confermate senza modifiche tutte le regole della sezione 6 di ⁠DESIGN.md⁠ (suono con silenzioso e salvataggio su File).
+2026-12-18 · Progetto · fatto da: Claude, con l'utente
+￼ Fatto: analisi dell'app precedente (scheda in due giorni con storico dei carichi); scelta della strada a costo zero: app web installabile sulla Home dell'iPhone, ospitata su GitHub Pages, codice scritto con Gemini Canvas e caricato su GitHub, tutto dall'iPhone (app Gemini, Safari, app File).
+￼ Fatto: design system arancione su fondo scuro, titoli e nomi esercizi in maiuscolo, barra di navigazione flottante, misure per iPhone 17 Pro.
+￼ Fatto: catalogo ⁠esercizi.json⁠ versione 2026-12-18b con 49 esercizi (parte alta, addome, cardio e un gruppo gambe di riserva non usato nelle schede), con consigli, indicazione per il collo, alternative e segnalazione degli esercizi pesanti per la cervicale.
+￼ Fatto: icone (180, 192, 512, maskable) e font Inter e Unbounded locali con licenza SIL OFL 1.1.
+￼ Fatto: ⁠DESIGN.md⁠ con dati, 9 schermate, regole iPhone, passi di costruzione 0-8 e 5b con prompt e liste di controllo.
+￼ File: ⁠DESIGN.md⁠, ⁠CHANGELOG.md⁠, ⁠esercizi.json⁠, ⁠icons/⁠, ⁠fonts/⁠.
+￼ Decisioni: dati personali solo sul telefono (IndexedDB) e nei backup in iCloud Drive, mai nel repository; giorno A = Base, giorno B = Complementare, giorno proposto in base alla settimana; le schede nuove possono arrivare da un file in formato ⁠next-rep-scheda⁠; immagini degli esercizi generate con Gemini (due riquadri, inizio e fine movimento).
+￼ Aperto: da verificare al passo 1 se il suono si sente con il silenzioso attivo e se il backup si salva in File.
