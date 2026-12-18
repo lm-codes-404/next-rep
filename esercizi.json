@@ -1,0 +1,1451 @@
+{
+  "formato": "next-rep-catalogo",
+  "versione_catalogo": "2026-12-18b",
+  "gruppi": [
+    "Petto",
+    "Dorso",
+    "Spalle",
+    "Bicipiti",
+    "Tricipiti",
+    "Addome",
+    "Gambe",
+    "Cardio"
+  ],
+  "attrezzi": [
+    "Macchinario",
+    "Manubri",
+    "Bilanciere",
+    "Cavi",
+    "Corpo libero",
+    "Cardio"
+  ],
+  "tipi": {
+    "peso": "kg e ripetizioni per serie",
+    "rip": "solo ripetizioni (corpo libero)",
+    "tempo": "secondi per serie",
+    "cardio": "minuti e livello"
+  },
+  "esercizi": [
+    {
+      "id": "chest-press",
+      "nome": "Chest press",
+      "gruppo": "Petto",
+      "muscoli_secondari": [
+        "Tricipiti",
+        "Deltoide anteriore"
+      ],
+      "attrezzo": "Macchinario",
+      "tipo": "peso",
+      "consigli": {
+        "posizione": "Regola il sedile in modo che le maniglie siano all'altezza del centro del petto. Schiena appoggiata, piedi a terra.",
+        "esecuzione": [
+          "Afferra le maniglie con le spalle basse e lontane dalle orecchie.",
+          "Spingi in avanti fino a braccia quasi distese, senza bloccare i gomiti.",
+          "Torna indietro lentamente in 2-3 secondi, senza far toccare i pesi."
+        ],
+        "respirazione": "Espira mentre spingi, inspira mentre torni.",
+        "errori": [
+          "Staccare la schiena dallo schienale.",
+          "Far cadere il peso nel ritorno."
+        ],
+        "collo": "Testa appoggiata e ferma, mento appena verso il petto, spalle basse: non spingere la testa contro lo schienale."
+      },
+      "video": "https://www.youtube.com/results?search_query=chest+press+macchina+esecuzione+corretta",
+      "immagini": [],
+      "alternative": [
+        "spinte-manubri-panca-piana"
+      ]
+    },
+    {
+      "id": "spinte-manubri-inclinata",
+      "nome": "Spinte con manubri su panca inclinata 30°",
+      "gruppo": "Petto",
+      "muscoli_secondari": [
+        "Deltoide anteriore",
+        "Tricipiti"
+      ],
+      "attrezzo": "Manubri",
+      "tipo": "peso",
+      "consigli": {
+        "posizione": "Panca inclinata a circa 30°. Scapole strette e appoggiate, piedi ben piantati a terra.",
+        "esecuzione": [
+          "Parti con i manubri all'altezza del petto alto, gomiti a circa 45° dal busto.",
+          "Spingi verso l'alto avvicinando leggermente i manubri sopra il petto.",
+          "Scendi lento fino a sentire l'allungamento del petto."
+        ],
+        "respirazione": "Espira mentre spingi, inspira mentre scendi.",
+        "errori": [
+          "Inclinare troppo la panca: lavorano più le spalle del petto.",
+          "Inarcare molto la schiena."
+        ],
+        "collo": "Testa appoggiata e ferma, mento appena verso il petto, spalle basse: non spingere la testa contro lo schienale."
+      },
+      "video": "https://www.youtube.com/results?search_query=spinte+manubri+panca+inclinata+esecuzione+corretta",
+      "immagini": [],
+      "alternative": [
+        "chest-press-inclinata"
+      ]
+    },
+    {
+      "id": "chest-press-inclinata",
+      "nome": "Chest press inclinata",
+      "gruppo": "Petto",
+      "muscoli_secondari": [
+        "Deltoide anteriore",
+        "Tricipiti"
+      ],
+      "attrezzo": "Macchinario",
+      "tipo": "peso",
+      "consigli": {
+        "posizione": "Sedile regolato in modo che le maniglie partano all'altezza del petto alto.",
+        "esecuzione": [
+          "Spalle basse, petto in fuori.",
+          "Spingi in avanti e leggermente verso l'alto.",
+          "Torna lento, sentendo il petto alto che si allunga."
+        ],
+        "respirazione": "Espira mentre spingi, inspira mentre torni.",
+        "errori": [
+          "Alzare le spalle verso le orecchie.",
+          "Movimento troppo veloce."
+        ],
+        "collo": "Testa appoggiata e ferma, mento appena verso il petto, spalle basse: non spingere la testa contro lo schienale."
+      },
+      "video": "https://www.youtube.com/results?search_query=incline+chest+press+machine+tutorial",
+      "immagini": [],
+      "alternative": [
+        "spinte-manubri-inclinata"
+      ]
+    },
+    {
+      "id": "pec-deck",
+      "nome": "Pec deck",
+      "gruppo": "Petto",
+      "muscoli_secondari": [
+        "Deltoide anteriore"
+      ],
+      "attrezzo": "Macchinario",
+      "tipo": "peso",
+      "consigli": {
+        "posizione": "Sedile regolato in modo che i gomiti siano all'altezza del petto. Schiena appoggiata.",
+        "esecuzione": [
+          "Gomiti leggermente piegati, sempre uguali per tutto il movimento.",
+          "Chiudi le braccia davanti al petto, come per abbracciare un tronco.",
+          "Strizza il petto un secondo, poi apri lentamente."
+        ],
+        "respirazione": "Espira mentre chiudi, inspira mentre apri.",
+        "errori": [
+          "Spingere con le mani invece di chiudere con il petto.",
+          "Aprire troppo indietro sovraccaricando le spalle."
+        ],
+        "collo": "Collo lungo e rilassato, spalle lontane dalle orecchie per tutto il movimento."
+      },
+      "video": "https://www.youtube.com/results?search_query=pec+deck+macchina+esecuzione+corretta",
+      "immagini": [],
+      "alternative": [
+        "croci-cavi-alti"
+      ]
+    },
+    {
+      "id": "croci-cavi-alti",
+      "nome": "Croci ai cavi alti",
+      "gruppo": "Petto",
+      "muscoli_secondari": [
+        "Deltoide anteriore"
+      ],
+      "attrezzo": "Cavi",
+      "tipo": "peso",
+      "consigli": {
+        "posizione": "Carrucole in alto, un passo avanti al centro della stazione, busto leggermente inclinato in avanti.",
+        "esecuzione": [
+          "Gomiti leggermente piegati e fermi.",
+          "Porta le mani verso il basso e in avanti fino a farle incontrare davanti al bacino.",
+          "Torna lento fino a sentire il petto allungato."
+        ],
+        "respirazione": "Espira mentre chiudi, inspira mentre apri.",
+        "errori": [
+          "Piegare e stendere i gomiti: diventa una spinta.",
+          "Usare lo slancio del busto."
+        ],
+        "collo": "Collo lungo e rilassato, spalle lontane dalle orecchie per tutto il movimento."
+      },
+      "video": "https://www.youtube.com/results?search_query=croci+ai+cavi+alti+esecuzione+corretta",
+      "immagini": [],
+      "alternative": [
+        "pec-deck"
+      ]
+    },
+    {
+      "id": "spinte-manubri-panca-piana",
+      "nome": "Distensioni con manubri su panca piana",
+      "gruppo": "Petto",
+      "muscoli_secondari": [
+        "Tricipiti",
+        "Deltoide anteriore"
+      ],
+      "attrezzo": "Manubri",
+      "tipo": "peso",
+      "consigli": {
+        "posizione": "Sdraiato sulla panca piana, scapole strette e appoggiate, piedi ben piantati a terra.",
+        "esecuzione": [
+          "Parti con i manubri ai lati del petto, gomiti a circa 45° dal busto.",
+          "Spingi forte verso l'alto avvicinando i manubri sopra il petto.",
+          "Scendi lento fino a sentire il petto allungato."
+        ],
+        "respirazione": "Espira mentre spingi, inspira mentre scendi.",
+        "errori": [
+          "Gomiti aperti a 90°: stress sulle spalle.",
+          "Rimbalzare in basso."
+        ],
+        "collo": "Testa appoggiata e ferma, mento appena verso il petto, spalle basse: non spingere la testa contro lo schienale."
+      },
+      "video": "https://www.youtube.com/results?search_query=distensioni+manubri+panca+piana+esecuzione+corretta",
+      "immagini": [],
+      "alternative": [
+        "panca-piana-bilanciere",
+        "chest-press"
+      ]
+    },
+    {
+      "id": "panca-piana-bilanciere",
+      "nome": "Panca piana con bilanciere",
+      "gruppo": "Petto",
+      "muscoli_secondari": [
+        "Tricipiti",
+        "Deltoide anteriore"
+      ],
+      "attrezzo": "Bilanciere",
+      "tipo": "peso",
+      "consigli": {
+        "posizione": "Occhi sotto il bilanciere, scapole strette, piedi a terra. Presa poco più larga delle spalle.",
+        "esecuzione": [
+          "Stacca il bilanciere e portalo sopra le spalle.",
+          "Scendi controllato fino a sfiorare il centro del petto.",
+          "Spingi deciso verso l'alto."
+        ],
+        "respirazione": "Inspira scendendo, espira spingendo.",
+        "errori": [
+          "Far rimbalzare il bilanciere sul petto.",
+          "Allenarsi con carichi alti senza assistenza."
+        ],
+        "collo": "Testa appoggiata e ferma, mento appena verso il petto, spalle basse: non spingere la testa contro lo schienale."
+      },
+      "video": "https://www.youtube.com/results?search_query=panca+piana+bilanciere+esecuzione+corretta",
+      "immagini": [],
+      "alternative": [
+        "spinte-manubri-panca-piana"
+      ]
+    },
+    {
+      "id": "lat-machine-avanti",
+      "nome": "Lat machine avanti",
+      "gruppo": "Dorso",
+      "muscoli_secondari": [
+        "Bicipiti",
+        "Deltoide posteriore"
+      ],
+      "attrezzo": "Macchinario",
+      "tipo": "peso",
+      "consigli": {
+        "posizione": "Cosce bloccate sotto i cuscinetti, presa larga sulla sbarra, busto leggermente inclinato indietro.",
+        "esecuzione": [
+          "Abbassa prima le spalle, poi porta i gomiti verso il pavimento.",
+          "Tira la sbarra fino al petto alto (clavicole).",
+          "Risali lento fino a braccia distese."
+        ],
+        "respirazione": "Espira mentre tiri, inspira mentre risali.",
+        "errori": [
+          "Tirare con le braccia invece che con la schiena.",
+          "Portare la sbarra dietro la nuca."
+        ],
+        "collo": "Abbassa le spalle prima di tirare; guarda avanti senza piegare la testa all'indietro."
+      },
+      "video": "https://www.youtube.com/results?search_query=lat+machine+avanti+esecuzione+corretta",
+      "immagini": [],
+      "alternative": [
+        "trazioni-assistite"
+      ]
+    },
+    {
+      "id": "trazioni-assistite",
+      "nome": "Trazioni assistite",
+      "gruppo": "Dorso",
+      "muscoli_secondari": [
+        "Bicipiti"
+      ],
+      "attrezzo": "Macchinario",
+      "tipo": "peso",
+      "assistito": true,
+      "consigli": {
+        "posizione": "Ginocchia sulla pedana, presa larga sulle maniglie. Il peso impostato ti aiuta: più peso, più aiuto.",
+        "esecuzione": [
+          "Abbassa le spalle prima di tirare.",
+          "Sali portando il petto verso le maniglie.",
+          "Scendi lento fino a braccia distese."
+        ],
+        "respirazione": "Espira mentre sali, inspira mentre scendi.",
+        "errori": [
+          "Dondolare con le gambe.",
+          "Fare solo mezza discesa."
+        ],
+        "collo": "Abbassa le spalle prima di tirare; guarda avanti senza piegare la testa all'indietro."
+      },
+      "video": "https://www.youtube.com/results?search_query=trazioni+assistite+macchina+esecuzione",
+      "immagini": [],
+      "alternative": [
+        "lat-machine-avanti"
+      ]
+    },
+    {
+      "id": "pulley-basso-triangolo",
+      "nome": "Pulley basso con triangolo",
+      "gruppo": "Dorso",
+      "muscoli_secondari": [
+        "Bicipiti",
+        "Deltoide posteriore"
+      ],
+      "attrezzo": "Cavi",
+      "tipo": "peso",
+      "consigli": {
+        "posizione": "Seduto, piedi sulla pedana, ginocchia leggermente piegate, schiena dritta.",
+        "esecuzione": [
+          "Petto alto, tira il triangolo verso l'ombelico.",
+          "A fine movimento stringi le scapole per un secondo.",
+          "Torna lento a braccia distese, senza piegare la schiena."
+        ],
+        "respirazione": "Espira mentre tiri, inspira mentre torni.",
+        "errori": [
+          "Dondolare avanti e indietro con il busto.",
+          "Incurvare la schiena nel ritorno."
+        ],
+        "collo": "Testa in linea con la schiena, sguardo avanti e in basso, non allungare il mento in avanti."
+      },
+      "video": "https://www.youtube.com/results?search_query=pulley+basso+triangolo+esecuzione+corretta",
+      "immagini": [],
+      "alternative": [
+        "rematore-manubrio"
+      ]
+    },
+    {
+      "id": "rematore-manubrio",
+      "nome": "Rematore singolo con manubrio su panca",
+      "gruppo": "Dorso",
+      "muscoli_secondari": [
+        "Bicipiti",
+        "Deltoide posteriore"
+      ],
+      "attrezzo": "Manubri",
+      "tipo": "peso",
+      "consigli": {
+        "posizione": "Ginocchio e mano dello stesso lato sulla panca, schiena piatta e parallela al pavimento.",
+        "esecuzione": [
+          "Braccio disteso verso il basso con il manubrio.",
+          "Tira portando il gomito verso il soffitto e verso il bacino.",
+          "Scendi lento fino a braccio disteso."
+        ],
+        "respirazione": "Espira mentre tiri, inspira mentre scendi.",
+        "errori": [
+          "Ruotare il busto per aiutarti.",
+          "Tirare verso il petto invece che verso il bacino."
+        ],
+        "collo": "Testa in linea con la schiena, sguardo avanti e in basso, non allungare il mento in avanti."
+      },
+      "video": "https://www.youtube.com/results?search_query=rematore+manubrio+panca+esecuzione+corretta",
+      "immagini": [],
+      "alternative": [
+        "pulley-basso-triangolo"
+      ]
+    },
+    {
+      "id": "low-row",
+      "nome": "Low row",
+      "gruppo": "Dorso",
+      "muscoli_secondari": [
+        "Bicipiti",
+        "Deltoide posteriore"
+      ],
+      "attrezzo": "Macchinario",
+      "tipo": "peso",
+      "consigli": {
+        "posizione": "Petto appoggiato al cuscinetto, sedile regolato in modo che le maniglie siano all'altezza del petto basso.",
+        "esecuzione": [
+          "Afferra le maniglie a braccia distese.",
+          "Tira portando i gomiti indietro, vicini al busto.",
+          "Stringi le scapole come per schiacciare un foglio tra di loro, poi torna lento."
+        ],
+        "respirazione": "Espira mentre tiri, inspira mentre torni.",
+        "errori": [
+          "Staccare il petto dal cuscinetto.",
+          "Tirare solo con le braccia."
+        ],
+        "collo": "Testa in linea con la schiena, sguardo avanti e in basso, non allungare il mento in avanti."
+      },
+      "video": "https://www.youtube.com/results?search_query=low+row+macchina+esecuzione+corretta",
+      "immagini": [],
+      "alternative": [
+        "pulley-basso-sbarra-larga"
+      ]
+    },
+    {
+      "id": "pulley-basso-sbarra-larga",
+      "nome": "Pulley basso con sbarra dritta larga",
+      "gruppo": "Dorso",
+      "muscoli_secondari": [
+        "Deltoide posteriore",
+        "Bicipiti"
+      ],
+      "attrezzo": "Cavi",
+      "tipo": "peso",
+      "consigli": {
+        "posizione": "Seduto al pulley basso con la sbarra lunga, presa larga, schiena dritta.",
+        "esecuzione": [
+          "Busto fermo, tira la sbarra verso l'alto addome.",
+          "Gomiti larghi, stringi le scapole.",
+          "Torna lento a braccia distese."
+        ],
+        "respirazione": "Espira mentre tiri, inspira mentre torni.",
+        "errori": [
+          "Dondolare con il busto.",
+          "Alzare le spalle."
+        ],
+        "collo": "Testa in linea con la schiena, sguardo avanti e in basso, non allungare il mento in avanti."
+      },
+      "video": "https://www.youtube.com/results?search_query=pulley+basso+presa+larga+esecuzione",
+      "immagini": [],
+      "alternative": [
+        "low-row"
+      ]
+    },
+    {
+      "id": "lat-machine-presa-stretta",
+      "nome": "Lat machine presa stretta",
+      "gruppo": "Dorso",
+      "muscoli_secondari": [
+        "Bicipiti"
+      ],
+      "attrezzo": "Macchinario",
+      "tipo": "peso",
+      "consigli": {
+        "posizione": "Cosce bloccate, triangolo o presa stretta con i palmi verso di te.",
+        "esecuzione": [
+          "Abbassa prima le spalle.",
+          "Tira verso lo sterno portando i gomiti vicino ai fianchi.",
+          "Risali lento fino a braccia distese."
+        ],
+        "respirazione": "Espira mentre tiri, inspira mentre risali.",
+        "errori": [
+          "Inclinarsi troppo indietro.",
+          "Risalire di scatto."
+        ],
+        "collo": "Abbassa le spalle prima di tirare; guarda avanti senza piegare la testa all'indietro."
+      },
+      "video": "https://www.youtube.com/results?search_query=lat+machine+presa+stretta+esecuzione+corretta",
+      "immagini": [],
+      "alternative": [
+        "pull-down-braccia-tese"
+      ]
+    },
+    {
+      "id": "pull-down-braccia-tese",
+      "nome": "Pull-down a braccia tese",
+      "gruppo": "Dorso",
+      "muscoli_secondari": [
+        "Tricipiti"
+      ],
+      "attrezzo": "Cavi",
+      "tipo": "peso",
+      "consigli": {
+        "posizione": "In piedi davanti al cavo alto con la sbarra dritta, busto leggermente inclinato in avanti.",
+        "esecuzione": [
+          "Braccia tese, gomiti appena piegati.",
+          "Porta la sbarra verso le cosce con un arco ampio.",
+          "Risali lento fino all'altezza della testa."
+        ],
+        "respirazione": "Espira mentre scendi, inspira mentre risali.",
+        "errori": [
+          "Piegare i gomiti: diventa un pushdown per i tricipiti.",
+          "Usare lo slancio del busto."
+        ],
+        "collo": "Testa ferma in linea con il busto, spalle basse."
+      },
+      "video": "https://www.youtube.com/results?search_query=pull+down+braccia+tese+cavo+esecuzione",
+      "immagini": [],
+      "alternative": [
+        "lat-machine-presa-stretta"
+      ]
+    },
+    {
+      "id": "lento-seduto-manubri",
+      "nome": "Lento seduto con 2 manubri",
+      "gruppo": "Spalle",
+      "muscoli_secondari": [
+        "Tricipiti"
+      ],
+      "attrezzo": "Manubri",
+      "tipo": "peso",
+      "consigli": {
+        "posizione": "Seduto su una panca con schienale a 90°, schiena appoggiata, manubri all'altezza delle spalle.",
+        "esecuzione": [
+          "Polsi sopra i gomiti, palmi in avanti.",
+          "Spingi verso l'alto fino a braccia quasi distese.",
+          "Scendi lento fino all'altezza delle orecchie."
+        ],
+        "respirazione": "Espira mentre spingi, inspira mentre scendi.",
+        "errori": [
+          "Inarcare la schiena.",
+          "Scendere troppo poco."
+        ],
+        "collo": "Testa appoggiata e ferma; scendi solo fino all'altezza delle orecchie e non spingere il collo in avanti."
+      },
+      "video": "https://www.youtube.com/results?search_query=lento+avanti+manubri+seduto+esecuzione+corretta",
+      "immagini": [],
+      "alternative": [
+        "shoulder-press"
+      ]
+    },
+    {
+      "id": "shoulder-press",
+      "nome": "Shoulder press",
+      "gruppo": "Spalle",
+      "muscoli_secondari": [
+        "Tricipiti"
+      ],
+      "attrezzo": "Macchinario",
+      "tipo": "peso",
+      "consigli": {
+        "posizione": "Sedile regolato in modo che le maniglie partano all'altezza delle spalle.",
+        "esecuzione": [
+          "Spalle basse, schiena appoggiata.",
+          "Spingi sopra la testa con movimento controllato.",
+          "Scendi lento fino all'altezza delle spalle."
+        ],
+        "respirazione": "Espira mentre spingi, inspira mentre scendi.",
+        "errori": [
+          "Staccare la schiena dallo schienale.",
+          "Bloccare i gomiti in alto."
+        ],
+        "collo": "Testa appoggiata e ferma; scendi solo fino all'altezza delle orecchie e non spingere il collo in avanti."
+      },
+      "video": "https://www.youtube.com/results?search_query=shoulder+press+macchina+esecuzione",
+      "immagini": [],
+      "alternative": [
+        "lento-seduto-manubri"
+      ]
+    },
+    {
+      "id": "tirate-mento-cavo",
+      "nome": "Tirate al mento al cavo basso",
+      "gruppo": "Spalle",
+      "muscoli_secondari": [
+        "Trapezio"
+      ],
+      "attrezzo": "Cavi",
+      "tipo": "peso",
+      "consigli": {
+        "posizione": "In piedi davanti al cavo basso con la sbarra dritta, presa alla larghezza delle spalle o poco più.",
+        "esecuzione": [
+          "Tira la sbarra verso l'alto, vicino al corpo.",
+          "Guida con i gomiti, che salgono più in alto delle mani.",
+          "Fermati quando i gomiti arrivano all'altezza delle spalle, poi scendi lento."
+        ],
+        "respirazione": "Espira mentre tiri, inspira mentre scendi.",
+        "errori": [
+          "Salire oltre l'altezza delle spalle se senti fastidio.",
+          "Presa troppo stretta."
+        ],
+        "collo": "Carica molto il trapezio superiore: con la cervicale è sconsigliato. Usa la Y-raise su panca inclinata."
+      },
+      "video": "https://www.youtube.com/results?search_query=tirate+al+mento+cavo+esecuzione+corretta",
+      "immagini": [],
+      "alternative": [
+        "y-raise-panca-inclinata"
+      ],
+      "attenzione_cervicale": true
+    },
+    {
+      "id": "y-raise-panca-inclinata",
+      "nome": "Y-raise su panca inclinata",
+      "gruppo": "Spalle",
+      "muscoli_secondari": [
+        "Trapezio basso",
+        "Deltoide posteriore"
+      ],
+      "attrezzo": "Manubri",
+      "tipo": "peso",
+      "consigli": {
+        "posizione": "Pancia sulla panca inclinata a circa 30-45°, petto appoggiato, manubri leggeri con i pollici verso l'alto.",
+        "esecuzione": [
+          "Braccia tese verso il pavimento.",
+          "Alzale in avanti formando una Y, fino all'altezza della testa.",
+          "Tieni un secondo stringendo le scapole verso il basso, poi scendi lento."
+        ],
+        "respirazione": "Espira salendo, inspira scendendo.",
+        "errori": [
+          "Alzare le spalle verso le orecchie.",
+          "Usare manubri troppo pesanti."
+        ],
+        "collo": "Fronte o mento rilassati oltre il bordo della panca, collo neutro: non alzare la testa per guardare avanti."
+      },
+      "video": "https://www.youtube.com/results?search_query=y+raise+panca+inclinata+manubri",
+      "immagini": [],
+      "alternative": [
+        "face-pull"
+      ]
+    },
+    {
+      "id": "alzate-laterali",
+      "nome": "Alzate laterali con manubri",
+      "gruppo": "Spalle",
+      "muscoli_secondari": [
+        "Trapezio"
+      ],
+      "attrezzo": "Manubri",
+      "tipo": "peso",
+      "consigli": {
+        "posizione": "In piedi, manubri ai fianchi, gomiti leggermente piegati.",
+        "esecuzione": [
+          "Alza le braccia di lato e leggermente in avanti.",
+          "Fermati all'altezza delle spalle, mignolo poco più alto del pollice.",
+          "Scendi lento in 2-3 secondi."
+        ],
+        "respirazione": "Espira salendo, inspira scendendo.",
+        "errori": [
+          "Slancio con il busto.",
+          "Alzare le spalle verso le orecchie."
+        ],
+        "collo": "Spalle basse: se senti salire il trapezio verso il collo, abbassa il peso."
+      },
+      "video": "https://www.youtube.com/results?search_query=alzate+laterali+manubri+esecuzione+corretta",
+      "immagini": [],
+      "alternative": [
+        "alzate-laterali-cavi"
+      ]
+    },
+    {
+      "id": "alzate-laterali-cavi",
+      "nome": "Alzate laterali ai cavi bassi",
+      "gruppo": "Spalle",
+      "muscoli_secondari": [
+        "Trapezio"
+      ],
+      "attrezzo": "Cavi",
+      "tipo": "peso",
+      "consigli": {
+        "posizione": "Di fianco al cavo basso, impugna la maniglia con la mano lontana dalla carrucola.",
+        "esecuzione": [
+          "Gomito leggermente piegato.",
+          "Alza il braccio di lato fino all'altezza della spalla.",
+          "Scendi lento: il cavo tiene la tensione per tutto il movimento."
+        ],
+        "respirazione": "Espira salendo, inspira scendendo.",
+        "errori": [
+          "Inclinare il busto per aiutarti.",
+          "Salire oltre la spalla."
+        ],
+        "collo": "Spalle basse: se senti salire il trapezio verso il collo, abbassa il peso."
+      },
+      "video": "https://www.youtube.com/results?search_query=alzate+laterali+cavo+basso+esecuzione",
+      "immagini": [],
+      "alternative": [
+        "alzate-laterali"
+      ]
+    },
+    {
+      "id": "pec-deck-inverso",
+      "nome": "Pec deck inverso",
+      "gruppo": "Spalle",
+      "muscoli_secondari": [
+        "Dorso alto"
+      ],
+      "attrezzo": "Macchinario",
+      "tipo": "peso",
+      "consigli": {
+        "posizione": "Seduto al contrario sulla pec deck, petto contro lo schienale, maniglie all'altezza delle spalle.",
+        "esecuzione": [
+          "Braccia quasi tese, gomiti fermi.",
+          "Apri le braccia all'indietro fino in linea con il busto.",
+          "Torna lento senza far toccare i pesi."
+        ],
+        "respirazione": "Espira mentre apri, inspira mentre torni.",
+        "errori": [
+          "Usare le braccia piegate e tirare.",
+          "Staccare il petto dallo schienale."
+        ],
+        "collo": "Collo neutro, mento appena rientrato, spalle lontane dalle orecchie."
+      },
+      "video": "https://www.youtube.com/results?search_query=pec+deck+inverso+esecuzione+corretta",
+      "immagini": [],
+      "alternative": [
+        "face-pull"
+      ]
+    },
+    {
+      "id": "face-pull",
+      "nome": "Face pull al cavo alto",
+      "gruppo": "Spalle",
+      "muscoli_secondari": [
+        "Dorso alto"
+      ],
+      "attrezzo": "Cavi",
+      "tipo": "peso",
+      "consigli": {
+        "posizione": "Corda al cavo alto, all'altezza degli occhi. Un passo indietro, braccia tese in avanti.",
+        "esecuzione": [
+          "Tira le estremità della corda verso i lati del viso.",
+          "Gomiti larghi e alti, stringi le scapole.",
+          "Torna lento a braccia tese."
+        ],
+        "respirazione": "Espira mentre tiri, inspira mentre torni.",
+        "errori": [
+          "Gomiti bassi: lavora di più il bicipite.",
+          "Inclinarsi indietro."
+        ],
+        "collo": "Collo neutro, mento appena rientrato, spalle lontane dalle orecchie."
+      },
+      "video": "https://www.youtube.com/results?search_query=face+pull+cavo+esecuzione+corretta",
+      "immagini": [],
+      "alternative": [
+        "pec-deck-inverso",
+        "y-raise-panca-inclinata"
+      ]
+    },
+    {
+      "id": "curl-alternato-seduto",
+      "nome": "Curl alternato seduto con 2 manubri",
+      "gruppo": "Bicipiti",
+      "muscoli_secondari": [
+        "Avambracci"
+      ],
+      "attrezzo": "Manubri",
+      "tipo": "peso",
+      "consigli": {
+        "posizione": "Seduto su una panca, schiena dritta, manubri lungo i fianchi.",
+        "esecuzione": [
+          "Gomiti fermi ai fianchi.",
+          "Sali con un braccio ruotando il palmo verso l'alto.",
+          "Scendi lento e alterna l'altro braccio."
+        ],
+        "respirazione": "Espira salendo, inspira scendendo.",
+        "errori": [
+          "Spostare i gomiti in avanti.",
+          "Dondolare con il busto."
+        ],
+        "collo": "Spalle ferme e basse: non alzarle per aiutarti a salire."
+      },
+      "video": "https://www.youtube.com/results?search_query=curl+alternato+manubri+seduto+esecuzione",
+      "immagini": [],
+      "alternative": [
+        "curl-bilanciere-ez"
+      ]
+    },
+    {
+      "id": "curl-bilanciere-ez",
+      "nome": "Curl con bilanciere EZ in piedi",
+      "gruppo": "Bicipiti",
+      "muscoli_secondari": [
+        "Avambracci"
+      ],
+      "attrezzo": "Bilanciere",
+      "tipo": "peso",
+      "consigli": {
+        "posizione": "In piedi, bilanciere sagomato impugnato sulle curve, glutei stretti per stabilizzarti.",
+        "esecuzione": [
+          "Gomiti fermi ai fianchi.",
+          "Porta il bilanciere verso il petto muovendo solo gli avambracci.",
+          "Scendi lento fino a braccia distese."
+        ],
+        "respirazione": "Espira salendo, inspira scendendo.",
+        "errori": [
+          "Slancio con la schiena.",
+          "Scendere solo a metà."
+        ],
+        "collo": "Spalle ferme e basse: non alzarle per aiutarti a salire."
+      },
+      "video": "https://www.youtube.com/results?search_query=curl+bilanciere+ez+esecuzione+corretta",
+      "immagini": [],
+      "alternative": [
+        "curl-alternato-seduto"
+      ]
+    },
+    {
+      "id": "curl-cavo-basso",
+      "nome": "Curl al cavo basso con sbarra dritta",
+      "gruppo": "Bicipiti",
+      "muscoli_secondari": [
+        "Avambracci"
+      ],
+      "attrezzo": "Cavi",
+      "tipo": "peso",
+      "consigli": {
+        "posizione": "In piedi davanti al cavo basso, schiena dritta, sbarra impugnata con i palmi in alto.",
+        "esecuzione": [
+          "Gomiti fermi vicino alle costole.",
+          "Porta la sbarra verso il petto.",
+          "Scendi lento: il cavo tiene la tensione."
+        ],
+        "respirazione": "Espira salendo, inspira scendendo.",
+        "errori": [
+          "Avanzare con i gomiti.",
+          "Inclinarsi indietro."
+        ],
+        "collo": "Spalle ferme e basse: non alzarle per aiutarti a salire."
+      },
+      "video": "https://www.youtube.com/results?search_query=curl+cavo+basso+sbarra+esecuzione",
+      "immagini": [],
+      "alternative": [
+        "hammer-curl"
+      ]
+    },
+    {
+      "id": "hammer-curl",
+      "nome": "Curl a martello con manubri",
+      "gruppo": "Bicipiti",
+      "muscoli_secondari": [
+        "Avambracci"
+      ],
+      "attrezzo": "Manubri",
+      "tipo": "peso",
+      "consigli": {
+        "posizione": "In piedi, manubri lungo i fianchi con i palmi rivolti verso il corpo.",
+        "esecuzione": [
+          "Tieni i manubri in verticale, come un martello.",
+          "Sali piegando i gomiti, che restano fermi ai fianchi.",
+          "Scendi lento."
+        ],
+        "respirazione": "Espira salendo, inspira scendendo.",
+        "errori": [
+          "Ruotare i polsi.",
+          "Usare lo slancio."
+        ],
+        "collo": "Spalle ferme e basse: non alzarle per aiutarti a salire."
+      },
+      "video": "https://www.youtube.com/results?search_query=hammer+curl+manubri+esecuzione",
+      "immagini": [],
+      "alternative": [
+        "curl-cavo-basso"
+      ]
+    },
+    {
+      "id": "pushdown-cavo-alto",
+      "nome": "Pushdown tricipiti al cavo alto",
+      "gruppo": "Tricipiti",
+      "muscoli_secondari": [],
+      "attrezzo": "Cavi",
+      "tipo": "peso",
+      "consigli": {
+        "posizione": "In piedi davanti al cavo alto, sbarra a V, sbarra dritta o corda. Busto leggermente in avanti.",
+        "esecuzione": [
+          "Gomiti incollati ai fianchi.",
+          "Spingi in basso fino a braccia completamente distese.",
+          "Risali lento fino a gomiti piegati a 90°."
+        ],
+        "respirazione": "Espira spingendo, inspira risalendo.",
+        "errori": [
+          "Muovere i gomiti avanti e indietro.",
+          "Usare il peso del corpo."
+        ],
+        "collo": "Spalle basse, collo rilassato, sguardo avanti."
+      },
+      "video": "https://www.youtube.com/results?search_query=pushdown+tricipiti+cavo+alto+esecuzione+corretta",
+      "immagini": [],
+      "alternative": [
+        "triceps-machine"
+      ]
+    },
+    {
+      "id": "triceps-machine",
+      "nome": "Triceps machine",
+      "gruppo": "Tricipiti",
+      "muscoli_secondari": [],
+      "attrezzo": "Macchinario",
+      "tipo": "peso",
+      "consigli": {
+        "posizione": "Gomiti appoggiati ai cuscinetti, sedile regolato in modo che le spalle siano basse.",
+        "esecuzione": [
+          "Spingi le maniglie verso il basso fino a braccia distese.",
+          "Stringi i tricipiti un secondo.",
+          "Torna lento."
+        ],
+        "respirazione": "Espira spingendo, inspira tornando.",
+        "errori": [
+          "Staccare i gomiti dai cuscinetti.",
+          "Ritorno veloce."
+        ],
+        "collo": "Spalle basse, collo rilassato, sguardo avanti."
+      },
+      "video": "https://www.youtube.com/results?search_query=triceps+machine+esecuzione",
+      "immagini": [],
+      "alternative": [
+        "pushdown-cavo-alto"
+      ]
+    },
+    {
+      "id": "french-press-manubrio",
+      "nome": "French press dietro la nuca con 1 manubrio",
+      "gruppo": "Tricipiti",
+      "muscoli_secondari": [],
+      "attrezzo": "Manubri",
+      "tipo": "peso",
+      "consigli": {
+        "posizione": "Seduto con schienale, manubrio tenuto con due mani sopra la testa.",
+        "esecuzione": [
+          "Gomiti puntati verso l'alto e vicini alla testa.",
+          "Scendi con il manubrio dietro la nuca.",
+          "Estendi le braccia fino in alto."
+        ],
+        "respirazione": "Inspira scendendo, espira estendendo.",
+        "errori": [
+          "Aprire i gomiti verso l'esterno.",
+          "Inarcare la schiena."
+        ],
+        "collo": "Testa dritta, non spingerla in avanti. Se il collo si irrigidisce, passa all'alternativa."
+      },
+      "video": "https://www.youtube.com/results?search_query=french+press+manubrio+dietro+nuca+esecuzione",
+      "immagini": [],
+      "alternative": [
+        "estensioni-tricipiti-cavo"
+      ]
+    },
+    {
+      "id": "estensioni-tricipiti-cavo",
+      "nome": "Estensioni tricipiti sopra la testa al cavo",
+      "gruppo": "Tricipiti",
+      "muscoli_secondari": [],
+      "attrezzo": "Cavi",
+      "tipo": "peso",
+      "consigli": {
+        "posizione": "Di spalle al cavo basso o medio, corda impugnata dietro la testa, un piede avanti.",
+        "esecuzione": [
+          "Gomiti fermi e puntati in avanti.",
+          "Spingi la corda in avanti e in alto fino a braccia distese.",
+          "Torna lento dietro la testa."
+        ],
+        "respirazione": "Espira estendendo, inspira tornando.",
+        "errori": [
+          "Muovere i gomiti.",
+          "Inarcare la schiena."
+        ],
+        "collo": "Testa dritta, non spingerla in avanti. Se il collo si irrigidisce, passa all'alternativa."
+      },
+      "video": "https://www.youtube.com/results?search_query=estensioni+tricipiti+cavo+sopra+testa+esecuzione",
+      "immagini": [],
+      "alternative": [
+        "french-press-manubrio"
+      ]
+    },
+    {
+      "id": "crunch-machine",
+      "nome": "Crunch machine",
+      "gruppo": "Addome",
+      "muscoli_secondari": [],
+      "attrezzo": "Macchinario",
+      "tipo": "peso",
+      "consigli": {
+        "posizione": "Seduto, piedi bloccati, maniglie o cuscinetti all'altezza del petto.",
+        "esecuzione": [
+          "Chiudi arrotolando la schiena, come per avvicinare costole e bacino.",
+          "Usa la forza dell'addome, non delle braccia o del collo.",
+          "Torna lento."
+        ],
+        "respirazione": "Espira chiudendo, inspira tornando.",
+        "errori": [
+          "Tirare con le braccia.",
+          "Movimento a scatti."
+        ],
+        "collo": "Non tirare con braccia o collo: tieni lo spazio di un pugno tra mento e petto."
+      },
+      "video": "https://www.youtube.com/results?search_query=crunch+machine+esecuzione+corretta",
+      "immagini": [],
+      "alternative": [
+        "crunch-terra"
+      ]
+    },
+    {
+      "id": "crunch-terra",
+      "nome": "Crunch a terra",
+      "gruppo": "Addome",
+      "muscoli_secondari": [],
+      "attrezzo": "Corpo libero",
+      "tipo": "rip",
+      "consigli": {
+        "posizione": "Sdraiato, gambe piegate, piedi a terra, mani dietro la nuca senza tirarla.",
+        "esecuzione": [
+          "Solleva solo le spalle da terra contraendo l'addome.",
+          "Tieni un secondo in alto.",
+          "Scendi lento."
+        ],
+        "respirazione": "Espira salendo, inspira scendendo.",
+        "errori": [
+          "Tirare la testa con le mani.",
+          "Sollevare tutta la schiena."
+        ],
+        "collo": "Non tirare la testa con le mani: sguardo verso le ginocchia, spazio di un pugno tra mento e petto."
+      },
+      "video": "https://www.youtube.com/results?search_query=crunch+addominali+esecuzione+corretta",
+      "immagini": [],
+      "alternative": [
+        "crunch-machine"
+      ]
+    },
+    {
+      "id": "plank",
+      "nome": "Plank a terra",
+      "gruppo": "Addome",
+      "muscoli_secondari": [
+        "Glutei",
+        "Spalle"
+      ],
+      "attrezzo": "Corpo libero",
+      "tipo": "tempo",
+      "consigli": {
+        "posizione": "Avambracci a terra sotto le spalle, punte dei piedi a terra, corpo in linea retta.",
+        "esecuzione": [
+          "Stringi forte glutei e addome.",
+          "Tieni la posizione respirando normalmente.",
+          "Fermati quando la schiena cede."
+        ],
+        "respirazione": "Respira lento e regolare, senza trattenere il fiato.",
+        "errori": [
+          "Bacino troppo alto o troppo basso.",
+          "Testa che cade verso il basso."
+        ],
+        "collo": "Collo in linea con la schiena, sguardo verso il pavimento tra le mani."
+      },
+      "video": "https://www.youtube.com/results?search_query=plank+esecuzione+corretta",
+      "immagini": [],
+      "alternative": [
+        "leg-raises"
+      ]
+    },
+    {
+      "id": "leg-raises",
+      "nome": "Sollevamento gambe a terra",
+      "gruppo": "Addome",
+      "muscoli_secondari": [],
+      "attrezzo": "Corpo libero",
+      "tipo": "rip",
+      "consigli": {
+        "posizione": "Sdraiato a terra, mani sotto i glutei, gambe tese.",
+        "esecuzione": [
+          "Solleva le gambe tese fino a 90°.",
+          "Scendi lento senza toccare terra.",
+          "Tieni la zona lombare appoggiata."
+        ],
+        "respirazione": "Espira salendo, inspira scendendo.",
+        "errori": [
+          "Inarcare la schiena.",
+          "Scendere di colpo."
+        ],
+        "collo": "Testa appoggiata a terra e rilassata."
+      },
+      "video": "https://www.youtube.com/results?search_query=leg+raises+addominali+esecuzione",
+      "immagini": [],
+      "alternative": [
+        "plank"
+      ]
+    },
+    {
+      "id": "cyclette",
+      "nome": "Cyclette",
+      "gruppo": "Cardio",
+      "muscoli_secondari": [
+        "Gambe"
+      ],
+      "attrezzo": "Cardio",
+      "tipo": "cardio",
+      "consigli": {
+        "posizione": "Sellino all'altezza dell'anca: in basso la gamba è quasi tesa.",
+        "esecuzione": [
+          "Pedala a ritmo moderato per 5-10 minuti.",
+          "Alza un po' la resistenza a metà.",
+          "Scendi di ritmo nell'ultimo minuto."
+        ],
+        "respirazione": "Devi riuscire a parlare senza fiatone.",
+        "errori": [
+          "Sellino troppo basso.",
+          "Partire troppo forte."
+        ],
+        "collo": "Spalle rilassate, non stringere forte manubrio o corrimano."
+      },
+      "video": "https://www.youtube.com/results?search_query=cyclette+riscaldamento+palestra",
+      "immagini": [],
+      "alternative": [
+        "tapis-roulant-ellittica"
+      ]
+    },
+    {
+      "id": "tapis-roulant-ellittica",
+      "nome": "Tapis roulant o ellittica",
+      "gruppo": "Cardio",
+      "muscoli_secondari": [
+        "Gambe"
+      ],
+      "attrezzo": "Cardio",
+      "tipo": "cardio",
+      "consigli": {
+        "posizione": "Postura dritta, sguardo avanti, senza appoggiarti al corrimano.",
+        "esecuzione": [
+          "Camminata veloce o movimento fluido per 5-10 minuti.",
+          "Puoi aggiungere un po' di pendenza.",
+          "Rallenta nell'ultimo minuto."
+        ],
+        "respirazione": "Devi riuscire a parlare senza fiatone.",
+        "errori": [
+          "Aggrapparsi al corrimano.",
+          "Correre se serve solo riscaldarsi."
+        ],
+        "collo": "Spalle rilassate, non stringere forte manubrio o corrimano."
+      },
+      "video": "https://www.youtube.com/results?search_query=ellittica+tapis+roulant+riscaldamento",
+      "immagini": [],
+      "alternative": [
+        "cyclette"
+      ]
+    },
+    {
+      "id": "leg-press",
+      "nome": "Leg press",
+      "gruppo": "Gambe",
+      "muscoli_secondari": [
+        "Glutei"
+      ],
+      "attrezzo": "Macchinario",
+      "tipo": "peso",
+      "consigli": {
+        "posizione": "Schiena e bacino ben appoggiati, piedi sulla pedana alla larghezza delle spalle.",
+        "esecuzione": [
+          "Sblocca e scendi piegando le ginocchia verso il petto.",
+          "Fermati prima che il bacino si stacchi dallo schienale.",
+          "Spingi con i talloni senza bloccare le ginocchia in alto."
+        ],
+        "respirazione": "Inspira scendendo, espira spingendo.",
+        "errori": [
+          "Ginocchia che cadono verso l'interno.",
+          "Bloccare le ginocchia a gambe tese."
+        ],
+        "collo": "Testa in linea con la schiena, spalle rilassate."
+      },
+      "video": "https://www.youtube.com/results?search_query=leg+press+esecuzione+corretta",
+      "immagini": [],
+      "alternative": [
+        "goblet-squat",
+        "squat-bilanciere"
+      ]
+    },
+    {
+      "id": "squat-bilanciere",
+      "nome": "Squat con bilanciere",
+      "gruppo": "Gambe",
+      "muscoli_secondari": [
+        "Glutei",
+        "Addome"
+      ],
+      "attrezzo": "Bilanciere",
+      "tipo": "peso",
+      "consigli": {
+        "posizione": "Bilanciere sui trapezi, piedi alla larghezza delle spalle, punte leggermente aperte. Meglio al rack con le sicure.",
+        "esecuzione": [
+          "Scendi portando il bacino indietro e piegando le ginocchia.",
+          "Arriva almeno con le cosce parallele al pavimento, schiena dritta.",
+          "Risali spingendo con tutto il piede."
+        ],
+        "respirazione": "Inspira e tieni l'addome contratto scendendo, espira risalendo.",
+        "errori": [
+          "Talloni che si staccano.",
+          "Schiena che si incurva."
+        ],
+        "collo": "Il bilanciere sui trapezi può dare fastidio alla cervicale: preferisci leg press o goblet squat."
+      },
+      "video": "https://www.youtube.com/results?search_query=squat+bilanciere+esecuzione+corretta",
+      "immagini": [],
+      "alternative": [
+        "leg-press",
+        "goblet-squat"
+      ],
+      "attenzione_cervicale": true
+    },
+    {
+      "id": "goblet-squat",
+      "nome": "Goblet squat con manubrio",
+      "gruppo": "Gambe",
+      "muscoli_secondari": [
+        "Glutei",
+        "Addome"
+      ],
+      "attrezzo": "Manubri",
+      "tipo": "peso",
+      "consigli": {
+        "posizione": "Manubrio tenuto in verticale davanti al petto, piedi poco più larghi delle spalle.",
+        "esecuzione": [
+          "Scendi tra le ginocchia tenendo il busto dritto.",
+          "Gomiti che sfiorano l'interno delle ginocchia.",
+          "Risali spingendo con i talloni."
+        ],
+        "respirazione": "Inspira scendendo, espira risalendo.",
+        "errori": [
+          "Busto che cade in avanti.",
+          "Ginocchia verso l'interno."
+        ],
+        "collo": "Testa in linea con la schiena, spalle rilassate."
+      },
+      "video": "https://www.youtube.com/results?search_query=goblet+squat+esecuzione+corretta",
+      "immagini": [],
+      "alternative": [
+        "leg-press",
+        "affondi-manubri"
+      ]
+    },
+    {
+      "id": "affondi-manubri",
+      "nome": "Affondi con manubri",
+      "gruppo": "Gambe",
+      "muscoli_secondari": [
+        "Glutei"
+      ],
+      "attrezzo": "Manubri",
+      "tipo": "peso",
+      "consigli": {
+        "posizione": "In piedi, un manubrio per mano, braccia lungo i fianchi.",
+        "esecuzione": [
+          "Fai un passo lungo in avanti.",
+          "Scendi finché il ginocchio dietro sfiora terra, busto dritto.",
+          "Spingi con il piede avanti e torna. Alterna le gambe."
+        ],
+        "respirazione": "Inspira scendendo, espira risalendo.",
+        "errori": [
+          "Passo troppo corto.",
+          "Ginocchio avanti che cade verso l'interno."
+        ],
+        "collo": "Testa in linea con la schiena, spalle rilassate."
+      },
+      "video": "https://www.youtube.com/results?search_query=affondi+manubri+esecuzione+corretta",
+      "immagini": [],
+      "alternative": [
+        "goblet-squat"
+      ]
+    },
+    {
+      "id": "leg-extension",
+      "nome": "Leg extension",
+      "gruppo": "Gambe",
+      "muscoli_secondari": [],
+      "attrezzo": "Macchinario",
+      "tipo": "peso",
+      "consigli": {
+        "posizione": "Ginocchio allineato al perno della macchina, cuscinetto sopra le caviglie.",
+        "esecuzione": [
+          "Estendi le gambe fino quasi a tenderle.",
+          "Tieni un secondo in alto.",
+          "Scendi lento."
+        ],
+        "respirazione": "Espira estendendo, inspira scendendo.",
+        "errori": [
+          "Slancio con il busto.",
+          "Discesa veloce."
+        ],
+        "collo": "Testa in linea con la schiena, spalle rilassate."
+      },
+      "video": "https://www.youtube.com/results?search_query=leg+extension+esecuzione+corretta",
+      "immagini": [],
+      "alternative": [
+        "affondi-manubri"
+      ]
+    },
+    {
+      "id": "leg-curl-sdraiato",
+      "nome": "Leg curl sdraiato",
+      "gruppo": "Gambe",
+      "muscoli_secondari": [],
+      "attrezzo": "Macchinario",
+      "tipo": "peso",
+      "consigli": {
+        "posizione": "Sdraiato a pancia in giù, ginocchia appena oltre il bordo, cuscinetto sopra i talloni.",
+        "esecuzione": [
+          "Piega le gambe portando i talloni verso i glutei.",
+          "Tieni il bacino appoggiato.",
+          "Scendi lento."
+        ],
+        "respirazione": "Espira piegando, inspira scendendo.",
+        "errori": [
+          "Alzare il bacino.",
+          "Movimento a scatti."
+        ],
+        "collo": "Testa in linea con la schiena, spalle rilassate."
+      },
+      "video": "https://www.youtube.com/results?search_query=leg+curl+sdraiato+esecuzione",
+      "immagini": [],
+      "alternative": [
+        "leg-curl-seduto"
+      ]
+    },
+    {
+      "id": "leg-curl-seduto",
+      "nome": "Leg curl seduto",
+      "gruppo": "Gambe",
+      "muscoli_secondari": [],
+      "attrezzo": "Macchinario",
+      "tipo": "peso",
+      "consigli": {
+        "posizione": "Seduto, ginocchio allineato al perno, cosce bloccate dal cuscinetto superiore.",
+        "esecuzione": [
+          "Porta i talloni verso il basso e indietro.",
+          "Tieni un secondo.",
+          "Torna lento."
+        ],
+        "respirazione": "Espira piegando, inspira tornando.",
+        "errori": [
+          "Staccare la schiena.",
+          "Ritorno veloce."
+        ],
+        "collo": "Testa in linea con la schiena, spalle rilassate."
+      },
+      "video": "https://www.youtube.com/results?search_query=leg+curl+seduto+esecuzione",
+      "immagini": [],
+      "alternative": [
+        "leg-curl-sdraiato"
+      ]
+    },
+    {
+      "id": "stacco-rumeno-manubri",
+      "nome": "Stacco rumeno con manubri",
+      "gruppo": "Gambe",
+      "muscoli_secondari": [
+        "Glutei",
+        "Lombari"
+      ],
+      "attrezzo": "Manubri",
+      "tipo": "peso",
+      "consigli": {
+        "posizione": "In piedi, manubri davanti alle cosce, ginocchia appena piegate.",
+        "esecuzione": [
+          "Porta il bacino indietro facendo scendere i manubri lungo le gambe.",
+          "Schiena dritta, scendi fino a metà tibia o finché senti tirare dietro la coscia.",
+          "Risali spingendo il bacino in avanti."
+        ],
+        "respirazione": "Inspira scendendo, espira risalendo.",
+        "errori": [
+          "Incurvare la schiena.",
+          "Piegare troppo le ginocchia: diventa uno squat."
+        ],
+        "collo": "Testa in linea con la schiena, spalle rilassate."
+      },
+      "video": "https://www.youtube.com/results?search_query=stacco+rumeno+manubri+esecuzione+corretta",
+      "immagini": [],
+      "alternative": [
+        "hip-thrust"
+      ]
+    },
+    {
+      "id": "hip-thrust",
+      "nome": "Hip thrust",
+      "gruppo": "Gambe",
+      "muscoli_secondari": [
+        "Glutei"
+      ],
+      "attrezzo": "Bilanciere",
+      "tipo": "peso",
+      "consigli": {
+        "posizione": "Schiena alta appoggiata al bordo di una panca, bilanciere imbottito sul bacino, piedi a terra.",
+        "esecuzione": [
+          "Spingi il bacino in alto fino ad allineare busto e cosce.",
+          "Stringi i glutei un secondo.",
+          "Scendi controllato."
+        ],
+        "respirazione": "Espira salendo, inspira scendendo.",
+        "errori": [
+          "Inarcare la zona lombare in alto.",
+          "Piedi troppo lontani."
+        ],
+        "collo": "Sguardo che segue il busto, mento leggermente verso il petto."
+      },
+      "video": "https://www.youtube.com/results?search_query=hip+thrust+esecuzione+corretta",
+      "immagini": [],
+      "alternative": [
+        "stacco-rumeno-manubri"
+      ]
+    },
+    {
+      "id": "adductor-machine",
+      "nome": "Adductor machine",
+      "gruppo": "Gambe",
+      "muscoli_secondari": [],
+      "attrezzo": "Macchinario",
+      "tipo": "peso",
+      "consigli": {
+        "posizione": "Seduto con la schiena appoggiata, cuscinetti all'interno delle ginocchia.",
+        "esecuzione": [
+          "Chiudi le gambe portando le ginocchia una verso l'altra.",
+          "Tieni un secondo.",
+          "Apri lento."
+        ],
+        "respirazione": "Espira chiudendo, inspira aprendo.",
+        "errori": [
+          "Aprire troppo all'inizio.",
+          "Movimento a scatti."
+        ],
+        "collo": "Testa in linea con la schiena, spalle rilassate."
+      },
+      "video": "https://www.youtube.com/results?search_query=adductor+machine+esecuzione",
+      "immagini": [],
+      "alternative": [
+        "abductor-machine"
+      ]
+    },
+    {
+      "id": "abductor-machine",
+      "nome": "Abductor machine",
+      "gruppo": "Gambe",
+      "muscoli_secondari": [
+        "Glutei"
+      ],
+      "attrezzo": "Macchinario",
+      "tipo": "peso",
+      "consigli": {
+        "posizione": "Seduto con la schiena appoggiata, cuscinetti all'esterno delle ginocchia.",
+        "esecuzione": [
+          "Apri le gambe spingendo verso l'esterno.",
+          "Tieni un secondo.",
+          "Chiudi lento."
+        ],
+        "respirazione": "Espira aprendo, inspira chiudendo.",
+        "errori": [
+          "Staccare la schiena.",
+          "Chiudere di colpo."
+        ],
+        "collo": "Testa in linea con la schiena, spalle rilassate."
+      },
+      "video": "https://www.youtube.com/results?search_query=abductor+machine+esecuzione",
+      "immagini": [],
+      "alternative": [
+        "adductor-machine"
+      ]
+    },
+    {
+      "id": "calf-raise-macchina",
+      "nome": "Calf raise alla macchina",
+      "gruppo": "Gambe",
+      "muscoli_secondari": [],
+      "attrezzo": "Macchinario",
+      "tipo": "peso",
+      "consigli": {
+        "posizione": "Punte dei piedi sul bordo della pedana, talloni liberi, gambe quasi tese.",
+        "esecuzione": [
+          "Sali sulle punte il più in alto possibile.",
+          "Tieni un secondo in alto.",
+          "Scendi lento fino a sentire il polpaccio allungato."
+        ],
+        "respirazione": "Espira salendo, inspira scendendo.",
+        "errori": [
+          "Rimbalzare in basso.",
+          "Piegare le ginocchia."
+        ],
+        "collo": "Testa in linea con la schiena, spalle rilassate."
+      },
+      "video": "https://www.youtube.com/results?search_query=calf+raise+macchina+esecuzione",
+      "immagini": [],
+      "alternative": [
+        "leg-press"
+      ]
+    }
+  ],
+  "nota_cervicale": "Gli esercizi con attenzione_cervicale: true mettono in tensione il trapezio superiore o il collo: l'app li segnala e non li propone nelle schede nuove."
+}

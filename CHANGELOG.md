@@ -1,0 +1,49 @@
+# NEXT/REP: registro delle modifiche
+
+Questo file racconta come è nata e come cresce l'app: cosa è stato fatto, da chi, cosa è stato provato sull'iPhone e cosa è rimasto aperto. Serve a riprendere il lavoro in futuro, anche con un altro assistente, senza dover ricostruire tutto.
+
+## Come si aggiorna
+
+- **Chi:** Gemini a ogni passo di DESIGN.md (sezione 7), oppure l'utente a mano per i passi senza Gemini.
+- **Quando:** dopo aver caricato i file e fatto la lista di controllo sull'iPhone.
+- **Come:** nella chat del passo scrivi a Gemini i risultati della lista di controllo (ok, non ok, note). Gemini restituisce questo file **completo** con la tabella "Stato dei passi" aggiornata e una nuova voce in cima al "Registro". Lo carichi su GitHub al posto del precedente.
+- **Regole:** voce nuova sempre in cima; non cancellare le voci vecchie; date nel formato AAAA-MM-GG; **nessun dato personale** (pesi, misure, salute, nomi): il repository è pubblico.
+
+Modello di voce:
+
+```
+### AAAA-MM-GG · Passo N · versione X.Y.Z · fatto da: Gemini | utente | Claude
+- Fatto: cosa è stato costruito o cambiato.
+- File: file caricati su GitHub.
+- Prove iPhone: esito della lista di controllo (ok / non ok, con nota).
+- Decisioni: scelte prese che DESIGN.md non diceva (vanno riportate anche in DESIGN.md).
+- Aperto: problemi o cose da rifare.
+```
+
+## Stato dei passi
+
+| Passo | Contenuto | Stato | Versione | Data |
+|---|---|---|---|---|
+| Progetto | Analisi, design, catalogo, DESIGN.md | Fatto | - | 2026-12-18 |
+| 0 | File di partenza su GitHub | Da fare | - | - |
+| 1 | Prova tecnica | Da fare | 0.1.0 | - |
+| 2 | Struttura, dati e backup | Da fare | 0.2.0 | - |
+| 3 | Home e allenamento in corso | Da fare | 0.3.0 | - |
+| 4 | Riepilogo, record, giorno giusto | Da fare | 0.4.0 | - |
+| 5 | Libreria e dettaglio esercizio | Da fare | 0.5.0 | - |
+| 5b | Immagini degli esercizi | Da fare | - | - |
+| 6 | Schede | Da fare | 0.6.0 | - |
+| 7 | Corpo e misure | Da fare | 0.7.0 | - |
+| 8 | Rifinitura e versione 1.0 | Da fare | 1.0.0 | - |
+
+## Registro
+
+### 2026-12-18 · Progetto · fatto da: Claude, con l'utente
+- Fatto: analisi dell'app precedente (scheda in due giorni con storico dei carichi); scelta della strada a costo zero: app web installabile sulla Home dell'iPhone, ospitata su GitHub Pages, codice scritto con Gemini Canvas e caricato dal browser.
+- Fatto: design system arancione su fondo scuro, titoli e nomi esercizi in maiuscolo, barra di navigazione flottante, misure per iPhone 17 Pro.
+- Fatto: catalogo `esercizi.json` versione 2026-12-18b con 49 esercizi (parte alta, addome, cardio e un gruppo gambe di riserva non usato nelle schede), con consigli, indicazione per il collo, alternative e segnalazione degli esercizi pesanti per la cervicale.
+- Fatto: icone (180, 192, 512, maskable) e font Inter e Unbounded locali con licenza SIL OFL 1.1.
+- Fatto: `DESIGN.md` con dati, 9 schermate, regole iPhone, passi di costruzione 0-8 e 5b con prompt e liste di controllo.
+- File: `DESIGN.md`, `CHANGELOG.md`, `esercizi.json`, `icons/`, `fonts/`.
+- Decisioni: dati personali solo sul telefono (IndexedDB) e nei backup in iCloud Drive, mai nel repository; giorno A = Base, giorno B = Complementare, giorno proposto in base alla settimana; le schede nuove possono arrivare da un file in formato `next-rep-scheda`; immagini degli esercizi generate con Gemini (due riquadri, inizio e fine movimento).
+- Aperto: da verificare al passo 1 se il suono si sente con il silenzioso attivo e se il backup si salva in File.
