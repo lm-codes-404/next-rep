@@ -2108,6 +2108,201 @@
       gap: 8px;
     }
 
+    /* =====================================================================
+       PASSO 5 — banner timer, selettore esercizi, extra di seduta
+       ===================================================================== */
+    /* overflow-x: clip (non hidden) così il banner timer può restare fisso in alto */
+    body {
+      overflow-x: clip;
+    }
+
+    #modalBody {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-height: 0;
+    }
+
+    .modal-sheet {
+      max-height: calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 32px);
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+    }
+
+    .timer-banner {
+      position: sticky;
+      top: calc(env(safe-area-inset-top, 0px) + 6px);
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background-color: var(--orange-soft);
+      border: 1px solid var(--orange);
+      border-radius: 18px;
+      padding: 10px 10px 10px 12px;
+    }
+
+    .timer-banner[hidden] {
+      display: none;
+    }
+
+    .timer-banner-ring {
+      width: 48px;
+      height: 48px;
+      flex-shrink: 0;
+    }
+
+    .timer-banner-ring svg {
+      width: 48px;
+      height: 48px;
+      transform: rotate(-90deg);
+    }
+
+    .timer-banner-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .timer-banner-label {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 11px;
+      line-height: 1.1;
+      text-transform: uppercase;
+      color: var(--orange-text);
+    }
+
+    .timer-banner-digits {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 28px;
+      line-height: 1.05;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .timer-banner-skip {
+      appearance: none;
+      border: none;
+      background-color: var(--orange);
+      color: var(--on-orange);
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 13px;
+      line-height: 1.1;
+      text-transform: uppercase;
+      min-height: 48px;
+      min-width: 88px;
+      padding: 0 16px;
+      border-radius: var(--radius-btn);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .timer-banner-skip:active {
+      opacity: 0.85;
+    }
+
+    .timer-card.in-banner,
+    .timer-card.nascosta {
+      display: none;
+    }
+
+    .search-input {
+      appearance: none;
+      width: 100%;
+      min-height: 48px;
+      background-color: var(--card-2);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-btn);
+      color: var(--text);
+      padding: 0 14px;
+      font-size: 16px;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--orange);
+    }
+
+    .search-input::placeholder {
+      color: var(--muted);
+    }
+
+    .chip-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .chip-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .filter-chip {
+      appearance: none;
+      flex-shrink: 0;
+      border: 1px solid var(--line);
+      background-color: var(--card-2);
+      color: var(--muted);
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: var(--radius-chip);
+      font-size: 13px;
+      font-weight: 500;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .filter-chip.attivo {
+      background-color: var(--orange);
+      border-color: var(--orange);
+      color: var(--on-orange);
+    }
+
+    .sel-body {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .sel-body .section-label {
+      margin-top: 6px;
+    }
+
+    .sel-lista {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .alt-option-btn .badge-chip,
+    .badge-inizio {
+      align-self: flex-start;
+    }
+
+    .elenco-remove-btn {
+      appearance: none;
+      border: 1px solid var(--line);
+      background-color: var(--card);
+      color: var(--orange-text);
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0 12px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
     .sr-only {
       position: absolute;
       width: 1px;
@@ -2210,8 +2405,11 @@
     /* =====================================================================
        CONFIG
        ===================================================================== */
-    const APP_VERSION = "0.4.0";
-    const PAUSA_CAMBIO_SEC = 180;
+    const APP_VERSION = "0.5.0";
+    const PAUSA_CAMBIO_DEFAULT_SEC = 180;
+    const PAUSA_CAMBIO_MAX_SEC = 300;
+    const PAUSA_CAMBIO_PASSO_SEC = 30;
+    const GRUPPI_MUSCOLARI = ["Petto", "Dorso", "Spalle", "Bicipiti", "Tricipiti", "Addome", "Gambe", "Cardio"];
     const IS_GITHUB_PAGES = window.location.hostname === "lm-codes-404.github.io";
     const ASSET_BASE = IS_GITHUB_PAGES
       ? "./"
@@ -2234,6 +2432,7 @@
       ultimo_giorno: null,
       ultima_seduta: null,
       incremento_kg: 2.5,
+      pausa_cambio_sec: 180,
       promemoria_backup_giorni: 7,
       ultimo_backup: null,
       suono_recupero: true,
@@ -2476,7 +2675,7 @@
 
         stato.catalogoBase = lista;
         stato.catalogoMeta = {
-          versione: (!Array.isArray(data) && (data.versione || data.aggiornato || data.data)) || "-",
+          versione: (!Array.isArray(data) && (data.versione_catalogo || data.versione || data.aggiornato || data.data)) || "-",
           errore: null
         };
       } catch (err) {
@@ -2616,6 +2815,17 @@
       };
 
       ricostruisciCatalogoUnificato();
+    }
+
+    // Pausa cambio esercizio (sezione 4.2 impostazioni): 0 = spento, massimo 5:00
+    function getPausaCambioSec() {
+      const val = Number(stato.impostazioni.pausa_cambio_sec ?? PAUSA_CAMBIO_DEFAULT_SEC);
+      if (!Number.isFinite(val)) return PAUSA_CAMBIO_DEFAULT_SEC;
+      return Math.max(0, Math.min(PAUSA_CAMBIO_MAX_SEC, Math.round(val)));
+    }
+
+    function formatPausaCambio(sec) {
+      return sec > 0 ? formatDurataMinSec(sec) : "Spento";
     }
 
     async function salvaOpzione(chiave, valore) {
@@ -3342,19 +3552,50 @@
     /* ---------------------------------------------------------------------
        ALLENAMENTO IN CORSO (#seduta) — sezioni 4.4, 5.2, 6
        Consigli esecuzione espandibili, checkbox esercizio/serie,
-       timer serie (voce.recupero_sec) + pausa cambio opzionale (3:00).
+       timer serie (voce.recupero_sec) + pausa cambio automatica
+       (pausa_cambio_sec), banner timer con SALTA, sostituisci ed extra solo oggi.
        --------------------------------------------------------------------- */
+    // Voci della seduta: voci del giorno in scheda + esercizi extra aggiunti solo per oggi
+    function getVociSeduta(sa, giorno) {
+      const base = giorno && Array.isArray(giorno.voci) ? giorno.voci : [];
+      const extra = sa && Array.isArray(sa.extraVoci) ? sa.extraVoci : [];
+      return base.concat(extra);
+    }
+
+    // Esercizio svolto davvero per una voce (sostituzione solo per le voci di scheda)
+    function getEsercizioEffettivoId(sa, voce) {
+      if (!voce) return null;
+      if (voce.extra) return voce.esercizio;
+      return (sa && sa.sostituzioni && sa.sostituzioni[voce.esercizio]) || voce.esercizio;
+    }
+
+    // Valori base per un esercizio extra (sezione 4.4)
+    function creaVoceExtra(ex) {
+      const tipo = getTipoEsercizio(ex);
+      if (tipo === "tempo") {
+        return { esercizio: ex.id, serie: 3, rip_min: null, rip_max: null, tempo: { massimo: true }, recupero_sec: 60, opzionale: false, extra: true };
+      }
+      if (tipo === "cardio") {
+        return { esercizio: ex.id, serie: 1, rip_min: null, rip_max: null, tempo: { min_minuti: 10, max_minuti: 10 }, recupero_sec: 0, opzionale: false, extra: true };
+      }
+      return { esercizio: ex.id, serie: 3, rip_min: 8, rip_max: 10, recupero_sec: 90, opzionale: false, extra: true };
+    }
+
     function getContestoSeduta() {
       const sa = stato.sedutaAttiva;
       if (!sa) return null;
       const scheda = stato.schede.find((s) => s.id === sa.scheda) || getSchedaAttiva();
       if (!scheda) return null;
       const giorno = (scheda.giorni || []).find((g) => g.id === sa.giorno);
-      if (!giorno || !Array.isArray(giorno.voci) || !giorno.voci.length) return null;
-      const indice = Math.max(0, Math.min(sa.indice || 0, giorno.voci.length - 1));
-      const voce = giorno.voci[indice];
+      if (!giorno) return null;
+      const voci = getVociSeduta(sa, giorno);
+      if (!voci.length) return null;
+      const totale = voci.length;
+      const indice = Math.max(0, Math.min(sa.indice || 0, totale - 1));
+      const voce = voci[indice];
+      const isExtra = Boolean(voce.extra);
       const exOriginaleId = voce.esercizio;
-      const exEffettivoId = (sa.sostituzioni && sa.sostituzioni[exOriginaleId]) || exOriginaleId;
+      const exEffettivoId = getEsercizioEffettivoId(sa, voce);
       const exOriginale = stato.eserciziById.get(exOriginaleId) || {
         id: exOriginaleId,
         nome: exOriginaleId,
@@ -3369,8 +3610,11 @@
         sa,
         scheda,
         giorno,
+        voci,
+        totale,
         indice,
         voce,
+        isExtra,
         exOriginaleId,
         exEffettivoId,
         exOriginale,
@@ -3406,6 +3650,7 @@
         serieFattiPerIndice: {},
         registrazioniPerIndice: {},
         sostituzioni: {},
+        extraVoci: [],
         timerFine: null,
         timerDurata: 0,
         timerTipo: null,
@@ -3793,8 +4038,8 @@
       stato.sedutaInCorso = true;
       document.getElementById("updateBanner").classList.remove("visibile");
 
-      const { sa, giorno, indice, voce, exOriginale, exEffettivo, exEffettivoId, isAlternativa } = ctx;
-      const totale = giorno.voci.length;
+      const { sa, giorno, voci, totale, indice, voce, isExtra, exEffettivo, exEffettivoId, isAlternativa } = ctx;
+      const pausaSec = getPausaCambioSec();
       const fattiSet = new Set(sa.fattiIndici || []);
       const isFatto = fattiSet.has(indice);
       const bozza = creaBozzaPerVoce(ctx);
@@ -3807,7 +4052,7 @@
       const ultimaTesto = formatUltimaVolta(ultimaReg, exEffettivo);
       const regolazioneTesto = stato.regolazioni[exEffettivoId] || "";
 
-      const segmentiHtml = giorno.voci.map((_, idx) => {
+      const segmentiHtml = voci.map((_, idx) => {
         const cls = ["segment-item"];
         if (fattiSet.has(idx)) cls.push("fatto");
         if (idx === indice) cls.push("corrente");
@@ -3821,24 +4066,27 @@
       let nextSub = "Fine allenamento";
       let nextName = "Termina seduta";
       if (haSuccessivo) {
-        const proxVoce = giorno.voci[indice + 1];
-        const proxId = (sa.sostituzioni && sa.sostituzioni[proxVoce.esercizio]) || proxVoce.esercizio;
+        const proxVoce = voci[indice + 1];
+        const proxId = getEsercizioEffettivoId(sa, proxVoce);
         const proxEx = stato.eserciziById.get(proxId);
         nextSub = "Prossimo";
         nextName = proxEx ? proxEx.nome : proxId;
       }
 
-      const alternativeDisp = Array.isArray(exOriginale.alternative) ? exOriginale.alternative : [];
-      const altSubLabel = isAlternativa ? "Attiva · cambia" : (alternativeDisp.length ? alternativeDisp.length + " disponibili" : "Nessuna");
+      const altSubLabel = isAlternativa ? "Sostituito · cambia" : "Alternative e catalogo";
 
-      const badgesHtml = (voce.opzionale || isAlternativa)
+      const badgesHtml = (voce.opzionale || isAlternativa || isExtra)
         ? `
           <div class="ex-badges">
             ${voce.opzionale ? `<span class="badge-chip">Opzionale</span>` : ""}
-            ${isAlternativa ? `<span class="badge-chip arancione">Alternativa</span>` : ""}
+            ${isAlternativa ? `<span class="badge-chip arancione">Sostituito</span>` : ""}
+            ${isExtra ? `<span class="badge-chip arancione">Extra</span>` : ""}
           </div>
         `
         : "";
+
+      const mostraTimerCard = recVoceSec > 0 || pausaSec > 0;
+      const timerCardDefaultSec = isFatto ? (pausaSec || recVoceSec) : (recVoceSec || pausaSec);
 
       const root = document.getElementById("appRoot");
       root.innerHTML = `
@@ -3868,6 +4116,20 @@
 
           <div class="segment-bar" aria-label="Avanzamento ${fattiSet.size} di ${totale}">
             ${segmentiHtml}
+          </div>
+
+          <div class="timer-banner" id="timerBanner" role="timer" aria-live="off" hidden>
+            <div class="timer-banner-ring">
+              <svg viewBox="0 0 44 44" aria-hidden="true">
+                <circle class="timer-ring-bg" cx="22" cy="22" r="18"></circle>
+                <circle class="timer-ring-fg" id="timerBannerRing" cx="22" cy="22" r="18" stroke-dasharray="113.1" stroke-dashoffset="0"></circle>
+              </svg>
+            </div>
+            <div class="timer-banner-info">
+              <span class="timer-banner-label" id="timerBannerLabel">Recupero serie</span>
+              <span class="timer-banner-digits" id="timerBannerDigits">0:00</span>
+            </div>
+            <button type="button" class="timer-banner-skip" id="btnSaltaTimer">Salta</button>
           </div>
 
           <div class="seduta-swipe" id="sedutaSwipeArea">
@@ -3921,7 +4183,7 @@
               </button>
             </div>
 
-            <div class="timer-card" id="timerCard" aria-label="Timer recupero e pausa cambio esercizio">
+            <div class="timer-card${mostraTimerCard ? "" : " nascosta"}" id="timerCard" aria-label="Timer recupero e pausa cambio esercizio">
               <div class="timer-ring-wrap">
                 <svg viewBox="0 0 44 44">
                   <circle class="timer-ring-bg" cx="22" cy="22" r="18"></circle>
@@ -3929,8 +4191,8 @@
                 </svg>
               </div>
               <div class="timer-info">
-                <span class="timer-label" id="timerLabel">${isFatto ? "Pausa opzionale" : "Recupero"}</span>
-                <span class="timer-digits" id="timerDigits">${formatDurataMinSec(isFatto ? PAUSA_CAMBIO_SEC : (recVoceSec || PAUSA_CAMBIO_SEC))}</span>
+                <span class="timer-label" id="timerLabel">${isFatto && pausaSec > 0 ? "Pausa cambio" : "Recupero"}</span>
+                <span class="timer-digits" id="timerDigits">${formatDurataMinSec(timerCardDefaultSec)}</span>
               </div>
               <div class="timer-actions">
                 ${recVoceSec > 0 ? `
@@ -3939,10 +4201,12 @@
                     <span class="timer-quick-sub">serie</span>
                   </button>
                 ` : ""}
-                <button type="button" class="timer-quick-btn${isFatto ? " consigliato" : ""}" id="btnAvviaTimerCambio">
-                  <span class="timer-quick-time">${formatDurataMinSec(PAUSA_CAMBIO_SEC)}</span>
-                  <span class="timer-quick-sub">cambio</span>
-                </button>
+                ${pausaSec > 0 ? `
+                  <button type="button" class="timer-quick-btn${isFatto ? " consigliato" : ""}" id="btnAvviaTimerCambio">
+                    <span class="timer-quick-time">${formatDurataMinSec(pausaSec)}</span>
+                    <span class="timer-quick-sub">cambio</span>
+                  </button>
+                ` : ""}
               </div>
               <button type="button" class="timer-stop-btn" id="btnStopTimer" aria-label="Ferma timer">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -3953,9 +4217,13 @@
             </div>
 
             <button type="button" class="alt-action-bar" id="btnAlternativa">
-              <span class="alt-action-main">Alternativa</span>
+              <span class="alt-action-main">Sostituisci (solo oggi)</span>
               <span class="alt-action-kicker">${escapeHtml(altSubLabel)}</span>
             </button>
+
+            ${!haSuccessivo ? `
+              <button type="button" class="btn btn-secondary" id="btnAggiungiExtraFondo">+ Aggiungi esercizio (solo oggi)</button>
+            ` : ""}
 
             <div class="next-ex-bar">
               ${indice > 0 ? `
@@ -4044,7 +4312,7 @@
     }
 
     function collegaEventiSeduta(ctx, bozza) {
-      const { sa, giorno, indice, voce, exEffettivoId } = ctx;
+      const { sa, totale, indice, voce, exEffettivoId } = ctx;
       const inc = Number(stato.impostazioni.incremento_kg) || 2.5;
       const recSec = Number(voce.recupero_sec) || 0;
 
@@ -4055,19 +4323,34 @@
       });
 
       document.getElementById("btnToggleExFatto").addEventListener("click", async () => {
+        await sbloccaAudio();
         if (!Array.isArray(sa.fattiIndici)) sa.fattiIndici = [];
         const pos = sa.fattiIndici.indexOf(indice);
-        let adessoFatto = false;
         if (pos >= 0) {
+          // Riaperto: nessun timer, nessun cambio esercizio
           sa.fattiIndici.splice(pos, 1);
-        } else {
-          sa.fattiIndici.push(indice);
-          adessoFatto = true;
+          await salvaStatoSedutaAttiva();
+          renderSeduta();
+          mostraToast("Esercizio riaperto");
+          return;
         }
+        sa.fattiIndici.push(indice);
         await salvaStatoSedutaAttiva();
-        renderSeduta();
-        mostraToast(adessoFatto ? "Esercizio segnato come fatto" : "Esercizio riaperto");
+        const passato = await avanzaDopoEsercizioCompletato(indice);
+        if (!passato) {
+          renderSeduta();
+          mostraToast("Esercizio segnato come fatto");
+        }
       });
+
+      document.getElementById("btnSaltaTimer").addEventListener("click", async () => {
+        await fermaTimerRecupero(true);
+      });
+
+      const btnExtraFondo = document.getElementById("btnAggiungiExtraFondo");
+      if (btnExtraFondo) {
+        btnExtraFondo.addEventListener("click", apriSelettoreExtra);
+      }
 
       const inpPeso = document.getElementById("inpPeso");
       if (inpPeso) {
@@ -4256,7 +4539,10 @@
       if (btnTimerCambio) {
         btnTimerCambio.addEventListener("click", async () => {
           await sbloccaAudio();
-          await avviaTimerRecupero(PAUSA_CAMBIO_SEC, "cambio");
+          const pausa = getPausaCambioSec();
+          if (pausa > 0) {
+            await avviaTimerRecupero(pausa, "cambio");
+          }
         });
       }
 
@@ -4266,7 +4552,7 @@
       });
 
       document.getElementById("btnAlternativa").addEventListener("click", () => {
-        apriModaleAlternative(ctx);
+        apriModaleSostituisci(ctx);
       });
 
       const btnPrev = document.getElementById("btnPrevEx");
@@ -4275,7 +4561,7 @@
       }
 
       document.getElementById("btnNextEx").addEventListener("click", () => {
-        if (indice < giorno.voci.length - 1) {
+        if (indice < totale - 1) {
           vaiAdEsercizio(indice + 1);
         } else {
           terminaESalvaSeduta();
@@ -4301,7 +4587,7 @@
         const dx = e.changedTouches[0].clientX - startX;
         const dy = e.changedTouches[0].clientY - startY;
         if (Math.abs(dx) > 56 && Math.abs(dx) > Math.abs(dy) * 1.4) {
-          if (dx < 0 && indice < giorno.voci.length - 1) {
+          if (dx < 0 && indice < totale - 1) {
             vaiAdEsercizio(indice + 1);
           } else if (dx > 0 && indice > 0) {
             vaiAdEsercizio(indice - 1);
@@ -4313,7 +4599,7 @@
     async function vaiAdEsercizio(nuovoIndice) {
       const ctx = getContestoSeduta();
       if (!ctx) return;
-      const maxIdx = ctx.giorno.voci.length - 1;
+      const maxIdx = ctx.totale - 1;
       const clamped = Math.max(0, Math.min(nuovoIndice, maxIdx));
       if (clamped === ctx.sa.indice) return;
       ctx.sa.indice = clamped;
@@ -4322,6 +4608,22 @@
       await salvaStatoSedutaAttiva();
       renderSeduta();
       window.scrollTo(0, 0);
+    }
+
+    // Passaggio automatico (sezione 5.2): solo quando un esercizio passa da "non fatto" a "fatto".
+    // Se non è l'ultimo: avvia la pausa cambio (se > 0) e apre subito l'esercizio successivo.
+    async function avanzaDopoEsercizioCompletato(indiceCompletato) {
+      const ctx = getContestoSeduta();
+      if (!ctx || indiceCompletato >= ctx.totale - 1) return false;
+      const pausa = getPausaCambioSec();
+      if (pausa > 0) {
+        await avviaTimerRecupero(pausa, "cambio");
+      } else if (ctx.sa.timerFine) {
+        await fermaTimerRecupero(false);
+      }
+      await vaiAdEsercizio(indiceCompletato + 1);
+      mostraToast(pausa > 0 ? "Pausa cambio " + formatDurataMinSec(pausa) + " · prossimo esercizio" : "Prossimo esercizio");
+      return true;
     }
 
     async function salvaRegistrazioneCorrente(ctx, bozza) {
@@ -4462,7 +4764,8 @@
       stato.conteggi.registrazioni = stato.registrazioni.length;
 
       if (!Array.isArray(sa.fattiIndici)) sa.fattiIndici = [];
-      if (!sa.fattiIndici.includes(indice)) {
+      const eraGiaFatto = sa.fattiIndici.includes(indice);
+      if (!eraGiaFatto) {
         sa.fattiIndici.push(indice);
       }
       if (!sa.registrazioniPerIndice) sa.registrazioniPerIndice = {};
@@ -4471,7 +4774,7 @@
       if (!sa.serieFattiPerIndice) sa.serieFattiPerIndice = {};
       sa.serieFattiPerIndice[indice] = serieDaSalvare.map((_, i) => i);
 
-      // A esercizio completato non parte il timer serie: resta pronta la pausa cambio opzionale (3:00)
+      // A esercizio completato il timer serie non serve più
       if (sa.timerTipo === "serie") {
         await fermaTimerRecupero(false);
       }
@@ -4479,58 +4782,232 @@
 
       stato.bozzaChiave = null;
       stato.bozzaInput = null;
-      renderSeduta();
+
+      // Primo salvataggio dell'esercizio: pausa cambio automatica + esercizio successivo.
+      // "Aggiorna esercizio" su un esercizio già fatto non cambia schermata.
+      let passato = false;
+      if (!eraGiaFatto) {
+        passato = await avanzaDopoEsercizioCompletato(indice);
+      }
+      if (!passato) {
+        renderSeduta();
+      }
 
       if (nuovoRecordMsg) {
         mostraToast("🏆 " + nuovoRecordMsg);
-      } else {
-        mostraToast("Salvato · pausa cambio opzionale (3:00)");
+      } else if (!passato) {
+        mostraToast(eraGiaFatto ? "Esercizio aggiornato" : "Salvato");
       }
     }
 
-    function apriModaleAlternative(ctx) {
-      const { sa, indice, exOriginaleId, exOriginale, exEffettivoId } = ctx;
-      const altIds = Array.isArray(exOriginale.alternative) ? exOriginale.alternative : [];
+    /* ---------------------------------------------------------------------
+       SELETTORE ESERCIZI riutilizzabile (Sostituisci, Aggiungi extra, ...)
+       Consigliati in cima, ricerca per nome, chip dei gruppi e conferma
+       per gli esercizi con attenzione_cervicale: true.
+       --------------------------------------------------------------------- */
+    function getEserciziSelezionabili() {
+      return stato.esercizi
+        .filter((ex) => ex && ex.id && !ex.archiviato)
+        .slice()
+        .sort((a, b) => String(a.nome || a.id).localeCompare(String(b.nome || b.id), "it"));
+    }
 
-      if (!altIds.length) {
-        apriModale("Alternative", `
-          <p class="card-text">Nessuna alternativa predefinita per questo esercizio nel catalogo.</p>
-          <button type="button" class="btn btn-secondary" id="btnChiudiAlt">Chiudi</button>
-        `);
-        document.getElementById("btnChiudiAlt").addEventListener("click", chiudiModale);
-        return;
+    function normalizzaTestoRicerca(str) {
+      return String(str || "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[̀-ͯ]/g, "")
+        .trim();
+    }
+
+    function filtraEserciziPerRicerca(lista, testo, gruppo) {
+      const q = normalizzaTestoRicerca(testo);
+      return lista.filter((ex) => {
+        if (gruppo && ex.gruppo !== gruppo) return false;
+        if (!q) return true;
+        return normalizzaTestoRicerca(ex.nome + " " + (ex.attrezzo || "")).includes(q);
+      });
+    }
+
+    function renderChipGruppiHtml(lista, gruppoAttivo, nomeAttributo) {
+      const conteggi = new Map();
+      for (const ex of lista) {
+        conteggi.set(ex.gruppo, (conteggi.get(ex.gruppo) || 0) + 1);
       }
+      const gruppi = GRUPPI_MUSCOLARI.filter((g) => conteggi.has(g));
+      for (const g of conteggi.keys()) {
+        if (g && !gruppi.includes(g)) gruppi.push(g);
+      }
+      const chip = (valore, etichetta) => `
+        <button type="button" class="filter-chip${(gruppoAttivo || "") === valore ? " attivo" : ""}" ${nomeAttributo}="${escapeHtml(valore)}">${escapeHtml(etichetta)}</button>
+      `;
+      return chip("", "Tutti (" + lista.length + ")") +
+        gruppi.map((g) => chip(g, g + " (" + conteggi.get(g) + ")")).join("");
+    }
 
-      const opzioni = [exOriginaleId, ...altIds];
-      const bottoniHtml = opzioni.map((id) => {
+    // Prima alternativa consigliata e sicura per un esercizio con attenzione cervicale
+    function getAlternativaSicura(ex) {
+      const ids = ex && Array.isArray(ex.alternative) ? ex.alternative : [];
+      for (const id of ids) {
+        const alt = stato.eserciziById.get(id);
+        if (alt && !alt.archiviato && !alt.attenzione_cervicale) return alt;
+      }
+      return null;
+    }
+
+    /* opz: { titolo, testo, sezioni: [{ titolo, ids, sub(id) }], titoloCatalogo,
+              attivoId, senzaAvviso: [id], onScelta: async (id) => {} } */
+    function apriSelettoreEsercizi(opz) {
+      const lista = getEserciziSelezionabili();
+      const sezioni = (opz.sezioni || []).filter((s) => Array.isArray(s.ids) && s.ids.length);
+      const giaInCima = new Set();
+      for (const s of sezioni) {
+        for (const id of s.ids) giaInCima.add(id);
+      }
+      const listaRicerca = lista.filter((ex) => !giaInCima.has(ex.id));
+      const senzaAvviso = new Set(opz.senzaAvviso || []);
+      const statoSel = { testo: "", gruppo: "" };
+
+      const rigaHtml = (id, sub) => {
         const ex = stato.eserciziById.get(id);
         const nome = ex ? ex.nome : id;
-        const attrezzo = ex && ex.attrezzo ? ex.attrezzo : "";
-        const isOrig = id === exOriginaleId;
-        const attiva = id === exEffettivoId;
+        const attiva = opz.attivoId && id === opz.attivoId;
+        const dettagli = [sub, ex && ex.gruppo, ex && ex.attrezzo].filter(Boolean).join(" · ");
         return `
-          <button type="button" class="alt-option-btn${attiva ? " attiva" : ""}" data-scelta-alt="${escapeHtml(id)}">
+          <button type="button" class="alt-option-btn${attiva ? " attiva" : ""}" data-sel-ex="${escapeHtml(id)}">
             <span class="alt-option-name">${escapeHtml(nome)}</span>
-            <span class="alt-option-sub">${isOrig ? "Esercizio in scheda" : "Alternativa solo per oggi"}${attrezzo ? " · " + escapeHtml(attrezzo) : ""}</span>
+            <span class="alt-option-sub">${escapeHtml(dettagli)}</span>
+            ${ex && ex.attenzione_cervicale ? `<span class="badge-chip arancione">Attenzione cervicale</span>` : ""}
           </button>
         `;
-      }).join("");
+      };
 
-      apriModale("Scegli alternativa", `
-        <p class="card-text">La sostituzione vale solo per questa seduta e la registrazione verrà salvata sull'esercizio svolto davvero.</p>
-        <div class="sheet-scroll">${bottoniHtml}</div>
-        <button type="button" class="btn btn-ghost" id="btnChiudiAlt">Annulla</button>
-      `);
+      const sezioniHtml = sezioni.map((s) => `
+        <p class="section-label">${escapeHtml(s.titolo)}</p>
+        ${s.ids.map((id) => rigaHtml(id, s.sub ? s.sub(id) : "")).join("")}
+      `).join("");
 
-      document.getElementById("btnChiudiAlt").addEventListener("click", chiudiModale);
-      document.querySelectorAll("[data-scelta-alt]").forEach((btn) => {
-        btn.addEventListener("click", async () => {
-          const sceltaId = btn.dataset.sceltaAlt;
-          if (!sa.sostituzioni) sa.sostituzioni = {};
-          if (sceltaId === exOriginaleId) {
-            delete sa.sostituzioni[exOriginaleId];
+      function renderListaRicerca() {
+        const cont = document.getElementById("selListaRicerca");
+        if (!cont) return;
+        const filtrati = filtraEserciziPerRicerca(listaRicerca, statoSel.testo, statoSel.gruppo);
+        cont.innerHTML = filtrati.length
+          ? filtrati.map((ex) => rigaHtml(ex.id, "")).join("")
+          : `<p class="card-text">Nessun esercizio trovato.</p>`;
+      }
+
+      async function concludi(id) {
+        chiudiModale();
+        await opz.onScelta(id);
+      }
+
+      function mostraAvvisoCervicale(id) {
+        const ex = stato.eserciziById.get(id);
+        const altEx = getAlternativaSicura(ex);
+        apriModale("Attenzione cervicale", `
+          <span class="badge-chip arancione badge-inizio">Attenzione cervicale</span>
+          <p class="modal-warning">${escapeHtml(ex.nome)} è segnalato come impegnativo per il collo e la cervicale.${altEx ? " Alternativa consigliata: " + escapeHtml(altEx.nome) + "." : " Mantieni il collo in posizione neutra."}</p>
+          <div class="modal-stack">
+            ${altEx ? `<button type="button" class="btn btn-primary" id="btnCervAlt">Usa alternativa</button>` : ""}
+            <button type="button" class="btn btn-secondary" id="btnCervComunque">Usa comunque</button>
+            <button type="button" class="btn btn-ghost" id="btnCervIndietro">Indietro</button>
+          </div>
+        `);
+        if (altEx) {
+          document.getElementById("btnCervAlt").addEventListener("click", () => concludi(altEx.id));
+        }
+        document.getElementById("btnCervComunque").addEventListener("click", () => concludi(id));
+        document.getElementById("btnCervIndietro").addEventListener("click", renderSelettore);
+      }
+
+      function gestisciScelta(id) {
+        const ex = stato.eserciziById.get(id);
+        if (ex && ex.attenzione_cervicale && !senzaAvviso.has(id)) {
+          mostraAvvisoCervicale(id);
+          return;
+        }
+        concludi(id);
+      }
+
+      function renderSelettore() {
+        apriModale(opz.titolo, `
+          ${opz.testo ? `<p class="card-text">${escapeHtml(opz.testo)}</p>` : ""}
+          <div class="sel-body" id="selBody">
+            ${sezioniHtml}
+            <p class="section-label">${escapeHtml(opz.titoloCatalogo || "Tutto il catalogo")}</p>
+            <input type="search" class="search-input" id="selRicerca" placeholder="Cerca per nome" autocomplete="off" enterkeyhint="search" value="${escapeHtml(statoSel.testo)}" aria-label="Cerca esercizio per nome">
+            <div class="chip-scroll" id="selChip">${renderChipGruppiHtml(listaRicerca, statoSel.gruppo, "data-sel-gruppo")}</div>
+            <div class="sel-lista" id="selListaRicerca"></div>
+          </div>
+          <button type="button" class="btn btn-ghost" id="btnSelAnnulla">Annulla</button>
+        `);
+        renderListaRicerca();
+
+        document.getElementById("btnSelAnnulla").addEventListener("click", chiudiModale);
+        // La ricerca aggiorna solo la lista: la tastiera di iOS resta aperta
+        document.getElementById("selRicerca").addEventListener("input", (event) => {
+          statoSel.testo = event.target.value;
+          renderListaRicerca();
+        });
+        document.getElementById("selChip").addEventListener("click", (event) => {
+          const chip = event.target.closest("[data-sel-gruppo]");
+          if (!chip) return;
+          statoSel.gruppo = chip.dataset.selGruppo;
+          document.querySelectorAll("#selChip [data-sel-gruppo]").forEach((el) => {
+            el.classList.toggle("attivo", el === chip);
+          });
+          renderListaRicerca();
+        });
+        document.getElementById("selBody").addEventListener("click", (event) => {
+          const btn = event.target.closest("[data-sel-ex]");
+          if (!btn) return;
+          gestisciScelta(btn.dataset.selEx);
+        });
+      }
+
+      renderSelettore();
+    }
+
+    // Sostituisci (solo oggi): alternative consigliate in cima, poi tutto il catalogo
+    function apriModaleSostituisci(ctx) {
+      const { sa, indice, voce, isExtra, exOriginaleId, exOriginale, exEffettivoId } = ctx;
+      const esiste = (id) => stato.eserciziById.has(id);
+      const sezioni = [];
+
+      if (isExtra) {
+        const exCorr = stato.eserciziById.get(exEffettivoId);
+        const alt = (exCorr && Array.isArray(exCorr.alternative) ? exCorr.alternative : [])
+          .filter((id) => id !== exEffettivoId && esiste(id));
+        sezioni.push({ titolo: "Esercizio extra attuale", ids: [exEffettivoId], sub: () => "Aggiunto solo per oggi" });
+        sezioni.push({ titolo: "Alternative consigliate", ids: alt, sub: () => "Solo per oggi" });
+      } else {
+        const alt = (Array.isArray(exOriginale.alternative) ? exOriginale.alternative : [])
+          .filter((id) => id !== exOriginaleId && esiste(id));
+        sezioni.push({
+          titolo: "Esercizio in scheda",
+          ids: [exOriginaleId],
+          sub: () => (exEffettivoId !== exOriginaleId ? "Tocca per ripristinare" : "Attuale")
+        });
+        sezioni.push({ titolo: "Alternative consigliate", ids: alt, sub: () => "Solo per oggi" });
+      }
+
+      apriSelettoreEsercizi({
+        titolo: "Sostituisci (solo oggi)",
+        testo: "Vale solo per questa seduta: la scheda non cambia e la registrazione va sull'esercizio svolto davvero.",
+        sezioni,
+        attivoId: exEffettivoId,
+        senzaAvviso: [isExtra ? exEffettivoId : exOriginaleId],
+        onScelta: async (sceltaId) => {
+          if (sceltaId === exEffettivoId) return;
+          if (isExtra) {
+            voce.esercizio = sceltaId;
           } else {
-            sa.sostituzioni[exOriginaleId] = sceltaId;
+            if (!sa.sostituzioni) sa.sostituzioni = {};
+            if (sceltaId === exOriginaleId) {
+              delete sa.sostituzioni[exOriginaleId];
+            } else {
+              sa.sostituzioni[exOriginaleId] = sceltaId;
+            }
           }
           if (sa.serieFattiPerIndice) {
             sa.serieFattiPerIndice[indice] = [];
@@ -4538,22 +5015,44 @@
           stato.bozzaChiave = null;
           stato.bozzaInput = null;
           await salvaStatoSedutaAttiva();
-          chiudiModale();
           renderSeduta();
           const exScelto = stato.eserciziById.get(sceltaId);
-          mostraToast("Impostato: " + (exScelto ? exScelto.nome : sceltaId));
-        });
+          mostraToast((sceltaId === exOriginaleId && !isExtra ? "Ripristinato: " : "Solo per oggi: ") + (exScelto ? exScelto.nome : sceltaId));
+        }
+      });
+    }
+
+    // + Aggiungi esercizio (solo oggi): accoda un extra e lo apre subito
+    function apriSelettoreExtra() {
+      if (!getContestoSeduta()) return;
+      apriSelettoreEsercizi({
+        titolo: "Aggiungi esercizio (solo oggi)",
+        testo: "Viene accodato a questa seduta senza modificare la scheda.",
+        titoloCatalogo: "Catalogo ed esercizi personali",
+        onScelta: async (id) => {
+          const ex = stato.eserciziById.get(id);
+          const sa = stato.sedutaAttiva;
+          if (!ex || !sa) return;
+          if (!Array.isArray(sa.extraVoci)) sa.extraVoci = [];
+          sa.extraVoci.push(creaVoceExtra(ex));
+          await salvaStatoSedutaAttiva();
+          const ctxNuovo = getContestoSeduta();
+          if (ctxNuovo) {
+            await vaiAdEsercizio(ctxNuovo.totale - 1);
+          }
+          mostraToast("Aggiunto per oggi: " + ex.nome);
+        }
       });
     }
 
     function apriModaleElencoSeduta() {
       const ctx = getContestoSeduta();
       if (!ctx) return;
-      const { sa, giorno, indice } = ctx;
+      const { sa, voci, indice } = ctx;
       const fattiSet = new Set(sa.fattiIndici || []);
 
-      const righeHtml = giorno.voci.map((v, idx) => {
-        const effId = (sa.sostituzioni && sa.sostituzioni[v.esercizio]) || v.esercizio;
+      const righeHtml = voci.map((v, idx) => {
+        const effId = getEsercizioEffettivoId(sa, v);
         const ex = stato.eserciziById.get(effId);
         const nome = ex ? ex.nome : effId;
         const fatto = fattiSet.has(idx);
@@ -4562,7 +5061,8 @@
         else if (idx === indice) tags.push("In corso");
         else tags.push("Da fare");
         if (v.opzionale) tags.push("Opzionale");
-        if (effId !== v.esercizio) tags.push("Alternativa");
+        if (!v.extra && effId !== v.esercizio) tags.push("Sostituito");
+        if (v.extra) tags.push("Extra");
 
         return `
           <div class="elenco-row${idx === indice ? " corrente" : ""}">
@@ -4573,6 +5073,7 @@
               <span class="elenco-name">${idx + 1}. ${escapeHtml(nome)}</span>
               <span class="elenco-sub">${escapeHtml(tags.join(" · "))}</span>
             </button>
+            ${v.extra ? `<button type="button" class="elenco-remove-btn" data-rimuovi-extra="${idx}" aria-label="Rimuovi ${escapeHtml(nome)} dalla seduta">Rimuovi</button>` : ""}
           </div>
         `;
       }).join("");
@@ -4580,12 +5081,14 @@
       apriModale("Elenco esercizi", `
         <div class="sheet-scroll">${righeHtml}</div>
         <div class="modal-stack">
+          <button type="button" class="btn btn-secondary" id="btnAggiungiExtraElenco">+ Aggiungi esercizio (solo oggi)</button>
           <button type="button" class="btn btn-primary" id="btnTerminaDaElenco">Termina allenamento</button>
           <button type="button" class="btn btn-ghost" id="btnChiudiElenco">Chiudi</button>
         </div>
       `);
 
       document.getElementById("btnChiudiElenco").addEventListener("click", chiudiModale);
+      document.getElementById("btnAggiungiExtraElenco").addEventListener("click", apriSelettoreExtra);
       document.getElementById("btnTerminaDaElenco").addEventListener("click", () => {
         chiudiModale();
         terminaESalvaSeduta();
@@ -4614,6 +5117,91 @@
           await vaiAdEsercizio(idx);
         });
       });
+
+      document.querySelectorAll("[data-rimuovi-extra]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          richiediRimozioneExtra(Number(btn.dataset.rimuoviExtra));
+        });
+      });
+    }
+
+    function richiediRimozioneExtra(idxGlobale) {
+      const ctx = getContestoSeduta();
+      if (!ctx || !ctx.voci[idxGlobale] || !ctx.voci[idxGlobale].extra) return;
+      const regId = ctx.sa.registrazioniPerIndice && ctx.sa.registrazioniPerIndice[idxGlobale];
+      if (!regId) {
+        rimuoviExtraSeduta(idxGlobale);
+        return;
+      }
+      const ex = stato.eserciziById.get(getEsercizioEffettivoId(ctx.sa, ctx.voci[idxGlobale]));
+      apriModale("Rimuovere l'esercizio extra?", `
+        <p class="modal-warning">Hai già salvato delle serie su ${escapeHtml(ex ? ex.nome : "questo esercizio")}: rimuovendolo verrà eliminata anche la registrazione di oggi.</p>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" id="btnAnnullaRimozione">Annulla</button>
+          <button type="button" class="btn btn-primary" id="btnConfermaRimozione">Rimuovi</button>
+        </div>
+      `);
+      document.getElementById("btnAnnullaRimozione").addEventListener("click", apriModaleElencoSeduta);
+      document.getElementById("btnConfermaRimozione").addEventListener("click", () => rimuoviExtraSeduta(idxGlobale));
+    }
+
+    // Rimuove un extra e riallinea gli stati della seduta legati all'indice
+    async function rimuoviExtraSeduta(idxGlobale) {
+      const ctx = getContestoSeduta();
+      if (!ctx) return;
+      const { sa, giorno } = ctx;
+      const baseLen = Array.isArray(giorno.voci) ? giorno.voci.length : 0;
+      const k = idxGlobale - baseLen;
+      if (!Array.isArray(sa.extraVoci) || k < 0 || k >= sa.extraVoci.length) return;
+      if (baseLen + sa.extraVoci.length <= 1) {
+        mostraToast("La seduta deve avere almeno un esercizio");
+        return;
+      }
+
+      const exRimosso = stato.eserciziById.get(sa.extraVoci[k].esercizio);
+      const regId = sa.registrazioniPerIndice && sa.registrazioniPerIndice[idxGlobale];
+      if (regId) {
+        const reg = stato.registrazioni.find((r) => r.id === regId);
+        await dbDelete("registrazioni", regId);
+        stato.registrazioni = stato.registrazioni.filter((r) => r.id !== regId);
+        stato.conteggi.registrazioni = stato.registrazioni.length;
+        if (reg) {
+          sa.recordSeduta = (sa.recordSeduta || []).filter((rec) => rec.esercizio !== reg.esercizio);
+        }
+      }
+
+      sa.extraVoci.splice(k, 1);
+
+      const rimappa = (obj) => {
+        const out = {};
+        for (const [chiave, valore] of Object.entries(obj || {})) {
+          const i = Number(chiave);
+          if (i < idxGlobale) out[i] = valore;
+          else if (i > idxGlobale) out[i - 1] = valore;
+        }
+        return out;
+      };
+      sa.serieFattiPerIndice = rimappa(sa.serieFattiPerIndice);
+      sa.registrazioniPerIndice = rimappa(sa.registrazioniPerIndice);
+      sa.fattiIndici = (sa.fattiIndici || [])
+        .filter((i) => i !== idxGlobale)
+        .map((i) => (i > idxGlobale ? i - 1 : i));
+
+      const nuovoTotale = baseLen + sa.extraVoci.length;
+      let nuovoIndice = sa.indice || 0;
+      if (nuovoIndice > idxGlobale) {
+        nuovoIndice -= 1;
+      } else if (nuovoIndice === idxGlobale) {
+        nuovoIndice = Math.max(0, idxGlobale - 1);
+      }
+      sa.indice = Math.max(0, Math.min(nuovoIndice, nuovoTotale - 1));
+
+      stato.bozzaChiave = null;
+      stato.bozzaInput = null;
+      await salvaStatoSedutaAttiva();
+      renderSeduta();
+      apriModaleElencoSeduta();
+      mostraToast("Rimosso: " + (exRimosso ? exRimosso.nome : "esercizio extra"));
     }
 
     function apriModaleChiudiSeduta() {
@@ -4660,16 +5248,19 @@
         return;
       }
 
-      const { sa, giorno } = ctx;
+      const { sa, giorno, voci } = ctx;
       const fattiSet = new Set(sa.fattiIndici || []);
       const fattiIds = [];
       const saltatiIds = [];
+      const extraIds = [];
 
-      giorno.voci.forEach((v, idx) => {
-        const effId = (sa.sostituzioni && sa.sostituzioni[v.esercizio]) || v.esercizio;
+      // Gli extra non svolti non contano come saltati: erano solo un'aggiunta di oggi
+      voci.forEach((v, idx) => {
+        const effId = getEsercizioEffettivoId(sa, v);
+        if (v.extra) extraIds.push(effId);
         if (fattiSet.has(idx)) {
           fattiIds.push(effId);
-        } else if (!v.opzionale) {
+        } else if (!v.opzionale && !v.extra) {
           saltatiIds.push(effId);
         }
       });
@@ -4685,6 +5276,7 @@
         fatti: fattiIds,
         saltati: saltatiIds,
         sostituzioni: Object.assign({}, sa.sostituzioni || {}),
+        extra: extraIds,
         nota: ""
       };
 
@@ -4703,7 +5295,7 @@
         sedutaId: sa.id,
         giornoNome: giorno.nome,
         fatti: fattiIds.length,
-        totale: giorno.voci.length,
+        totale: voci.length,
         durataMin: Math.max(1, Math.round(durataSec / 60)),
         serie: metriche.serie,
         volumeKg: metriche.volumeKg,
@@ -4960,6 +5552,18 @@
 
               <div class="setting-row">
                 <div class="setting-info">
+                  <span class="setting-name">Pausa cambio esercizio</span>
+                  <span class="setting-desc">Timer automatico al passaggio all'esercizio successivo</span>
+                </div>
+                <div class="stepper">
+                  <button type="button" class="stepper-btn" id="btnPausaMeno" aria-label="Riduci pausa cambio di 30 secondi">−</button>
+                  <span class="stepper-value" id="valPausaCambio">${escapeHtml(formatPausaCambio(getPausaCambioSec()))}</span>
+                  <button type="button" class="stepper-btn" id="btnPausaPiu" aria-label="Aumenta pausa cambio di 30 secondi">+</button>
+                </div>
+              </div>
+
+              <div class="setting-row">
+                <div class="setting-info">
                   <span class="setting-name">Suono di fine recupero</span>
                   <span class="setting-desc">Tre bip brevi allo scadere del timer</span>
                 </div>
@@ -5054,6 +5658,15 @@
         await salvaOpzione("promemoria_backup_giorni", nuovo);
         document.getElementById("valPromGiorni").textContent = nuovo + " gg";
       });
+
+      const aggiornaPausaCambio = async (delta) => {
+        const attuale = getPausaCambioSec();
+        const nuovo = Math.max(0, Math.min(PAUSA_CAMBIO_MAX_SEC, attuale + delta));
+        await salvaOpzione("pausa_cambio_sec", nuovo);
+        document.getElementById("valPausaCambio").textContent = formatPausaCambio(nuovo);
+      };
+      document.getElementById("btnPausaMeno").addEventListener("click", () => aggiornaPausaCambio(-PAUSA_CAMBIO_PASSO_SEC));
+      document.getElementById("btnPausaPiu").addEventListener("click", () => aggiornaPausaCambio(PAUSA_CAMBIO_PASSO_SEC));
 
       collegaToggle("toggleSuono", "suono_recupero");
       collegaToggle("toggleSchermo", "schermo_acceso");
@@ -5191,15 +5804,27 @@
       const digits = document.getElementById("timerDigits");
       const label = document.getElementById("timerLabel");
       const ring = document.getElementById("timerRingFg");
+      const banner = document.getElementById("timerBanner");
+      const bannerLabel = document.getElementById("timerBannerLabel");
+      const bannerDigits = document.getElementById("timerBannerDigits");
+      const bannerRing = document.getElementById("timerBannerRing");
       const circ = 2 * Math.PI * 18;
 
+      // Banner in alto visibile solo con un timer attivo; la card in basso si nasconde per non duplicarlo
+      const mostraBanner = (attivo) => {
+        if (banner) banner.hidden = !attivo;
+        if (card) card.classList.toggle("in-banner", attivo);
+      };
+
       if (!sa || !sa.timerFine) {
+        mostraBanner(false);
         if (card) card.classList.remove("attivo");
         const ctx = getContestoSeduta();
         const isFatto = ctx ? new Set(sa ? (sa.fattiIndici || []) : []).has(ctx.indice) : false;
         const recDefault = ctx && ctx.voce ? (Number(ctx.voce.recupero_sec) || 0) : 0;
-        if (label) label.textContent = isFatto ? "Pausa opzionale" : "Recupero";
-        if (digits) digits.textContent = formatDurataMinSec(isFatto ? PAUSA_CAMBIO_SEC : (recDefault || PAUSA_CAMBIO_SEC));
+        const pausa = getPausaCambioSec();
+        if (label) label.textContent = isFatto && pausa > 0 ? "Pausa cambio" : "Recupero";
+        if (digits) digits.textContent = formatDurataMinSec(isFatto ? (pausa || recDefault) : (recDefault || pausa));
         if (ring) ring.setAttribute("stroke-dashoffset", "0");
         return;
       }
@@ -5217,6 +5842,7 @@
         sa.timerScadutoSegnalato = true;
         salvaStatoSedutaAttiva();
 
+        mostraBanner(false);
         if (card) card.classList.remove("attivo");
         if (label) label.textContent = tipoFinito === "cambio" ? "Fine pausa" : "Fine recupero";
         if (digits) digits.textContent = "0:00";
@@ -5235,9 +5861,15 @@
       const perc = Math.max(0, Math.min(1, msRimasti / totMs));
       const offset = circ * (1 - perc);
 
+      const etichetta = sa.timerTipo === "cambio" ? "Pausa cambio" : "Recupero serie";
+      const tempoTxt = formatDurataMinSec(secRimasti);
+      mostraBanner(true);
+      if (bannerLabel) bannerLabel.textContent = etichetta;
+      if (bannerDigits) bannerDigits.textContent = tempoTxt;
+      if (bannerRing) bannerRing.setAttribute("stroke-dashoffset", offset.toFixed(1));
       if (card) card.classList.add("attivo");
-      if (label) label.textContent = sa.timerTipo === "cambio" ? "Pausa cambio" : "Recupero serie";
-      if (digits) digits.textContent = formatDurataMinSec(secRimasti);
+      if (label) label.textContent = etichetta;
+      if (digits) digits.textContent = tempoTxt;
       if (ring) ring.setAttribute("stroke-dashoffset", offset.toFixed(1));
     }
 

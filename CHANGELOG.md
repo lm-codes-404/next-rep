@@ -30,13 +30,21 @@ Modello di voce:
 | 2 | Struttura, dati e backup | Fatto | 0.2.0 | 2026-12-18 |
 | 3 | Home e allenamento in corso | Fatto | 0.3.0 | 2026-12-18 |
 | 4 | Riepilogo, record, giorno giusto | Fatto | 0.4.0 | 2026-12-18 |
-| 5 | Libreria e dettaglio esercizio | Da fare | 0.5.0 | - |
+| 5 | Seduta flessibile (parte 1 del passo 5) | Da provare su iPhone | 0.5.0 | 2026-12-18 |
+| 5 | Libreria e dettaglio esercizio (parte 2 del passo 5) | Da fare | 0.5.1 | - |
 | 5b | Immagini degli esercizi | Da fare | - | - |
 | 6 | Schede | Da fare | 0.6.0 | - |
 | 7 | Corpo e misure | Da fare | 0.7.0 | - |
 | 8 | Rifinitura e versione 1.0 | Da fare | 1.0.0 | - |
 
 ## Registro
+
+### 2026-12-18 · Passo 5 (parte 1) · versione 0.5.0 · fatto da: Claude
+- Fatto: opzione "Pausa cambio esercizio" in Impostazioni (da Spento a 5:00 a passi di 30 s, predefinita 3:00, salvata in `impostazioni.pausa_cambio_sec` e nel backup). In seduta, spuntando un esercizio o premendo SALVA la prima volta parte la pausa cambio e si apre subito l'esercizio successivo (non sull'ultimo). Banner timer in alto (recupero serie e pausa cambio) che resta visibile mentre si scorre, con pulsante SALTA; la card timer in basso si nasconde mentre il banner è attivo. "Sostituisci (solo oggi)" con esercizio in scheda e alternative consigliate in cima, poi ricerca e chip dei gruppi su tutto il catalogo ed esercizi personali, avviso cervicale con proposta dell'alternativa. "+ Aggiungi esercizio (solo oggi)" nell'Elenco e in fondo all'ultimo esercizio: accoda un esercizio EXTRA, rimovibile dall'Elenco; la seduta salvata ha il campo `extra`. Corretta la versione del catalogo mostrata in Impostazioni.
+- File: `index.html`, `sw.js`, `CHANGELOG.md`.
+- Prove iPhone: da fare. Provato in un browser in formato iPhone (402 × 874) con dati di prova sintetici: tutti i punti della lista di controllo ok, nessun errore in console.
+- Decisioni: 1) il passaggio automatico avviene solo quando l'esercizio passa da "non fatto" a "fatto": "Aggiorna esercizio" su un esercizio già fatto non cambia schermata e non avvia la pausa; 2) il banner timer resta fisso in alto durante lo scorrimento; 3) gli extra non svolti non compaiono tra i saltati; 4) rimuovendo un extra con serie già salvate, dopo conferma viene eliminata anche la registrazione di quel giorno; 5) il passo 5 è diviso in due rilasci (0.5.0 seduta, 0.5.1 libreria e dettaglio); 6) da questo passo il codice arriva con una pull request su GitHub, con `index.html`, `sw.js` e `CHANGELOG.md` nello stesso rilascio.
+- Aperto: prove su iPhone.
 
 ### 2026-12-18 · Passo 4 · versione 0.4.0 · fatto da: Gemini
 - Fatto: completata la schermata Riepilogo (`#riepilogo`) con anello esercizi completati, durata, serie, kg totali, card arancione nuovi record (con gestione corretta di `assistito: true`), esercizi saltati, prossimo giorno, campo nota salvato nella seduta e aggiornamento di `ultimo_giorno` e `ultima_seduta`. Completata la Home (`#allena`) con i riquadri "Sedute settimana" e "Record del mese" e il banner di avviso backup con pulsante SALVA. Applicate in `#seduta` le 3 migliorie di usabilità decise al passo 3: consigli di esecuzione espandibili al posto del box collo, checkbox per singola serie con avvio automatico del recupero breve + pulsante opzionale pausa cambio `3:00`, e checkbox quadrata nell'intestazione dell'esercizio.
