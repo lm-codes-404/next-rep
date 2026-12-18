@@ -25,7 +25,7 @@ Modello di voce:
 | Passo | Contenuto | Stato | Versione | Data |
 |---|---|---|---|---|
 | Progetto | Analisi, design, catalogo, DESIGN.md | Fatto | - | 2026-12-18 |
-| 0 | File di partenza su GitHub | Da fare | - | - |
+| 0 | File di partenza su GitHub | Fatto | - | 2026-12-18 |
 | 1 | Prova tecnica | Da fare | 0.1.0 | - |
 | 2 | Struttura, dati e backup | Da fare | 0.2.0 | - |
 | 3 | Home e allenamento in corso | Da fare | 0.3.0 | - |
